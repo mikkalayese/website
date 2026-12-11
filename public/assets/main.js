@@ -137,8 +137,10 @@ const NEWSLETTER_ENDPOINT = "/api/subscribe";
     });
   });
 
-  // Freebie pop-up (/marketing-tools): email required, adds to the Brevo freebies
-  // list, then opens the Google Doc. Opened by any [data-freebie="<doc url>"] button.
+  // Download pop-up: email required, adds the contact to a Brevo list, then opens the link.
+  // Opened by any [data-freebie="<url>"] button. Optional attributes on the button:
+  // data-freebie-list ("freebies" or "cv"), data-freebie-download (file name, downloads
+  // instead of opening), and data-freebie-title / -eyebrow / -text / -submit for the wording.
   const modal = document.getElementById("freebie-modal");
   if (modal) {
     const form = modal.querySelector("[data-freebie-form]");
@@ -146,7 +148,10 @@ const NEWSLETTER_ENDPOINT = "/api/subscribe";
     const submit = form.querySelector('button[type="submit"]');
     const msg = form.querySelector(".signup__msg");
     const nameEl = modal.querySelector("[data-freebie-name]");
-    let docUrl = "";
+    const eyebrowEl = modal.querySelector("[data-modal-eyebrow]");
+    const textEl = modal.querySelector("[data-modal-text]");
+    const defaults = { eyebrow: eyebrowEl.textContent, text: textEl.textContent, submit: submit.textContent };
+    let docUrl = "", list = "freebies", fileName = "";
     let opener = null;
 
     const hp = document.createElement("input");
@@ -160,8 +165,14 @@ const NEWSLETTER_ENDPOINT = "/api/subscribe";
 
     const open = (btn) => {
       opener = btn;
-      docUrl = btn.dataset.freebie;
-      nameEl.textContent = btn.dataset.freebieTitle || "this freebie";
+      const d = btn.dataset;
+      docUrl = d.freebie;
+      list = d.freebieList || "freebies";
+      fileName = d.freebieDownload || "";
+      nameEl.textContent = d.freebieTitle || "this freebie";
+      eyebrowEl.textContent = d.freebieEyebrow || defaults.eyebrow;
+      textEl.textContent = d.freebieText || defaults.text;
+      submit.textContent = d.freebieSubmit || defaults.submit;
       form.reset(); msg.textContent = ""; msg.classList.remove("is-error"); sync();
       modal.hidden = false;
       document.documentElement.classList.add("modal-open");
@@ -192,7 +203,7 @@ const NEWSLETTER_ENDPOINT = "/api/subscribe";
       ev.preventDefault();
       msg.classList.remove("is-error");
       if (!valid()) {
-        msg.textContent = "Please enter your email to get the freebie.";
+        msg.textContent = "Please enter your email to continue.";
         msg.classList.add("is-error");
         input.focus();
         return;
@@ -203,14 +214,22 @@ const NEWSLETTER_ENDPOINT = "/api/subscribe";
         const res = await fetch(NEWSLETTER_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: input.value.trim(), list: "freebies", company: hp.value }),
+          body: JSON.stringify({ email: input.value.trim(), list, company: hp.value }),
         });
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           throw new Error(data.error || "Something went wrong. Please try again.");
         }
-        msg.textContent = "You're in! Opening your freebie…";
-        window.location.href = docUrl;
+        if (fileName) {
+          const a = document.createElement("a");
+          a.href = docUrl; a.download = fileName;
+          document.body.appendChild(a); a.click(); a.remove();
+          msg.textContent = "Thanks! Your download has started.";
+          setTimeout(close, 1800);
+        } else {
+          msg.textContent = "You're in! Opening your freebie…";
+          window.location.href = docUrl;
+        }
       } catch (err) {
         msg.textContent = err && err.message && !/fetch|network/i.test(err.message) ? err.message : "Something went wrong. Please try again.";
         msg.classList.add("is-error");

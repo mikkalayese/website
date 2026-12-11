@@ -11,9 +11,9 @@ export const ROLE = 'Fractional GTM & Growth Lead';
 
 /** Headline results, shown under the hero. */
 export const proof = [
+  { n: '10+ years', l: 'remote digital marketing experience', by: 'Contractor', href: '#experience' },
   { n: '60 days', l: "outperformed the previous year's total performance", by: 'Fintech Company', href: '/work/jeff-app' },
   { n: '7:1 → 20:1', l: 'client ROI, with the same team and budget', by: 'Marketing Operations Agency', href: '/work/universal-creative-solutions' },
-  { n: '10+ years', l: 'remote digital marketing experience', by: 'Contractor', href: '/work/bitorix' },
   { n: '30+', l: 'high-caliber software engineers hired', by: 'Blockchain Development Company', href: '/work/bitorix' },
 ];
 
@@ -61,7 +61,7 @@ export const capabilities = [
   },
 ];
 
-export const tools = ['Figma', 'Framer', 'Webflow', 'DaVinci Resolve', 'Affinity', '[CRM, e.g. HubSpot]', '[Analytics, e.g. GA4]', '[Ads platforms]'];
+export const tools = ['Figma', 'Framer', 'Webflow', 'DaVinci Resolve', 'Claude', 'ElevenLabs', 'AI Gen tools'];
 
 /** Ways to work together. */
 export const engagements = [
@@ -78,10 +78,10 @@ export const engagements = [
     items: ['[2–6] weeks', 'Positioning, ICP & channel plan', 'CRM / funnel built and handed over'],
   },
   {
-    t: 'Full-time role',
-    tag: 'Open to it',
-    d: 'For the right team, I am open to a full-time GTM, growth or marketing lead role.',
-    items: ['GTM / Growth / Marketing Lead', '[Remote or location preferences]', 'Startups & scale-ups'],
+    t: 'Outsourced Marketing',
+    tag: 'Marketing services',
+    d: 'Hand over the day-to-day marketing: I plan, create and run your social media and content.',
+    items: ['Social media marketing / Content marketing', 'Strategy, content and publishing', 'Depending on your needs'],
   },
 ];
 

@@ -780,13 +780,9 @@ html.modal-open { overflow: hidden; }
   padding: clamp(26px, 3vw, 40px); text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
 .case-card:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -35px rgba(0,0,0,.35); }
-.case-card__top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; margin-bottom: 36px; }
-.case-card__co { font-weight: 600; }
-.case-card__meta { color: var(--muted); }
-.case-card__n { font-size: clamp(40px, 4.4vw, 64px); font-weight: 700; letter-spacing: -.05em; line-height: 1; color: var(--accent); margin: 0; }
-.case-card__l { margin: 8px 0 28px; color: var(--ink-2); font-weight: 500; }
-.case-card__t { margin-bottom: 10px; }
-.case-card__s { margin: 0 0 24px; color: var(--ink-2); }
+.case-card__meta { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+.case-card__t { margin: 0 0 12px; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; color: var(--accent); }
+.case-card__s { margin: 0 0 28px; color: var(--ink); font-size: 18px; line-height: 1.5; }
 .case-card__more { margin-top: auto; font-weight: 600; font-size: 15px; }
 .case-card__more span { display: inline-block; transition: transform .25s var(--ease); }
 .case-card:hover .case-card__more span { transform: translateX(4px); }
@@ -973,3 +969,6 @@ html.tour-open, html.tour-open body { overflow: hidden; }
   .tour__arrow { display: none; }
   .tour[data-stop="0"] .tour__caps { bottom: 16px; }
 }
+
+/* Experience: download CV */
+.exp-wrap__cta { margin-top: 24px; }

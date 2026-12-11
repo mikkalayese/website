@@ -46,14 +46,17 @@ class SignupError extends Error {
   constructor(detail) { super(detail); this.detail = detail; }
 }
 
-// Which Brevo list a form adds to. The browser sends a name ("newsletter" or "freebies"),
-// never a list number, so visitors can't add themselves to other lists.
+// Which Brevo list a form adds to. The browser sends a name ("newsletter", "freebies" or
+// "cv"), never a list number, so visitors can't add themselves to other lists.
 function listKey(body) {
-  return body && body.list === 'freebies' ? 'freebies' : 'newsletter';
+  const key = body && body.list;
+  return key === 'freebies' || key === 'cv' ? key : 'newsletter';
 }
 
 async function resolveListId(env, apiKey, key = 'newsletter') {
-  if (key === 'freebies') {
+  // CV downloads: their own list when BREVO_CV_LIST_ID is set, otherwise the freebies list
+  if (key === 'cv' && env.BREVO_CV_LIST_ID) return parseInt(env.BREVO_CV_LIST_ID, 10);
+  if (key === 'freebies' || key === 'cv') {
     if (!env.BREVO_FREEBIES_LIST_ID) throw new SignupError('BREVO_FREEBIES_LIST_ID is not set');
     return parseInt(env.BREVO_FREEBIES_LIST_ID, 10);
   }
@@ -119,6 +122,7 @@ async function status(env) {
     keyFormat: apiKey ? (apiKey.startsWith("xkeysib-") ? "ok" : "unexpected (should start with xkeysib-)") : null,
     listId: env.BREVO_LIST_ID || null,
     freebiesListId: env.BREVO_FREEBIES_LIST_ID || null,
+    cvListId: env.BREVO_CV_LIST_ID || null,
     // Names only, never values: shows which settings this Worker can actually see.
     visibleSettings: Object.keys(env).filter((k) => k !== "ASSETS").sort(),
   };
