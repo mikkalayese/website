@@ -1,4 +1,5 @@
 ---
+import { CALL_URL, LINKEDIN_URL } from '../data/profile';
 interface Props {
   title: string;
   description?: string;
@@ -9,9 +10,9 @@ interface Props {
 }
 const {
   title,
-  description = "One real experiment a week on marketing, AI and systems, for founders and marketers who'd rather figure it out themselves than wait on an expert.",
+  description = 'Mikka Layese, fractional GTM & growth lead. I help startups in AI, SaaS, fintech and Web3 build go-to-market and growth systems that keep working.',
   ogTitle = title,
-  ogDescription = 'One experiment a week. Zero guru fluff.',
+  ogDescription = description,
   current = 'home',
 } = Astro.props;
 // Section anchors live on the home page; from other pages link to "/#section".
@@ -40,12 +41,13 @@ const home = current === 'home' ? '' : '/';
     <div class="container nav__inner">
       <a href="/" class="nav__logo" aria-label="Mikka, home">mikka<span class="dot">.</span></a>
       <nav class="nav__links" aria-label="Main">
-        <a href={`${home}#how`}>How I work</a>
-        <a href="/blog" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
-        <a href={`${home}#about`}>About</a>
-        <a href="/work-with-me" class="nav__quiet" aria-current={current === 'work' ? 'page' : undefined}>Work with me</a>
+        <a href={`${home}#work`} aria-current={current === 'work' ? 'page' : undefined}>Work</a>
+        <a href={`${home}#services`}>Services</a>
+        <a href={`${home}#experience`}>Experience</a>
+        <a href="/marketing-tools" aria-current={current === 'tools' ? 'page' : undefined}>Resources</a>
+        <a href="/blog" class="nav__quiet" aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
       </nav>
-      <a href={`${home}#subscribe`} class="btn btn--sm btn--dark nav__cta">Subscribe</a>
+      <a href={CALL_URL} class="btn btn--sm btn--dark nav__cta" target="_blank" rel="noopener">Book a call</a>
     </div>
   </header>
 
@@ -58,28 +60,28 @@ const home = current === 'home' ? '' : '/';
     <div class="container">
       <div class="footer__top">
         <div>
-          <h2 class="footer__title">One experiment a week.<br><em>Zero guru fluff.</em></h2>
+          <p class="eyebrow eyebrow--light">Let's talk</p>
+          <h2 class="footer__title">Need go-to-market that <em>keeps working?</em></h2>
         </div>
-        <div>
-          <form class="signup signup--light" data-signup novalidate>
-            <label class="sr-only" for="footer-email">Your email</label>
-            <input id="footer-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-            <button type="submit" class="btn btn--accent">Send me the next experiment</button>
-            <p class="signup__msg" role="status" aria-live="polite"></p>
-          </form>
-          <p class="micro micro--light">Free. One email a week. Unsubscribe anytime.
-            <a class="link-quiet" href="https://www.linkedin.com/in/mikkalayese" target="_blank" rel="noopener">Prefer LinkedIn?</a></p>
+        <div class="footer__cta">
+          <p class="footer__sub">A 30-minute call is enough to see if I'm the right fit for your team, as a fractional lead, for a project or full-time.</p>
+          <div class="btn-row">
+            <a href={CALL_URL} class="btn btn--accent" target="_blank" rel="noopener">Book a call</a>
+            <a href={LINKEDIN_URL} class="btn btn--ghost-light" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          </div>
         </div>
       </div>
       <div class="footer__bottom">
         <a href="/" class="nav__logo nav__logo--light">mikka<span class="dot">.</span></a>
         <nav aria-label="Footer">
-          <a href={`${home}#how`}>How I work</a>
+          <a href={`${home}#work`}>Work</a>
+          <a href={`${home}#services`}>Services</a>
+          <a href={`${home}#experience`}>Experience</a>
+          <a href="/marketing-tools">Free tools</a>
           <a href="/blog">Blog</a>
-          <a href={`${home}#about`}>About</a>
-          <a href="/work-with-me">Work with me</a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>
         </nav>
-        <p>© <span data-year>2026</span> Mikka</p>
+        <p>© <span data-year>2026</span> Mikka Layese</p>
       </div>
     </div>
   </footer>

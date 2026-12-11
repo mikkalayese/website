@@ -1,256 +1,280 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import PillarFilters from '../components/PillarFilters.astro';
-import HatOtter from '../components/HatOtter.astro';
 import { getPosts } from '../lib/posts';
+import { caseStudies } from '../data/case-studies';
+import {
+  BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
+  proof, glance, fit, capabilities, tools, engagements, process, experience, fmt,
+} from '../data/profile';
 
-const posts = await getPosts();
+const posts = (await getPosts()).slice(0, 3);
 ---
-<Base title={'Mikka — Marketing that works without a full team or a full-time week'} ogTitle={'Get real results without becoming an expert in everything — Mikka'} current="home">
+<Base title={`${NAME} — ${ROLE}`} current="home">
 
     <!-- ============ HERO ============ -->
-    <section class="hero hero--home" id="top">
-      <div class="container hero__grid">
-
-        <p class="eyebrow hero__eyebrow reveal-up">
-          <span class="pulse" aria-hidden="true"></span>
-          Work-Life · Hacking
-        </p>
-
-        <h1 class="hero__title" aria-label="Marketing that works without a full team or a full-time week">
-          <span class="line"><span class="line__inner">Marketing <em>that works</em> without a full team or a full-time week</span></span>
-        </h1>
-
-        <div class="hero__copy reveal-up" style="--d: .55s">
-          <p class="lead">
-            I figure out how marketing, AI and systems work, test them on real problems, and share what actually worked.
-            One experiment a week, for people who'd rather figure it out themselves than wait on an expert.
+    <section class="hero pf-hero" id="top">
+      <div class="container pf-hero__grid">
+        <div class="pf-hero__copy">
+          <p class="eyebrow hero__eyebrow reveal-up">
+            <span class="pulse" aria-hidden="true"></span>
+            Available for fractional GTM work · open to full-time roles
           </p>
 
-          <form class="signup" data-signup novalidate>
-            <label class="sr-only" for="hero-email">Your email</label>
-            <input id="hero-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-            <button type="submit" class="btn btn--accent">Get the weekly experiment</button>
-            <p class="signup__msg" role="status" aria-live="polite"></p>
-          </form>
-          <p class="micro">Free. One email a week. Unsubscribe anytime.</p>
-          <!-- Later, once the number is worth showing: <p class="micro">Join [X] founders and marketers.</p> -->
-          <a href="#experiments" class="link-arrow">Or read past experiments <span aria-hidden="true">↓</span></a>
-        </div>
+          <h1 class="hero__title" aria-label="I build the growth engine, not just the campaigns.">
+            <span class="line"><span class="line__inner">I build the growth engine, <em>not just the campaigns.</em></span></span>
+          </h1>
 
-        <div class="hero__media reveal-up" style="--d: .75s">
-          <div class="video">
-            <iframe src="https://www.youtube-nocookie.com/embed/crrHRV-HEkg?rel=0&amp;modestbranding=1&amp;playsinline=1"
-                    title="Mikka: figuring things out"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen></iframe>
+          <div class="reveal-up" style="--d: .5s">
+            <p class="lead">
+              I'm {NAME}, a fractional GTM &amp; growth lead. For 7+ years I've helped startups and agencies in AI, SaaS, fintech and Web3
+              turn ad-hoc marketing into <strong>repeatable growth</strong>: positioning, channels, CRM and pipeline. Strategy, and the hands-on work to make it happen.
+            </p>
+            <div class="btn-row">
+              <a href={CALL_URL} class="btn btn--accent" target="_blank" rel="noopener">Book a 30-min call</a>
+              <a href="#work" class="btn btn--ghost">See my work</a>
+            </div>
+            {!BOOKING_URL && <p class="micro"><span class="ph">[Add your booking link (Calendly / Cal.com) in src/data/profile.ts. Until then the button opens LinkedIn.]</span></p>}
           </div>
-          <div class="chip chip--float chip--a">Problem → Figure it out</div>
-          <div class="chip chip--float chip--b">Build a system → Share it</div>
         </div>
 
+        <div class="pf-hero__media reveal-up" style="--d: .7s">
+          <div class="portrait">
+            <img src="/assets/mikka.webp" width="864" height="1184" alt="Mikka Layese">
+          </div>
+          <div class="chip chip--float chip--a">Strategy → Systems</div>
+          <div class="chip chip--float chip--b">Systems → Growth</div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Work Hacking</span><i>✦</i><span>Skill Hacking</span><i>✦</i><span>Leverage Hacking</span><i>✦</i><span>Life Hacking</span><i>✦</i>
-        <span>Work Hacking</span><i>✦</i><span>Skill Hacking</span><i>✦</i><span>Leverage Hacking</span><i>✦</i><span>Life Hacking</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- ============ WHO IT'S FOR ============ -->
-    <section class="section" id="who">
+    <!-- ============ PROOF ============ -->
+    <section class="proof" aria-label="Results at a glance">
       <div class="container">
-        <div class="section__head who__head">
-          <div class="reveal">
-            <p class="eyebrow">01 — Who it's for</p>
-            <h2 class="h2">You wear twenty hats. Let’s make <em>marketing</em> and systems ones fit better.</h2>
-          </div>
-          <div class="who__mascot reveal" style="--d:.15s"><HatOtter /></div>
-        </div>
-
-        <div class="cards-2">
-          <article class="card reveal">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
-            </div>
-            <h3 class="h3">Founders &amp; small-business owners</h3>
-            <p>You know you should be able to do your own marketing, but you don't have the time or a clear path.</p>
-          </article>
-          <article class="card reveal" style="--d:.1s">
-            <div class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <h3 class="h3">Early-career marketers</h3>
-            <p>You're trying to become useful fast, without burning out.</p>
-          </article>
-        </div>
-
-        <blockquote class="statement reveal">
-          You don't need to know everything.<br>
-          You need to know how to <em>figure things out.</em>
-        </blockquote>
+        <ul class="proof__grid">
+          {proof.map((p, i) => (
+            <li class="reveal" style={`--d:${i * 0.06}s`}>
+              <a href={p.href}>
+                <span class="proof__n">{p.n}</span>
+                <span class="proof__l">{p.l}</span>
+                <span class="proof__by">{p.by}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    <!-- ============ WHAT YOU GET ============ -->
-    <section class="section section--tint" id="get">
-      <div class="container get">
-        <div class="get__copy reveal">
-          <p class="eyebrow">02 — What you get each week</p>
-          <h2 class="h2">One real experiment, <em>written up properly.</em></h2>
-          <p class="lead">
-            I take a problem I actually had, work out the simplest way to solve it, and send you the whole thing.
-          </p>
-          <p class="note">No "5 frameworks you should know." Just what I tried and what happened.</p>
-        </div>
-
-        <div class="issue reveal" style="--d:.1s">
-          <div class="issue__bar">
-            <span></span><span></span><span></span>
-            <p>Experiment #[N] · Inbox</p>
-          </div>
-          <ol class="issue__list">
-            <li><span class="issue__n">01</span><div><strong>The problem</strong><p>In two lines.</p></div></li>
-            <li><span class="issue__n">02</span><div><strong>How I figured it out</strong><p>Including what I didn't know and what I skipped.</p></div></li>
-            <li><span class="issue__n">03</span><div><strong>A template or checklist</strong><p>You can steal it.</p></div></li>
-            <li><span class="issue__n">04</span><div><strong>The result</strong><p>Real numbers, or an honest "it half worked."</p></div></li>
-            <li><span class="issue__n">05</span><div><strong>One takeaway</strong><p>Something you can reuse.</p></div></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SIGNUP (mid-page) ============ -->
-    <section class="cta" id="subscribe">
-      <div class="container cta__inner reveal">
-        <p class="eyebrow eyebrow--light">The newsletter</p>
-        <h2 class="cta__title">Become Dangerously <br><em> Resourceful</em></h2>
-        <p class="cta__sub">After a few issues, you should be thinking: <em>this is simpler than I thought, and I don't need to know everything.</em></p>
-        <form class="signup signup--light" data-signup novalidate>
-          <label class="sr-only" for="mid-email">Your email</label>
-          <input id="mid-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-          <button type="submit" class="btn btn--accent">Send me the next experiment</button>
-          <p class="signup__msg" role="status" aria-live="polite"></p>
-        </form>
-        <!-- TODO: replace with your LinkedIn newsletter URL -->
-        <a class="micro micro--light link-quiet" href="https://www.linkedin.com/in/mikkalayese" target="_blank" rel="noopener">Prefer LinkedIn? Subscribe there instead.</a>
-      </div>
-    </section>
-
-    <!-- ============ HOW I WORK ============ -->
-    <section class="section" id="how">
+    <!-- ============ FIT CHECK ============ -->
+    <section class="section" id="fit">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow">03 — How I work</p>
-          <h2 class="h2">80% of expert-level results, <em>without spending 100% of the time trying to be one</em></h2>
+          <p class="eyebrow">01 — Quick fit check</p>
+          <h2 class="h2">Am I the right fit? <em>See in 30 seconds.</em></h2>
         </div>
 
-        <ol class="steps" data-steps>
-          <li class="step reveal"><span class="step__n">01</span><span class="step__t">Learn</span></li>
-          <li class="step reveal" style="--d:.06s"><span class="step__n">02</span><span class="step__t">Think</span></li>
-          <li class="step reveal" style="--d:.12s"><span class="step__n">03</span><span class="step__t">Simplify</span></li>
-          <li class="step reveal" style="--d:.18s"><span class="step__n">04</span><span class="step__t">Find leverage</span></li>
-          <li class="step reveal" style="--d:.24s"><span class="step__n">05</span><span class="step__t">Build a system</span></li>
-          <li class="step reveal" style="--d:.30s"><span class="step__n">06</span><span class="step__t">Make it happen</span></li>
-        </ol>
-
-        <div class="how__foot reveal">
-          <p class="lead">
-            I make the 80 - 20 rule work for you without becoming an expert in everything, then embed the repeatable system.
-          </p>
-          <div class="meter" aria-hidden="true">
-            <div class="meter__bar"><span data-meter></span></div>
-            <div class="meter__labels"><span>“I have no idea how to do this”</span><span>“I figured it out”</span></div>
+        <div class="fit">
+          <div class="card fit__card reveal">
+            <h3 class="h3">You're a strong fit if…</h3>
+            <ul class="checklist">
+              {fit.map((f) => <li set:html={fmt(f)} />)}
+            </ul>
+          </div>
+          <div class="card fit__card reveal" style="--d:.1s">
+            <h3 class="h3">At a glance</h3>
+            <dl class="glance">
+              {glance.map((g) => (<div><dt>{g.k}</dt><dd set:html={fmt(g.v)} /></div>))}
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ EXPERIMENTS ============ -->
-    <section class="section section--tint" id="experiments" data-filter-scope>
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="section section--tint" id="work">
       <div class="container">
         <div class="section__head section__head--row reveal">
           <div>
-            <p class="eyebrow">04 — Experiments</p>
-            <h2 class="h2">Build the skill, ship the project, <em> skip the learning curve.</em></h2>
+            <p class="eyebrow">02 — Selected work</p>
+            <h2 class="h2">Results first. <em>Then how I got them.</em></h2>
           </div>
           <div class="section__aside">
-            <p>Client details are generalized. The lessons aren't.</p>
-            <a href="/blog" class="link-arrow">Read all posts <span aria-hidden="true">→</span></a>
+            <p>Each case study covers the challenge, what I did, and the numbers.</p>
           </div>
         </div>
 
-        {posts.length > 0 ? (
-          <>
-            <PillarFilters label="Filter experiments by pillar" />
-            <div class="post-grid" data-limit="6">
-              {posts.map((post, i) => <PostCard post={post} delay={Math.min(i, 5) * 0.06} />)}
-            </div>
-            <p class="note filter-empty" data-filter-empty hidden>No experiments in this pillar yet. <a href="/blog" class="link-underline">See all posts</a>.</p>
-          </>
-        ) : (
-          <p class="note reveal">The first experiment is on its way. Subscribe below to get it first.</p>
-        )}
+        <div class="case-grid">
+          {caseStudies.map((c, i) => (
+            <a class="case-card reveal" style={`--d:${(i % 2) * 0.08}s`} href={`/work/${c.slug}`}>
+              <div class="case-card__top">
+                <span class="case-card__co">{c.company}</span>
+                <span class="case-card__meta">{c.industry} · {c.years}</span>
+              </div>
+              <p class="case-card__n" set:html={fmt(c.headline.n)} />
+              <p class="case-card__l" set:html={fmt(c.headline.l)} />
+              <h3 class="h3 case-card__t">{c.title}</h3>
+              <p class="case-card__s">{c.summary}</p>
+              <span class="case-card__more">Read case study <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
 
-        <!-- Second signup, under the last card -->
-        <div class="inline-signup reveal">
-          <p class="inline-signup__title">Get one of these in your inbox every week.</p>
-          <form class="signup" data-signup novalidate>
-            <label class="sr-only" for="exp-email">Your email</label>
-            <input id="exp-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-            <button type="submit" class="btn btn--dark">Send me the next experiment</button>
-            <p class="signup__msg" role="status" aria-live="polite"></p>
-          </form>
+    <!-- ============ CAPABILITIES ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">03 — What I bring</p>
+          <h2 class="h2">From strategy to <em>the systems that run it.</em></h2>
+        </div>
+
+        <div class="cap-grid">
+          {capabilities.map((c, i) => (
+            <article class="card cap reveal" style={`--d:${i * 0.06}s`}>
+              <span class="cap__n">0{i + 1}</span>
+              <h3 class="h3">{c.t}</h3>
+              <p>{c.d}</p>
+              <ul>{c.items.map((it) => <li>{it}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+
+        <div class="tools-row reveal">
+          <p class="tools-row__label">Tools I use</p>
+          <ul class="pillars">{tools.map((t) => <li set:html={fmt(t)} />)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WAYS TO WORK TOGETHER ============ -->
+    <section class="section section--tint" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">04 — Ways to work together</p>
+          <h2 class="h2">Fractional, project, <em>or full-time.</em></h2>
+        </div>
+
+        <div class="services">
+          {engagements.map((e, i) => (
+            <article class="card reveal" style={`--d:${i * 0.08}s`}>
+              <span class="engage__tag">{e.tag}</span>
+              <h3 class="h3">{e.t}</h3>
+              <p>{e.d}</p>
+              <ul>{e.items.map((it) => <li set:html={fmt(it)} />)}</ul>
+            </article>
+          ))}
+        </div>
+
+        <ol class="process reveal engage__process">
+          {process.map((p) => <li><strong>{p.t}</strong><p>{p.d}</p></li>)}
+        </ol>
+
+        <div class="engage__cta reveal">
+          <a href={CALL_URL} class="btn btn--dark" target="_blank" rel="noopener">Book an intro call</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="container exp-wrap">
+        <div class="reveal">
+          <p class="eyebrow">05 — Experience</p>
+          <h2 class="h2">7+ years, <em>startups to agencies.</em></h2>
+          <p class="note exp-wrap__note">From retail healthcare to blockchain, fintech and AI: every role added a new market, channel or system to the toolkit.</p>
+          <a href={LINKEDIN_URL} class="link-arrow" target="_blank" rel="noopener">Full profile on LinkedIn <span aria-hidden="true">→</span></a>
+          <p class="micro"><span class="ph">[Optional: add a "Download CV" button: drop the PDF in public/ and link it here]</span></p>
+        </div>
+        <ol class="timeline">
+          {experience.map((e, i) => (
+            <li class="reveal" style={`--d:${i * 0.05}s`}>
+              <p class="timeline__when">{e.when}</p>
+              <div>
+                <h3 class="timeline__role">{e.role} <span>· {e.co}</span></h3>
+                <p>{e.d}</p>
+                {e.href && <a href={e.href} class="timeline__link">Case study →</a>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section section--tint" id="testimonials">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">06 — What people say</p>
+          <h2 class="h2">In <em>their words.</em></h2>
+        </div>
+        <div class="cards-2">
+          <figure class="card quote-card reveal">
+            <blockquote><span class="ph">[Short quote from a founder or manager, e.g. at AI Navi or Jeff.app. 1–3 sentences about the result you delivered.]</span></blockquote>
+            <figcaption><span class="ph">[Name]</span> · <span class="ph">[Role, Company]</span></figcaption>
+          </figure>
+          <figure class="card quote-card reveal" style="--d:.1s">
+            <blockquote><span class="ph">[Second quote, e.g. from Bitorix or a UCS client, about how you work.]</span></blockquote>
+            <figcaption><span class="ph">[Name]</span> · <span class="ph">[Role, Company]</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
-      <div class="container about">
-        <div class="about__media reveal">
-          <div class="portrait">
-            <img src="/assets/mikka.webp" width="864" height="1184" loading="lazy" alt="Mikka holding up blue heart-shaped sunglasses">
-          </div>
-          <div class="stat">
-            <span class="stat__n">4M+</span>
-            <span class="stat__l">views on my comedy channel</span>
-          </div>
-        </div>
-        <div class="about__copy reveal" style="--d:.1s">
-          <p class="eyebrow">05 — About</p>
+      <div class="container about pf-about">
+        <div class="about__copy reveal">
+          <p class="eyebrow">07 — About</p>
           <h2 class="h2">Hi, I'm Mikka.</h2>
           <p class="lead">
-            A marketer with <span class="ph">[X years]</span> of experience across <span class="ph">[startups, SaaS, ecommerce]</span>.
-            Most of what I know, I learned by needing it and figuring it out. I also run a comedy channel with 4M+ views, so I've learned what makes content travel.
+            I'm a GTM and growth lead who likes building things from scratch. Most of what I know, I learned by needing it and figuring it out,
+            and then turning it into a system a team can run.
           </p>
           <p>
-            This newsletter is where I document the experiments: marketing, AI, systems, and how to build a life that doesn't get optimized into misery.
+            I work the 80/20 way: find the few things that move the numbers, do them properly, and skip the rest.
+            Outside client work I run a comedy channel with 4M+ views, which taught me more about content that travels than any course.
           </p>
-          <ul class="pillars">
-            <li><span class="tag tag--work">Work Hacking</span></li>
-            <li><span class="tag tag--skill">Skill Hacking</span></li>
-            <li><span class="tag tag--leverage">Leverage Hacking</span></li>
-            <li><span class="tag tag--life">Life Hacking</span></li>
-          </ul>
-          <a href="/marketing-tools" class="btn btn--dark about__cta">View free tools &amp; resources <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="pf-about__stats reveal" style="--d:.1s">
+          <div class="mini-stat"><span class="mini-stat__n">4M+</span><span class="mini-stat__l">views on my comedy channel</span></div>
+          <div class="mini-stat"><span class="mini-stat__n">5</span><span class="mini-stat__l">industries: AI, SaaS, fintech, blockchain, agency</span></div>
+          <div class="mini-stat"><span class="mini-stat__n">2</span><span class="mini-stat__l">growth functions built from zero at Bitorix</span></div>
         </div>
       </div>
     </section>
 
-
-
-    <!-- ============ WORK WITH ME (demoted) ============ -->
-    <div class="quiet-line reveal">
+    <!-- ============ RESOURCES & WRITING ============ -->
+    <section class="section section--tint" id="resources">
       <div class="container">
-        <p>Need it done rather than figured out? <a href="/work-with-me" class="link-underline">Work with me</a>.</p>
+        <div class="section__head section__head--row reveal">
+          <div>
+            <p class="eyebrow">08 — Free tools & writing</p>
+            <h2 class="h2">I share what works, <em>for free.</em></h2>
+          </div>
+          <div class="section__aside">
+            <p>Prompts, playbooks and a quote-post generator, plus a weekly experiment on marketing, AI and systems.</p>
+            <a href="/marketing-tools" class="link-arrow">Free tools &amp; resources <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        {posts.length > 0 && (
+          <div class="post-grid">
+            {posts.map((post, i) => <PostCard post={post} delay={i * 0.06} />)}
+          </div>
+        )}
+
+        <div class="inline-signup reveal">
+          <p class="inline-signup__title">Get one experiment in your inbox every week.</p>
+          <form class="signup" data-signup novalidate>
+            <label class="sr-only" for="home-email">Your email</label>
+            <input id="home-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+            <button type="submit" class="btn btn--dark">Subscribe</button>
+            <p class="signup__msg" role="status" aria-live="polite"></p>
+          </form>
+          <a href="/blog" class="link-arrow">Read all posts <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-    </div>
+    </section>
 
 </Base>

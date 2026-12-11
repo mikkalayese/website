@@ -30,6 +30,8 @@ const refreshPostPages = () => ({
 
 export default defineConfig({
   integrations: isDev ? [react(), keystatic(), refreshPostPages()] : [],
-  // Keep the existing URLs: /work-with-me.html still works on Cloudflare.
+  // Keep the existing URLs: /page.html style files, served by Cloudflare.
   build: { format: 'file' },
+  // The old "Work with me" page now lives on the homepage.
+  redirects: { '/work-with-me': '/#services' },
 });
