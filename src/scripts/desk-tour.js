@@ -503,14 +503,14 @@ export async function init(desk) {
   tour.querySelector('[data-tour-next]').addEventListener('click', () => step(1));
   dots.forEach((d, k) => d.addEventListener('click', () => flyTo(k)));
 
-  // Wheel: one stop per scroll gesture
+  // Wheel: one stop per scroll gesture. Scrolling up moves forward, like swiping up on a phone.
   let acc = 0, lockUntil = 0, idle;
   tour.addEventListener('wheel', (e) => {
     e.preventDefault();
     const now = performance.now();
     clearTimeout(idle); idle = setTimeout(() => { acc = 0; }, 180);
     if (now < lockUntil) return;
-    acc += e.deltaY || e.deltaX;
+    acc += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? -e.deltaY : e.deltaX;
     if (Math.abs(acc) > 28) { step(Math.sign(acc)); acc = 0; lockUntil = now + 900; }
   }, { passive: false });
 
@@ -529,8 +529,8 @@ export async function init(desk) {
   document.addEventListener('keydown', (e) => {
     if (!open) return;
     if (e.key === 'Escape') { e.preventDefault(); closeTour(); }
-    else if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.target.closest('a, button'))) { e.preventDefault(); step(1); }
-    else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
+    else if (['ArrowUp', 'ArrowRight', 'PageUp'].includes(e.key) || (e.key === ' ' && !e.target.closest('a, button'))) { e.preventDefault(); step(1); }
+    else if (['ArrowDown', 'ArrowLeft', 'PageDown'].includes(e.key)) { e.preventDefault(); step(-1); }
     else if (e.key === 'Tab') {
       const f = [...tour.querySelectorAll('a[href], button')].filter((el) => !el.closest('[hidden]'));
       if (!f.length) return;

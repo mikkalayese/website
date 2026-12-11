@@ -24,7 +24,7 @@ const last = tourStops.length - 1;
         <p class="tour__eyebrow">{s.eyebrow}</p>
         <h2 class="tour__title">{s.title}</h2>
         <p class="tour__text">{s.text}</p>
-        {i === 0 && <p class="tour__hint" aria-hidden="true"><span class="tour__mouse"></span> Scroll</p>}
+        {i === 0 && <p class="tour__hint" aria-hidden="true"><span class="tour__mouse"></span> Scroll up</p>}
         {s.link && <a class="link-arrow tour__link" href={s.link.href}>{s.link.label} <span aria-hidden="true">→</span></a>}
         {i === last && (
           <div class="btn-row tour__cta">

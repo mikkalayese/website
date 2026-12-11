@@ -12,9 +12,9 @@ export const ROLE = 'Fractional GTM & Growth Lead';
 /** Headline results, shown under the hero. */
 export const proof = [
   { n: '10+ years', l: 'remote digital marketing experience', by: 'Contractor', href: '#experience' },
-  { n: '60 days', l: "outperformed the previous year's total performance", by: 'Fintech Company', href: '/work/jeff-app' },
-  { n: '7:1 → 20:1', l: 'client ROI, with the same team and budget', by: 'Marketing Operations Agency', href: '/work/universal-creative-solutions' },
-  { n: '30+', l: 'high-caliber software engineers hired', by: 'Blockchain Development Company', href: '/work/bitorix' },
+  { n: '60 days', l: "outperformed the previous year's total performance", by: 'Fintech Company', href: '/work/fintech' },
+  { n: '7:1 → 20:1', l: 'client ROI, with the same team and budget', by: 'Marketing Operations Agency', href: '/work/marketing-operations' },
+  { n: '30+', l: 'high-caliber software engineers hired', by: 'Blockchain Development Company', href: '/work/blockchain-development' },
 ];
 
 /** "At a glance": the facts a hiring manager scans for. */
@@ -69,13 +69,13 @@ export const engagements = [
     t: 'Fractional GTM lead',
     tag: 'Ongoing',
     d: 'I lead your go-to-market and growth part-time: strategy, priorities and hands-on execution with your team.',
-    items: ['[X] days a week', 'Founder-level partner on GTM & PMF', 'Owns the plan, the channels and the numbers'],
+    items: ['1–3 days a week', 'Founder-level partner on GTM & PMF', 'Owns the plan, the channels and the numbers'],
   },
   {
     t: 'GTM sprint',
     tag: 'Project',
     d: 'A focused project with a clear outcome, such as a launch plan, a new market or a lead-gen system.',
-    items: ['[2–6] weeks', 'Positioning, ICP & channel plan', 'CRM / funnel built and handed over'],
+    items: ['2–6 weeks', 'Positioning, ICP & channel plan', 'CRM / funnel built and handed over'],
   },
   {
     t: 'Outsourced Marketing',
@@ -93,10 +93,10 @@ export const process = [
 ];
 
 export const experience = [
-  { co: 'AI Navi Ltd.', role: 'GTM Lead', when: 'Feb 2026 – Present', d: 'Partnering with the founders on fundraising, product-market fit and go-to-market across the core SaaS products.', href: '/work/ai-navi' },
-  { co: 'Jeff.app', role: 'Marketing Project Manager', when: 'Feb 2025 – May 2025', d: 'Led the digital growth strategy for a new brand vertical in the Philippines, aligning research, content, performance marketing and local market needs.', href: '/work/jeff-app' },
-  { co: 'Bitorix', role: 'Marketing & Recruiting Manager', when: 'Aug 2022 – Oct 2024', d: 'Built the B2B client acquisition engine and a talent pipeline from scratch; led brand strategy across channels.', href: '/work/bitorix' },
-  { co: 'Universal Creative Solutions', role: 'Marketing Manager', when: 'Aug 2019 – Nov 2023', d: 'Ran cross-channel digital strategies for clients: paid media, SEO and CRM operations.', href: '/work/universal-creative-solutions' },
+  { co: 'AI Navi Ltd.', role: 'GTM Lead', when: 'Feb 2026 – Present', d: 'Partnering with the founders on fundraising, product-market fit and go-to-market across the core SaaS products.', href: '/work/ai-consulting' },
+  { co: 'Jeff.app', role: 'Marketing Project Manager', when: 'Feb 2025 – May 2025', d: 'Led the digital growth strategy for a new brand vertical in the Philippines, aligning research, content, performance marketing and local market needs.', href: '/work/fintech' },
+  { co: 'Bitorix', role: 'Marketing & Recruiting Manager', when: 'Aug 2022 – Oct 2024', d: 'Built the B2B client acquisition engine and a talent pipeline from scratch; led brand strategy across channels.', href: '/work/blockchain-development' },
+  { co: 'Universal Creative Solutions', role: 'Marketing Manager', when: 'Aug 2019 – Nov 2023', d: 'Ran cross-channel digital strategies for clients: paid media, SEO and CRM operations.', href: '/work/marketing-operations' },
   { co: 'Leightons Opticians & Hearing Care', role: 'Assistant', when: 'Jul 2018 – Feb 2019', d: 'Client communications, scheduling and CRM in a busy retail healthcare setting.' },
 ];
 
@@ -107,3 +107,26 @@ export function fmt(s: string): string {
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>');
 }
+
+/** "What people say". Avatars live in public/assets/people/. */
+export const testimonials = [
+  {
+    quote: "Maria is an exceptional addition to any team. She brings enthusiasm to every opportunity, especially in a challenging environment where a diverse range of expertise is required. Maria's contributions have been key to our company's success. She ensured all aspects of our work were cohesive and effective.",
+    name: 'Joshua T',
+    role: 'Owner, Universal Creative Solutions',
+    avatar: '/assets/people/joshua-t.webp',
+  },
+  {
+    quote: 'Beyond her strategic input, Maria served as a crucial liaison—holding me and the team accountable, which significantly boosted the operational efficiency of our content production. I highly recommend Maria for any company seeking a skilled and results-driven Marketing and Operations Manager.',
+    name: 'Colin N',
+    role: 'Writer, Universal Creative Solutions',
+    avatar: '/assets/people/colin-n.webp',
+  },
+];
+
+/** The dark card next to the testimonials. */
+export const testimonialHighlight = {
+  quote: 'Maria has implemented new technologies during several business transitions and has built systems from the ground up for clients. She is always willing to learn and adapt her technical skills to new environments making her a rare find as an employee or contractor.',
+  n: '100%',
+  l: 'Satisfaction rate',
+};

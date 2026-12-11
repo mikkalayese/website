@@ -828,6 +828,23 @@ html.modal-open { overflow: hidden; }
 .quote-card blockquote { margin: 0 0 24px; font-size: 20px; line-height: 1.45; letter-spacing: -.01em; }
 .quote-card figcaption { font-size: 15px; color: var(--muted); }
 
+/* Testimonials */
+.tm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+@media (max-width: 1000px) { .tm-grid { grid-template-columns: 1fr 1fr; } .tm-card--dark { grid-column: 1 / -1; } }
+@media (max-width: 680px) { .tm-grid { grid-template-columns: 1fr; } }
+.tm-card { margin: 0; background: var(--surface); border-radius: var(--radius); padding: clamp(28px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px; }
+.tm-card blockquote { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); flex: 1; }
+.tm-stars { display: flex; gap: 6px; }
+.tm-stars svg { width: 24px; height: 24px; fill: #ffcf1a; }
+.tm-card figcaption { display: flex; align-items: center; gap: 16px; font-size: 16px; color: var(--ink-2); line-height: 1.4; }
+.tm-card figcaption img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.tm-card figcaption strong { display: block; color: var(--ink); font-size: 18px; }
+.tm-card--dark { background: #2d2d2c; }
+.tm-card--dark blockquote { color: var(--on-dark); }
+.tm-stat { flex-direction: column; align-items: flex-start !important; gap: 4px !important; }
+.tm-stat__n { font-size: clamp(64px, 7vw, 96px); font-weight: 700; letter-spacing: -.05em; line-height: .9; color: var(--on-dark); }
+.tm-stat__l { color: var(--on-dark); font-size: 17px; }
+
 /* About (portfolio) */
 .pf-about__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 560px; }
 @media (max-width: 480px) { .pf-about__stats { grid-template-columns: 1fr; } }
@@ -874,7 +891,12 @@ html.modal-open { overflow: hidden; }
 .cs-result p { margin: 0; color: var(--ink-2); font-size: 16px; }
 .cs-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 560px) { .cs-evidence { grid-template-columns: 1fr; } }
-.cs-evidence__item { aspect-ratio: 16 / 10; border: 1px dashed rgba(18,18,18,.25); border-radius: var(--radius-sm); display: grid; place-items: center; padding: 16px; text-align: center; background: var(--bg-tint); }
+.cs-shot { margin: 0; }
+.cs-shot__img { display: block; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); background: var(--bg-tint); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.cs-shot__img:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -30px rgba(0,0,0,.4); }
+.cs-shot__img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.cs-shot figcaption { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 15px; color: var(--ink-2); }
+.cs-shot__tag { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
 .cs-foot { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 40px; }
 .cs-foot .eyebrow { margin-bottom: 14px; }
 .cs-next { display: flex; flex-direction: column; gap: 4px; text-decoration: none; max-width: 420px; text-align: right; }
@@ -941,8 +963,8 @@ html.tour-open, html.tour-open body { overflow: hidden; }
 .tour__cta { margin-top: 20px; }
 .tour__hint { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; font-weight: 600; font-size: 14px; color: var(--ink); }
 .tour__mouse { width: 18px; height: 28px; border: 2px solid var(--ink); border-radius: 10px; position: relative; }
-.tour__mouse::after { content: ""; position: absolute; left: 50%; top: 5px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); animation: wheel 1.4s var(--ease) infinite; }
-@keyframes wheel { from { transform: translateY(0); opacity: 1; } to { transform: translateY(9px); opacity: 0; } }
+.tour__mouse::after { content: ""; position: absolute; left: 50%; top: 14px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); animation: wheel 1.4s var(--ease) infinite; }
+@keyframes wheel { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-9px); opacity: 0; } }
 
 /* First stop: the hint sits centred at the bottom, over the whole desk */
 .tour[data-stop="0"] .tour__caps { left: 50%; top: auto; bottom: 28px; transform: translateX(-50%); width: min(460px, calc(100vw - 32px)); }

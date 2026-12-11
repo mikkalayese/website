@@ -89,7 +89,16 @@ const { c, next } = Astro.props as { c: CaseStudy; next: CaseStudy };
     {c.evidence && (
       <section class="cs-section">
         <h2 class="cs-h">Evidence</h2>
-        <div class="cs-evidence">{c.evidence.map((e) => <div class="cs-evidence__item" set:html={fmt(e)} />)}</div>
+        <div class="cs-evidence">
+          {c.evidence.map((e) => (
+            <figure class="cs-shot">
+              <a href={e.src} target="_blank" rel="noopener" class="cs-shot__img">
+                <img src={e.src} alt={e.alt} width="1600" height="1000" loading="lazy" decoding="async">
+              </a>
+              <figcaption>{e.caption}{e.illustrative && <span class="cs-shot__tag">Illustrative</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
     )}
 
