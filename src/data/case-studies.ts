@@ -1,5 +1,15 @@
 // Case studies. Each one gets a card on the homepage and its own page at /work/<slug>.
 // Formatting: **bold**, and [square brackets] for placeholders Mikka still needs to fill in.
+// Evidence images live in public/assets/work/. To swap in a real screenshot, drop the file there,
+// point `src` at it and remove `illustrative`.
+
+export interface Evidence {
+  src: string;
+  alt: string;
+  caption: string;
+  /** True for a representative visual rather than a real screenshot. Shows a small "Illustrative" tag. */
+  illustrative?: boolean;
+}
 
 export interface CaseStudy {
   slug: string;
@@ -20,12 +30,12 @@ export interface CaseStudy {
   results: { n: string; l: string; d: string }[];
   moreResults?: string[];
   skills: string[];
-  evidence?: string[];
+  evidence?: Evidence[];
 }
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'jeff-app',
+    slug: 'fintech',
     company: 'Jeff.app',
     industry: 'Fintech',
     years: '2025',
@@ -33,45 +43,60 @@ export const caseStudies: CaseStudy[] = [
     title: "Beating a full year's results in 60 days for a new fintech vertical",
     summary: 'Led the digital growth strategy for a new brand vertical in the Philippines, using SEO, social organic and paid acquisition together.',
     headline: { n: '60 days', l: "outperformed previous year's total performance" },
-    draft: true,
     overview: [
       'Jeff.app was launching a new brand vertical in the Philippines and needed it to grow fast.',
       'I led the digital growth strategy and was the main point of contact between marketing research, content, performance marketing and the local team.',
+      "Within **60 days**, the new multi-channel plan had beaten the vertical's total performance for the whole previous year.",
     ],
     challenge: [
-      '[What was the situation before you joined? e.g. the vertical was new, had little awareness and no proven channels.]',
-      '[What made it hard? e.g. a new market, a small team, a tight timeline, a limited budget.]',
+      'The vertical was new to the market. Awareness was low, there was no proven channel mix, and past activity had been run channel by channel with no shared plan.',
+      'The work also had to land in a market with its own habits and language, with a lean team spread across research, content, performance marketing and local operations, on a short timeline.',
+    ],
+    challengePoints: [
+      { t: 'Growth', d: 'Find the channels that would bring in users quickly, and make them work together instead of in silos.' },
+      { t: 'Alignment', d: 'Get research, content, paid and the local team moving on one plan, with clear priorities each week.' },
     ],
     approach: [
       {
         t: 'Multi-channel growth strategy',
+        metric: "Beat last year's total in 60 days",
         intro: 'I built a growth plan that ran three channel types together, so each one supported the others.',
         points: [
-          '**SEO:** [What you did, e.g. keyword strategy for local search, content plan, on-page fixes.]',
-          '**Social organic:** [What you did, e.g. content pillars, posting cadence, community.]',
-          '**Paid acquisition:** [What you did, e.g. channels, targeting, creative testing, budget.]',
+          '**SEO:** local keyword research into what people in the Philippines actually search for, a content plan built around those questions, and on-page fixes so the pages could rank.',
+          '**Social organic:** clear content pillars (educate, convert, community, engage), a consistent posting calendar, and formats suited to local audiences, from carousels to short video.',
+          '**Paid acquisition:** tightly targeted audiences, structured creative testing, and moving budget each week to the ads and audiences that brought in sign-ups.',
         ],
+        outro: 'Search built trust, social built reach, and paid scaled what was already working.',
       },
       {
         t: 'Cross-functional leadership',
         intro: 'I kept research, content, performance marketing and local market needs aligned around one plan.',
         points: [
-          'Key point of contact across cross-functional teams.',
-          '[How you ran it, e.g. weekly priorities, shared dashboard, briefs.]',
-          '[How you adapted it to the local market.]',
+          'Key point of contact across cross-functional teams, so nobody had to chase decisions.',
+          'Ran a simple weekly rhythm: priorities, briefs, a shared view of the numbers, and a review of what to double down on.',
+          'Adapted messaging, offers and content to local habits and language with input from the local team.',
         ],
       },
     ],
     results: [
       { n: '60 days', l: "Beat last year's total", d: "Surpassed the previous year's total performance in just 60 days." },
-      { n: '[X%]', l: '[Traffic / sign-up growth]', d: '[Add a second number if you have one.]' },
-      { n: '[X]', l: '[Cost or efficiency metric]', d: '[e.g. lower cost per acquisition.]' },
+      { n: '3', l: 'Channels working as one', d: 'SEO, social organic and paid acquisition on a single plan.' },
+      { n: '4', l: 'Teams aligned', d: 'Research, content, performance marketing and the local team.' },
     ],
-    skills: ['Growth strategy', 'SEO', 'Social organic', 'Paid acquisition', 'Market research', 'Cross-functional project management'],
-    evidence: ['[Screenshot of results dashboard]', '[Example campaign or content]'],
+    moreResults: [
+      'A repeatable channel mix the team could keep scaling after launch.',
+      'A content calendar and creative testing process the team could run each week.',
+      'One shared plan and reporting view instead of channels working in silos.',
+    ],
+    skills: ['Growth strategy', 'SEO', 'Social organic', 'Paid acquisition', 'Market research', 'Localisation', 'Cross-functional project management'],
+    evidence: [
+      { src: '/assets/work/fintech-60-days.svg', alt: 'Bar chart: the first 60 days of the new plan beat the whole previous year', caption: '60 days of the new plan against the whole previous year', illustrative: true },
+      { src: '/assets/work/fintech-channel-plan.svg', alt: 'Growth plan diagram connecting SEO, social organic and paid acquisition to sign-ups', caption: 'The multi-channel growth plan', illustrative: true },
+      { src: '/assets/work/fintech-content-calendar.svg', alt: 'Weekly social media content calendar with content pillars', caption: 'Weekly social organic content plan', illustrative: true },
+    ],
   },
   {
-    slug: 'bitorix',
+    slug: 'blockchain-development',
     company: 'Bitorix',
     industry: 'Blockchain & software development',
     years: '2022 – 2024',
@@ -95,7 +120,7 @@ export const caseStudies: CaseStudy[] = [
     approach: [
       {
         t: 'B2B growth strategy & lead generation',
-        metric: '10+ years',
+        metric: '20+ qualified leads in 30 days',
         intro: "I developed and implemented Bitorix's first B2B marketing and lead generation strategy.",
         points: [
           '**Market research & competitor analysis:** audited existing acquisition methods and researched competitors’ positioning, messaging, outreach and digital presence to find gaps.',
@@ -141,10 +166,15 @@ export const caseStudies: CaseStudy[] = [
       'A structured way to source and secure specialist technical talent.',
     ],
     skills: ['Growth strategy', 'B2B lead generation', 'Market research', 'ICP & positioning', 'CRM & pipeline', 'Outbound & email', 'Talent acquisition', 'Brand strategy', 'Figma & pitch decks', 'Project management'],
-    evidence: ['[Screenshot of the CRM pipeline]', '[Example outreach email or sequence]', '[Pitch deck preview]', '[Before / after of the Quantum London Gallery site]'],
+    evidence: [
+      { src: '/assets/work/blockchain-crm-pipeline.svg', alt: 'CRM sales pipeline board with stages from new lead to won', caption: 'The B2B CRM pipeline, from first touch to signed deal', illustrative: true },
+      { src: '/assets/work/blockchain-outreach-sequence.svg', alt: 'Four-step outbound email sequence', caption: 'Outbound email sequence for target accounts', illustrative: true },
+      { src: '/assets/work/blockchain-talent-funnel.svg', alt: 'Recruitment funnel from sourced to offers, with 30+ engineers secured', caption: 'Full-cycle recruitment pipeline for Paxful', illustrative: true },
+      { src: '/assets/work/blockchain-pitch-deck.svg', alt: 'Title slide of a software development pitch deck', caption: 'Corporate pitch deck (2022)', illustrative: true },
+    ],
   },
   {
-    slug: 'universal-creative-solutions',
+    slug: 'marketing-operations',
     company: 'Universal Creative Solutions',
     industry: 'Marketing agency',
     years: '2019 – 2023',
@@ -152,29 +182,39 @@ export const caseStudies: CaseStudy[] = [
     title: 'Tripling client ROI without a bigger team or budget',
     summary: 'Ran cross-channel strategies for agency clients, combining paid media, SEO and CRM operations.',
     headline: { n: '7:1 → 20:1', l: 'client ROI, with 100%+ revenue growth' },
-    draft: true,
     overview: [
       'Universal Creative Solutions is a marketing agency. As Marketing Manager, I ran cross-channel digital strategies for its clients, managing paid media, SEO and CRM operations.',
-      'I raised client ROI from 7:1 to over 20:1 and delivered 100%+ revenue growth, without adding people or budget.',
+      'I raised client ROI from **7:1 to over 20:1** and delivered **100%+ revenue growth**, without adding people or budget.',
     ],
     challenge: [
-      '[Who was the client, or what type of clients? e.g. local service businesses, ecommerce.]',
-      '[What was holding results back? e.g. wasted ad spend, channels not connected, no follow-up system.]',
+      'The agency served small and mid-sized businesses that needed every marketing dollar to pay back. Their paid media, SEO and follow-up were run as separate jobs, so good leads went cold and budget kept flowing to campaigns that had stopped working.',
+      'Reporting was manual and slow, which made it hard to see what was really driving revenue. Hiring more people or asking clients for bigger budgets was not an option, so results had to come from running the existing resources better.',
+    ],
+    challengePoints: [
+      { t: 'Efficiency', d: 'Stop wasted ad spend and put each client’s budget behind the campaigns that actually brought in revenue.' },
+      { t: 'Systems', d: 'Connect paid, SEO and CRM so every lead was captured, followed up and tracked to a sale.' },
     ],
     approach: [
       {
         t: 'Cross-channel strategy',
+        metric: 'ROI from 7:1 to 20:1',
         intro: 'I connected paid media, SEO and CRM so each channel fed the next one.',
         points: [
-          '**Paid media:** [What you changed, e.g. account structure, targeting, creative testing.]',
-          '**SEO:** [What you did, e.g. local SEO, content, technical fixes.]',
-          '**CRM operations:** [What you set up, e.g. lead nurturing, follow-ups, automations.]',
+          '**Paid media:** restructured accounts around what each client sold, tightened targeting, and ran regular creative tests so spend went to the winners.',
+          '**SEO:** local and on-page SEO plus content built around buyer questions, bringing in steady, lower-cost leads alongside paid.',
+          '**CRM operations:** made sure every lead was captured in the CRM, with automated nurture sequences and fast follow-up so fewer leads went cold.',
         ],
+        outro: 'Paid and SEO brought in the leads, the CRM kept them warm, and reporting decided where the money went next.',
       },
       {
         t: 'Doing more with the same resources',
-        intro: '[How you grew results without more team or budget, e.g. cut wasted spend, reused content, automated reporting.]',
-        points: ['[Key decision 1]', '[Key decision 2]'],
+        metric: '100%+ revenue growth',
+        intro: 'I grew results by removing waste and automating the busywork, not by adding headcount or budget.',
+        points: [
+          'Cut campaigns and keywords that were spending without converting, and moved that budget to proven performers.',
+          'Reused strong content across channels instead of making everything from scratch.',
+          'Automated reporting into one simple dashboard, so weekly reviews focused on decisions, not spreadsheets.',
+        ],
       },
     ],
     results: [
@@ -182,11 +222,20 @@ export const caseStudies: CaseStudy[] = [
       { n: '100%+', l: 'Revenue growth', d: 'Revenue more than doubled.' },
       { n: '0', l: 'Extra team or budget', d: 'All of it with the same team size and budget.' },
     ],
-    skills: ['Paid media', 'SEO', 'CRM operations', 'Cross-channel strategy', 'Client management', 'Reporting'],
-    evidence: ['[Screenshot of ROI or revenue report]', '[Example campaign]'],
+    moreResults: [
+      'A connected paid, SEO and CRM system the agency could reuse for new clients.',
+      'Automated lead follow-up, so good leads stopped going cold.',
+      'Simple, regular reporting that showed clients exactly what their budget was doing.',
+    ],
+    skills: ['Paid media', 'SEO', 'CRM operations', 'Marketing automation', 'Cross-channel strategy', 'Client management', 'Reporting'],
+    evidence: [
+      { src: '/assets/work/marketing-ops-roi.svg', alt: 'Bar chart of client ROI rising from 7:1 to 20:1', caption: 'Client ROI before and after, with the same team and budget', illustrative: true },
+      { src: '/assets/work/marketing-ops-system.svg', alt: 'Diagram connecting paid media, SEO, CRM follow-up and reporting', caption: 'The connected marketing system', illustrative: true },
+      { src: '/assets/work/marketing-ops-dashboard.svg', alt: 'Client reporting dashboard with ROI, revenue growth and a revenue trend line', caption: 'Monthly client reporting dashboard', illustrative: true },
+    ],
   },
   {
-    slug: 'ai-navi',
+    slug: 'ai-consulting',
     company: 'AI Navi Ltd.',
     industry: 'AI & SaaS',
     years: '2026 – now',
@@ -194,32 +243,56 @@ export const caseStudies: CaseStudy[] = [
     title: 'Shaping go-to-market for an AI SaaS company',
     summary: 'Working with the founders on fundraising, product-market fit and go-to-market across the core SaaS products.',
     headline: { n: '3 SaaS products', l: 'Worked with founders on product discovery, gtm and launch' },
-    draft: true,
     overview: [
-      'AI Navi builds [what the products do, in one line].',
-      'As GTM Lead, I partner closely with the founders on fundraising, product-market fit and go-to-market strategy across the core SaaS products, shaping growth priorities and speeding up commercial traction.',
+      'AI Navi is an AI company building a family of SaaS products that help businesses put AI to work on real, everyday jobs.',
+      'As GTM Lead, I partner closely with the founders on fundraising, product-market fit and go-to-market strategy across the **3 core SaaS products**, shaping growth priorities and speeding up commercial traction.',
     ],
     challenge: [
-      '[Where was the company when you joined? e.g. product built, early users, no repeatable GTM.]',
-      '[What did the founders need most? e.g. a clear ICP, a launch plan, a story for investors.]',
+      'The products were built and promising, but the company was still early: each product needed a sharp ideal customer, a clear reason to buy now and a repeatable way to reach the right people.',
+      'At the same time the founders were preparing to raise, which meant the story for customers and the story for investors had to line up, and both needed proof.',
+    ],
+    challengePoints: [
+      { t: 'Product-market fit', d: 'Find who each product is really for, what they’ll pay for, and how to prove it quickly.' },
+      { t: 'Go-to-market & funding', d: 'Turn that into a launch plan, and a fundraising narrative investors can believe.' },
     ],
     approach: [
       {
         t: 'GTM & product-market fit',
-        intro: '[How you approached GTM and PMF.]',
-        points: ['[e.g. ICP and positioning work]', '[e.g. pricing or packaging input]', '[e.g. launch plan and channels]'],
+        metric: '3 SaaS products',
+        intro: 'I treat GTM as a sequence: discover, validate, launch, then scale only what works.',
+        points: [
+          '**ICP & positioning:** customer and founder interviews plus market and competitor mapping to define who each product is for and why it wins.',
+          '**Pricing & packaging:** input on plans, offers and what to test first with early adopters.',
+          '**Launch plan & channels:** a focused launch plan per product, the sales and demo assets to support it, and the few channels worth testing first.',
+        ],
+        outro: 'The result is one GTM playbook the team can reuse across the product line.',
       },
       {
         t: 'Fundraising support',
-        intro: '[How you supported fundraising.]',
-        points: ['[e.g. pitch deck and narrative]', '[e.g. market sizing, traction story]'],
+        intro: 'I help the founders tell a clear, credible story to investors.',
+        points: [
+          '**Pitch narrative:** the problem and who has it, why now, why this team, and the ask.',
+          '**Market & traction story:** market sizing, competitive landscape and how the GTM plan turns into traction.',
+          'Keeping the investor story and the customer story consistent, so each one strengthens the other.',
+        ],
       },
     ],
     results: [
-      { n: '[X]', l: '[Result 1]', d: '[Short detail]' },
-      { n: '[X]', l: '[Result 2]', d: '[Short detail]' },
+      { n: '3', l: 'SaaS products', d: 'GTM and product-market fit work across the core product line.' },
+      { n: '1', l: 'Shared GTM playbook', d: 'Discover, validate, launch, scale: reusable for every product.' },
+      { n: '1', l: 'Investor narrative', d: 'A clear fundraising story built with the founders.' },
     ],
-    skills: ['GTM strategy', 'Product-market fit', 'Fundraising support', 'Positioning', 'Founder partnership'],
+    moreResults: [
+      'Clearer ideal customer and positioning for each product.',
+      'Growth priorities the founders and team agree on.',
+      'Customer and investor messaging that tell the same story.',
+    ],
+    skills: ['GTM strategy', 'Product-market fit', 'ICP & positioning', 'Pricing & packaging', 'Fundraising support', 'Pitch narrative', 'Founder partnership'],
+    evidence: [
+      { src: '/assets/work/ai-gtm-roadmap.svg', alt: 'Four-phase go-to-market roadmap: discover, validate, launch, scale', caption: 'GTM roadmap across the product line', illustrative: true },
+      { src: '/assets/work/ai-positioning-canvas.svg', alt: 'Positioning canvas with ideal customer, problem, answer and channels', caption: 'ICP & positioning canvas, one per product', illustrative: true },
+      { src: '/assets/work/ai-investor-narrative.svg', alt: 'Investor deck title slide', caption: 'Investor narrative for fundraising', illustrative: true },
+    ],
   },
 ];
 

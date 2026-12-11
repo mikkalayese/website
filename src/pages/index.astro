@@ -8,6 +8,7 @@ import { caseStudies } from '../data/case-studies';
 import {
   BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
   proof, glance, fit, capabilities, tools, engagements, process, experience, fmt,
+  testimonials, testimonialHighlight,
 } from '../data/profile';
 
 const posts = (await getPosts()).slice(0, 3);
@@ -206,14 +207,25 @@ const posts = (await getPosts()).slice(0, 3);
           <p class="eyebrow">06 — What people say</p>
           <h2 class="h2">In <em>their words.</em></h2>
         </div>
-        <div class="cards-2">
-          <figure class="card quote-card reveal">
-            <blockquote><span class="ph">[Short quote from a founder or manager, e.g. at AI Navi or Jeff.app. 1–3 sentences about the result you delivered.]</span></blockquote>
-            <figcaption><span class="ph">[Name]</span> · <span class="ph">[Role, Company]</span></figcaption>
-          </figure>
-          <figure class="card quote-card reveal" style="--d:.1s">
-            <blockquote><span class="ph">[Second quote, e.g. from Bitorix or a UCS client, about how you work.]</span></blockquote>
-            <figcaption><span class="ph">[Name]</span> · <span class="ph">[Role, Company]</span></figcaption>
+        <div class="tm-grid">
+          {testimonials.map((q, i) => (
+            <figure class="tm-card reveal" style={`--d:${i * 0.08}s`}>
+              <div class="tm-stars" role="img" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>)}
+              </div>
+              <blockquote>{q.quote}</blockquote>
+              <figcaption>
+                <img src={q.avatar} alt="" width="56" height="56" loading="lazy">
+                <span><strong>{q.name}</strong>{q.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <figure class="tm-card tm-card--dark reveal" style="--d:.16s">
+            <blockquote>&ldquo;{testimonialHighlight.quote}&rdquo;</blockquote>
+            <figcaption class="tm-stat">
+              <span class="tm-stat__n">{testimonialHighlight.n}</span>
+              <span class="tm-stat__l">{testimonialHighlight.l}</span>
+            </figcaption>
           </figure>
         </div>
       </div>
