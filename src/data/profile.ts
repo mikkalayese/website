@@ -11,10 +11,10 @@ export const ROLE = 'Fractional GTM & Growth Lead';
 
 /** Headline results, shown under the hero. */
 export const proof = [
-  { n: '60 days', l: "to beat the previous year's total performance", by: 'Jeff.app · Fintech', href: '/work/jeff-app' },
-  { n: '7:1 → 20:1', l: 'client ROI, with the same team and budget', by: 'Universal Creative Solutions · Agency', href: '/work/universal-creative-solutions' },
-  { n: '20+', l: 'qualified B2B leads in the first 30 days', by: 'Bitorix · Blockchain dev', href: '/work/bitorix' },
-  { n: '30+', l: 'engineers hired for key client Paxful', by: 'Bitorix · Talent acquisition', href: '/work/bitorix' },
+  { n: '60 days', l: "outperformed the previous year's total performance", by: 'Fintech company', href: '/work/jeff-app' },
+  { n: '7:1 → 20:1', l: 'client ROI, with the same team and budget', by: 'Marketing Operations Agency', href: '/work/universal-creative-solutions' },
+  { n: '10+ years', l: 'remote digital marketing experience', by: 'Bitorix · Blockchain dev', href: '/work/bitorix' },
+  { n: '30+', l: 'engineers hired for a blockchain developmentcompany', by: 'Bitorix · Talent acquisition', href: '/work/bitorix' },
 ];
 
 /** "At a glance": the facts a hiring manager scans for. */

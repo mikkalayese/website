@@ -32,7 +32,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Marketing Project Manager',
     title: "Beating a full year's results in 60 days for a new fintech vertical",
     summary: 'Led the digital growth strategy for a new brand vertical in the Philippines, using SEO, social organic and paid acquisition together.',
-    headline: { n: '60 days', l: "to beat the previous year's total performance" },
+    headline: { n: '60 days', l: "outperformed previous year's total performance" },
     draft: true,
     overview: [
       'Jeff.app was launching a new brand vertical in the Philippines and needed it to grow fast.',
@@ -78,7 +78,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Marketing & Recruiting Manager',
     title: 'Building a dual growth engine for a blockchain development agency',
     summary: 'I built two growth engines from scratch: one to bring in clients, and another to deliver the talent needed to serve them.',
-    headline: { n: '20+', l: 'qualified B2B leads in the first 30 days' },
+    headline: { n: '10+ years', l: 'remote digital marketing experience' },
     overview: [
       'Bitorix, a blockchain software development agency, needed a more structured way to grow its business and deliver projects for its clients.',
       'I led a dual growth strategy and built two functions from the ground up: a **B2B client acquisition engine** to bring in new business, and a **talent acquisition pipeline** to source specialist engineers.',
@@ -95,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
     approach: [
       {
         t: 'B2B growth strategy & lead generation',
-        metric: '20+ qualified leads in 30 days',
+        metric: '10+ years',
         intro: "I developed and implemented Bitorix's first B2B marketing and lead generation strategy.",
         points: [
           '**Market research & competitor analysis:** audited existing acquisition methods and researched competitors’ positioning, messaging, outreach and digital presence to find gaps.',
