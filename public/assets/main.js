@@ -219,6 +219,34 @@ const NEWSLETTER_ENDPOINT = "/api/subscribe";
     });
   }
 
+  // Hero 3D scene (Spline). Loads the viewer from Spline's CDN after the page is ready.
+  // Shows the photo instead if the viewer can't load or the visitor prefers reduced motion.
+  const scene = document.querySelector("[data-scene]");
+  if (scene) {
+    const fallback = () => {
+      if (scene.classList.contains("is-ready") || scene.querySelector("img")) return;
+      const img = new Image();
+      img.src = scene.dataset.fallback; img.alt = scene.dataset.fallbackAlt || "";
+      scene.replaceChildren(img);
+      scene.classList.add("is-fallback");
+    };
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !scene.dataset.scene) {
+      fallback();
+    } else {
+      const start = () => import("https://cdn.spline.design/@splinetool/viewer@2.0.246/build/spline-viewer.js").then(() => {
+        const viewer = document.createElement("spline-viewer");
+        viewer.setAttribute("url", scene.dataset.scene);
+        viewer.setAttribute("loading", "eager");
+        viewer.addEventListener("load-complete", () => scene.classList.add("is-ready"), { once: true });
+        scene.appendChild(viewer);
+        // Nothing after 20s (blocked or failed): show the photo
+        setTimeout(() => { if (!scene.classList.contains("is-ready")) { viewer.remove(); fallback(); } }, 20000);
+      }).catch(fallback);
+      if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+    }
+  }
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

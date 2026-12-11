@@ -4,7 +4,7 @@ import PostCard from '../components/PostCard.astro';
 import { getPosts } from '../lib/posts';
 import { caseStudies } from '../data/case-studies';
 import {
-  BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
+  BOOKING_URL, CALL_URL, SPLINE_URL, LINKEDIN_URL, NAME, ROLE,
   proof, glance, fit, capabilities, tools, engagements, process, experience, fmt,
 } from '../data/profile';
 
@@ -39,9 +39,9 @@ const posts = (await getPosts()).slice(0, 3);
         </div>
 
         <div class="pf-hero__media reveal-up" style="--d: .7s">
-          <div class="portrait">
-            <img src="/assets/mikka.webp" width="864" height="1184" alt="Mikka Layese">
-          </div>
+          <!-- 3D scene from Spline, loaded by main.js. Falls back to the photo if it can't load
+               or the visitor prefers reduced motion. -->
+          <div class="scene" data-scene={SPLINE_URL} data-fallback="/assets/mikka.webp" data-fallback-alt="Mikka Layese"></div>
           <div class="chip chip--float chip--a">Strategy → Systems</div>
           <div class="chip chip--float chip--b">Systems → Growth</div>
         </div>
@@ -224,7 +224,16 @@ const posts = (await getPosts()).slice(0, 3);
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <div class="container about pf-about">
-        <div class="about__copy reveal">
+        <div class="about__media reveal">
+          <div class="portrait">
+            <img src="/assets/mikka.webp" width="864" height="1184" loading="lazy" alt="Mikka Layese holding up blue heart-shaped sunglasses">
+          </div>
+          <div class="stat">
+            <span class="stat__n">4M+</span>
+            <span class="stat__l">views on my comedy channel</span>
+          </div>
+        </div>
+        <div class="about__copy reveal" style="--d:.1s">
           <p class="eyebrow">07 — About</p>
           <h2 class="h2">Hi, I'm Mikka.</h2>
           <p class="lead">
@@ -235,11 +244,10 @@ const posts = (await getPosts()).slice(0, 3);
             I work the 80/20 way: find the few things that move the numbers, do them properly, and skip the rest.
             Outside client work I run a comedy channel with 4M+ views, which taught me more about content that travels than any course.
           </p>
-        </div>
-        <div class="pf-about__stats reveal" style="--d:.1s">
-          <div class="mini-stat"><span class="mini-stat__n">4M+</span><span class="mini-stat__l">views on my comedy channel</span></div>
+          <div class="pf-about__stats">
           <div class="mini-stat"><span class="mini-stat__n">5</span><span class="mini-stat__l">industries: AI, SaaS, fintech, blockchain, agency</span></div>
           <div class="mini-stat"><span class="mini-stat__n">2</span><span class="mini-stat__l">growth functions built from zero at Bitorix</span></div>
+          </div>
         </div>
       </div>
     </section>

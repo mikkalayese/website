@@ -6,6 +6,9 @@ export const BOOKING_URL = '';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mikkalayese';
 export const CALL_URL = BOOKING_URL || LINKEDIN_URL;
 
+/** Hero 3D scene. Paste the URL from Spline: Export → Spline Viewer → Update (a prod.spline.design link). */
+export const SPLINE_URL = 'https://draft.spline.design/UuyHzDmQR-S53znx/scene.splinecode';
+
 export const NAME = 'Mikka Layese';
 export const ROLE = 'Fractional GTM & Growth Lead';
 
