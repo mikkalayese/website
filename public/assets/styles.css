@@ -963,8 +963,8 @@ html.tour-open, html.tour-open body { overflow: hidden; }
 .tour__cta { margin-top: 20px; }
 .tour__hint { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; font-weight: 600; font-size: 14px; color: var(--ink); }
 .tour__mouse { width: 18px; height: 28px; border: 2px solid var(--ink); border-radius: 10px; position: relative; }
-.tour__mouse::after { content: ""; position: absolute; left: 50%; top: 5px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); animation: wheel 1.4s var(--ease) infinite; }
-@keyframes wheel { from { transform: translateY(0); opacity: 1; } to { transform: translateY(9px); opacity: 0; } }
+.tour__mouse::after { content: ""; position: absolute; left: 50%; top: 14px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: var(--accent); animation: wheel 1.4s var(--ease) infinite; }
+@keyframes wheel { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-9px); opacity: 0; } }
 
 /* First stop: the hint sits centred at the bottom, over the whole desk */
 .tour[data-stop="0"] .tour__caps { left: 50%; top: auto; bottom: 28px; transform: translateX(-50%); width: min(460px, calc(100vw - 32px)); }

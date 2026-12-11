@@ -11,8 +11,8 @@ export interface TourStop {
 export const tourStops: TourStop[] = [
   {
     eyebrow: 'The tour',
-    title: 'Scroll down to explore',
-    text: 'Scroll, swipe or use the arrow keys to move around the desk. Press Esc to leave at any time.',
+    title: 'Scroll up to explore',
+    text: 'Scroll or swipe up, or use the arrow keys, to move around the desk. Press Esc to leave at any time.',
   },
   {
     eyebrow: "Hi, I'm Mikka",
