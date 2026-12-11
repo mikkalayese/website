@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import DeskTour from '../components/DeskTour.astro';
+import FreebieModal from '../components/FreebieModal.astro';
 import { getPosts } from '../lib/posts';
 import { caseStudies } from '../data/case-studies';
 import {
@@ -103,13 +104,8 @@ const posts = (await getPosts()).slice(0, 3);
         <div class="case-grid">
           {caseStudies.map((c, i) => (
             <a class="case-card reveal" style={`--d:${(i % 2) * 0.08}s`} href={`/work/${c.slug}`}>
-              <div class="case-card__top">
-                <span class="case-card__co">{c.company}</span>
-                <span class="case-card__meta">{c.industry} · {c.years}</span>
-              </div>
-              <p class="case-card__n" set:html={fmt(c.headline.n)} />
-              <p class="case-card__l" set:html={fmt(c.headline.l)} />
-              <h3 class="h3 case-card__t">{c.title}</h3>
+              <p class="case-card__meta">{c.industry} · {c.years}</p>
+              <h3 class="case-card__t">{c.title}</h3>
               <p class="case-card__s">{c.summary}</p>
               <span class="case-card__more">Read case study <span aria-hidden="true">→</span></span>
             </a>
@@ -149,7 +145,7 @@ const posts = (await getPosts()).slice(0, 3);
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">04 — Ways to work together</p>
-          <h2 class="h2">Fractional, project, <em>or full-time.</em></h2>
+          <h2 class="h2">Fractional, project, <em>or outsourced.</em></h2>
         </div>
 
         <div class="services">
@@ -181,7 +177,12 @@ const posts = (await getPosts()).slice(0, 3);
           <h2 class="h2">7+ years, <em>startups to agencies.</em></h2>
           <p class="note exp-wrap__note">From retail healthcare to blockchain, fintech and AI: every role added a new market, channel or system to the toolkit.</p>
           <a href={LINKEDIN_URL} class="link-arrow" target="_blank" rel="noopener">Full profile on LinkedIn <span aria-hidden="true">→</span></a>
-          <p class="micro"><span class="ph">[Optional: add a "Download CV" button: drop the PDF in public/ and link it here]</span></p>
+          <div class="exp-wrap__cta">
+            <button type="button" class="btn btn--dark" data-freebie="/Mikka_Layese_CV.pdf" data-freebie-download="Mikka_Layese_CV.pdf"
+              data-freebie-list="cv" data-freebie-title="my CV" data-freebie-eyebrow="Download CV"
+              data-freebie-text="Enter your email and the PDF downloads straight away."
+              data-freebie-submit="Download CV">Download my CV <span aria-hidden="true">↓</span></button>
+          </div>
         </div>
         <ol class="timeline">
           {experience.map((e, i) => (
@@ -281,5 +282,7 @@ const posts = (await getPosts()).slice(0, 3);
         </div>
       </div>
     </section>
+
+    <FreebieModal />
 
 </Base>
