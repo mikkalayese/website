@@ -234,15 +234,31 @@ const NEWSLETTER_ENDPOINT = "/api/subscribe";
     if (reduce || !scene.dataset.scene) {
       fallback();
     } else {
-      const start = () => import("https://cdn.spline.design/@splinetool/viewer@2.0.246/build/spline-viewer.js").then(() => {
-        const viewer = document.createElement("spline-viewer");
-        viewer.setAttribute("url", scene.dataset.scene);
-        viewer.setAttribute("loading", "eager");
-        viewer.addEventListener("load-complete", () => scene.classList.add("is-ready"), { once: true });
-        scene.appendChild(viewer);
-        // Nothing after 20s (blocked or failed): show the photo
-        setTimeout(() => { if (!scene.classList.contains("is-ready")) { viewer.remove(); fallback(); } }, 20000);
-      }).catch(fallback);
+      const url = scene.dataset.scene;
+      const ready = () => scene.classList.add("is-ready");
+      // Nothing after 20s (blocked or failed): show the photo
+      const giveUp = (el) => setTimeout(() => { if (!scene.classList.contains("is-ready")) { el.remove(); fallback(); } }, 20000);
+      const start = /\.splinecode(\?|$)/.test(url)
+        // Exported scene file: Spline's <spline-viewer> web component
+        ? () => import("https://cdn.spline.design/@splinetool/viewer@2.0.246/build/spline-viewer.js").then(() => {
+            const viewer = document.createElement("spline-viewer");
+            viewer.setAttribute("url", url);
+            viewer.setAttribute("loading", "eager");
+            viewer.addEventListener("load-complete", ready, { once: true });
+            scene.appendChild(viewer);
+            giveUp(viewer);
+          }).catch(fallback)
+        // Published page (my.spline.design/...): embed it in an iframe
+        : () => {
+            const frame = document.createElement("iframe");
+            frame.src = url;
+            frame.title = "3D scene";
+            frame.setAttribute("frameborder", "0");
+            frame.setAttribute("allow", "autoplay; fullscreen");
+            frame.addEventListener("load", ready, { once: true });
+            scene.appendChild(frame);
+            giveUp(frame);
+          };
       if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
     }
   }

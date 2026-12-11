@@ -897,7 +897,9 @@ html.modal-open { overflow: hidden; }
 }
 @keyframes scene-wait { from { opacity: .55; } to { opacity: 1; } }
 .scene.is-ready::before { opacity: 0; animation: none; }
-.scene spline-viewer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s var(--ease); }
-.scene.is-ready spline-viewer { opacity: 1; }
+.scene spline-viewer, .scene iframe { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; opacity: 0; transition: opacity .8s var(--ease); }
+.scene.is-ready spline-viewer, .scene.is-ready iframe { opacity: 1; }
+/* On touch screens the scene doesn't catch swipes, so the page always scrolls */
+@media (hover: none) { .scene spline-viewer, .scene iframe { pointer-events: none; } }
 .scene.is-fallback::before { animation: none; }
 .scene.is-fallback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
