@@ -1,0 +1,51 @@
+// Stops of the 3D desk tour in the hero, in order.
+// The camera flies to each one; the caption shows beside (desktop) or under (phone) the scene.
+
+export interface TourStop {
+  eyebrow: string;
+  title: string;
+  text: string;
+  link?: { href: string; label: string };
+}
+
+export const tourStops: TourStop[] = [
+  {
+    eyebrow: 'The tour',
+    title: 'Scroll to explore',
+    text: 'Scroll, swipe or use the arrow keys to move around the desk. Press Esc to leave at any time.',
+  },
+  {
+    eyebrow: "Hi, I'm Mikka",
+    title: 'I build the growth engine, not just the campaigns.',
+    text: "Fractional GTM & growth lead for AI, SaaS, fintech and Web3. Here's what I bring.",
+  },
+  {
+    eyebrow: '01 · GTM strategy & PMF',
+    title: 'What to sell, to whom, and how to launch it.',
+    text: 'At AI Navi I partner with the founders on fundraising, product-market fit and go-to-market across the core SaaS products.',
+    link: { href: '/work/ai-navi', label: 'AI Navi case study' },
+  },
+  {
+    eyebrow: '02 · Growth & acquisition',
+    title: 'Find the channels that work, then scale them.',
+    text: "At Jeff.app, a multi-channel plan across SEO, social organic and paid beat the previous year's total performance in 60 days.",
+    link: { href: '/work/jeff-app', label: 'Jeff.app case study' },
+  },
+  {
+    eyebrow: '03 · Content & brand',
+    title: 'Content and brand people stop for.',
+    text: 'At Bitorix I set a clearer market position and messaging, and led brand strategy across channels. My own comedy channel has 4M+ views.',
+    link: { href: '/work/bitorix', label: 'Bitorix case study' },
+  },
+  {
+    eyebrow: '04 · Marketing ops & systems',
+    title: 'The systems that keep growth coming.',
+    text: 'At Universal Creative Solutions, connecting paid media, SEO and CRM took client ROI from 7:1 to over 20:1 with the same team and budget.',
+    link: { href: '/work/universal-creative-solutions', label: 'UCS case study' },
+  },
+  {
+    eyebrow: "Let's talk",
+    title: "See if I'm the right fit in 30 minutes.",
+    text: 'Fractional, project or full-time: book a free intro call and tell me what you need.',
+  },
+];
