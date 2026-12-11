@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import { caseStudies, type CaseStudy } from '../../data/case-studies';
+import { CALL_URL, fmt } from '../../data/profile';
+
+export function getStaticPaths() {
+  return caseStudies.map((c, i) => ({
+    params: { slug: c.slug },
+    props: { c, next: caseStudies[(i + 1) % caseStudies.length] },
+  }));
+}
+
+const { c, next } = Astro.props as { c: CaseStudy; next: CaseStudy };
+---
+<Base title={`${c.title} — ${c.company} case study · Mikka Layese`} description={c.summary} current="work">
+
+  <section class="hero page-hero cs-hero">
+    <div class="container">
+      <a href="/#work" class="post-back">← All work</a>
+      <p class="eyebrow hero__eyebrow reveal-up">{c.company} · {c.industry}</p>
+      <h1 class="hero__title cs-title reveal-up" style="--d:.1s">{c.title}</h1>
+      <dl class="cs-meta reveal-up" style="--d:.2s">
+        <div><dt>Company</dt><dd>{c.company}</dd></div>
+        <div><dt>Industry</dt><dd>{c.industry}</dd></div>
+        <div><dt>My role</dt><dd>{c.role}</dd></div>
+        <div><dt>When</dt><dd>{c.years}</dd></div>
+      </dl>
+      {c.draft && <p class="micro reveal-up" style="--d:.3s"><span class="ph">[Draft: highlighted text is a placeholder. Fill it in src/data/case-studies.ts]</span></p>}
+    </div>
+  </section>
+
+  <!-- Headline numbers -->
+  <section class="cs-results-strip">
+    <div class="container">
+      <ul class="proof__grid">
+        {c.results.map((r) => (
+          <li><div><span class="proof__n" set:html={fmt(r.n)} /><span class="proof__l" set:html={fmt(r.l)} /></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <article class="container cs-body">
+    <section class="cs-section">
+      <h2 class="cs-h">Overview</h2>
+      <div class="prose">{c.overview.map((p) => <p set:html={fmt(p)} />)}</div>
+    </section>
+
+    <section class="cs-section">
+      <h2 class="cs-h">The challenge</h2>
+      <div class="prose">{c.challenge.map((p) => <p set:html={fmt(p)} />)}</div>
+      {c.challengePoints && (
+        <div class="cards-2 cs-challenges">
+          {c.challengePoints.map((p) => <div class="card"><h3 class="h3">{p.t}</h3><p>{p.d}</p></div>)}
+        </div>
+      )}
+    </section>
+
+    <section class="cs-section">
+      <h2 class="cs-h">What I did</h2>
+      <ol class="cs-steps">
+        {c.approach.map((a, i) => (
+          <li>
+            <span class="cs-steps__n">0{i + 1}</span>
+            <div>
+              <h3 class="h3">{a.t}</h3>
+              {a.metric && <p class="cs-metric">{a.metric}</p>}
+              <div class="prose">
+                <p set:html={fmt(a.intro)} />
+                <ul>{a.points.map((p) => <li set:html={fmt(p)} />)}</ul>
+                {a.outro && <p set:html={fmt(a.outro)} />}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cs-section">
+      <h2 class="cs-h">The results</h2>
+      <div class="cs-results">
+        {c.results.map((r) => (
+          <div class="cs-result"><span class="cs-result__n" set:html={fmt(r.n)} /><strong set:html={fmt(r.l)} /><p set:html={fmt(r.d)} /></div>
+        ))}
+      </div>
+      {c.moreResults && <div class="prose"><ul>{c.moreResults.map((r) => <li set:html={fmt(r)} />)}</ul></div>}
+    </section>
+
+    {c.evidence && (
+      <section class="cs-section">
+        <h2 class="cs-h">Evidence</h2>
+        <div class="cs-evidence">{c.evidence.map((e) => <div class="cs-evidence__item" set:html={fmt(e)} />)}</div>
+      </section>
+    )}
+
+    <section class="cs-section">
+      <h2 class="cs-h">Skills used</h2>
+      <ul class="pillars">{c.skills.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <div class="cs-foot">
+      <div>
+        <p class="eyebrow">Need something similar?</p>
+        <a href={CALL_URL} class="btn btn--accent" target="_blank" rel="noopener">Book a 30-min call</a>
+      </div>
+      <a href={`/work/${next.slug}`} class="cs-next">
+        <span class="eyebrow">Next case study</span>
+        <strong>{next.company}</strong>
+        <span>{next.title} →</span>
+      </a>
+    </div>
+  </article>
+
+</Base>
