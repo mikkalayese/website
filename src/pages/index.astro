@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
+import DeskTour from '../components/DeskTour.astro';
 import { getPosts } from '../lib/posts';
 import { caseStudies } from '../data/case-studies';
 import {
-  BOOKING_URL, CALL_URL, SPLINE_URL, LINKEDIN_URL, NAME, ROLE,
+  BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
   proof, glance, fit, capabilities, tools, engagements, process, experience, fmt,
 } from '../data/profile';
 
@@ -39,11 +40,7 @@ const posts = (await getPosts()).slice(0, 3);
         </div>
 
         <div class="pf-hero__media reveal-up" style="--d: .7s">
-          <!-- 3D scene from Spline, loaded by main.js. Falls back to the photo if it can't load
-               or the visitor prefers reduced motion. -->
-          <div class="scene" data-scene={SPLINE_URL} data-fallback="/assets/mikka.webp" data-fallback-alt="Mikka Layese"></div>
-          <div class="chip chip--float chip--a">Strategy → Systems</div>
-          <div class="chip chip--float chip--b">Systems → Growth</div>
+          <DeskTour />
         </div>
       </div>
     </section>

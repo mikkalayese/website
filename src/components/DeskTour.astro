@@ -1,0 +1,71 @@
+---
+// 3D desk in the hero. Click it to open a full-screen tour:
+// laptop → the four specialties on the board → the phone with the booking link.
+// The scene is drawn by src/scripts/desk-tour.js (three.js), loaded after the page.
+import { tourStops } from '../data/tour';
+import { CALL_URL, LINKEDIN_URL } from '../data/profile';
+const last = tourStops.length - 1;
+---
+<div class="desk" data-desk data-call={CALL_URL}>
+  <div class="desk__stage" data-desk-stage>
+    <noscript><img src="/assets/mikka.webp" width="864" height="1184" alt="Mikka Layese"></noscript>
+  </div>
+  <button type="button" class="desk__open" data-desk-open aria-haspopup="dialog" hidden>
+    <span class="desk__ping" aria-hidden="true"></span> Click to explore
+  </button>
+</div>
+
+<div class="tour" data-tour role="dialog" aria-modal="true" aria-label="Desk tour: what I bring" hidden>
+  <div class="tour__stage" data-tour-stage></div>
+
+  <div class="tour__caps" data-tour-caps aria-live="polite">
+    {tourStops.map((s, i) => (
+      <section class="tour__cap" data-cap={i} hidden={i !== 0}>
+        <p class="tour__eyebrow">{s.eyebrow}</p>
+        <h2 class="tour__title">{s.title}</h2>
+        <p class="tour__text">{s.text}</p>
+        {i === 0 && <p class="tour__hint" aria-hidden="true"><span class="tour__mouse"></span> Scroll</p>}
+        {s.link && <a class="link-arrow tour__link" href={s.link.href}>{s.link.label} <span aria-hidden="true">→</span></a>}
+        {i === last && (
+          <div class="btn-row tour__cta">
+            <a href={CALL_URL} class="btn btn--accent" target="_blank" rel="noopener">Book a call</a>
+            <a href={LINKEDIN_URL} class="btn btn--ghost" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <div class="tour__bar">
+    <button type="button" class="tour__arrow" data-tour-prev aria-label="Previous stop">↑</button>
+    <ol class="tour__dots">
+      {tourStops.map((s, i) => (
+        <li><button type="button" data-tour-dot={i} aria-label={`Go to: ${s.eyebrow}`}></button></li>
+      ))}
+    </ol>
+    <button type="button" class="tour__arrow" data-tour-next aria-label="Next stop">↓</button>
+  </div>
+
+  <button type="button" class="tour__close" data-tour-close aria-label="Close the tour">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<script>
+  // Load three.js and the scene once the page has finished loading, so the hero stays fast.
+  const desk = document.querySelector<HTMLElement>('[data-desk]');
+  const showPhoto = () => {
+    const stage = desk?.querySelector('[data-desk-stage]');
+    if (!stage || stage.querySelector('img')) return;
+    stage.innerHTML = '<img src="/assets/mikka.webp" width="864" height="1184" alt="Mikka Layese">';
+    desk?.classList.add('is-photo');
+  };
+  const start = () => import('../scripts/desk-tour.js')
+    .then((m) => m.init(desk))
+    .then((ok) => { if (!ok) showPhoto(); })
+    .catch(showPhoto);
+  if (desk) {
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+</script>
