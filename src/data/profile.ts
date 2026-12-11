@@ -11,10 +11,10 @@ export const ROLE = 'Fractional GTM & Growth Lead';
 
 /** Headline results, shown under the hero. */
 export const proof = [
-  { n: '60 days', l: "outperformed the previous year's total performance", by: 'Fintech company', href: '/work/jeff-app' },
+  { n: '60 days', l: "outperformed the previous year's total performance", by: 'Fintech Company', href: '/work/jeff-app' },
   { n: '7:1 → 20:1', l: 'client ROI, with the same team and budget', by: 'Marketing Operations Agency', href: '/work/universal-creative-solutions' },
-  { n: '10+ years', l: 'remote digital marketing experience', by: 'Bitorix · Blockchain dev', href: '/work/bitorix' },
-  { n: '30+', l: 'engineers hired for a blockchain developmentcompany', by: 'Bitorix · Talent acquisition', href: '/work/bitorix' },
+  { n: '10+ years', l: 'remote digital marketing experience', by: 'Contractor', href: '/work/bitorix' },
+  { n: '30+', l: 'high-caliber software engineers hired', by: 'Blockchain Development Company', href: '/work/bitorix' },
 ];
 
 /** "At a glance": the facts a hiring manager scans for. */
@@ -22,14 +22,14 @@ export const glance = [
   { k: 'Role', v: 'GTM / Growth Lead · Marketing Lead' },
   { k: 'Experience', v: '7+ years in marketing, growth and GTM' },
   { k: 'Industries', v: 'AI & SaaS · Fintech · Blockchain · Agency' },
-  { k: 'Markets', v: 'Philippines · [UK / Europe / global markets]' },
-  { k: 'Based in', v: '[City, country] · remote-first' },
-  { k: 'Time zones', v: '[e.g. CET, can overlap with UK and APAC]' },
-  { k: 'Availability', v: '[From month year] · [X days a week]' },
-  { k: 'Languages', v: 'English · [other languages]' },
+  { k: 'Markets', v: 'UK · Europe / Global markets ·Philippines' },
+  { k: 'Based in', v: 'Granada, Spain· remote-first' },
+  { k: 'Time zones', v: 'CET, can overlap with UK and APAC' },
+  { k: 'Availability', v: '6 days a week' },
+  { k: 'Languages', v: 'English · Basic Spanish · Filipino' },
 ];
 
-/** "You're a strong fit if…" */
+/** "You need me if…" */
 export const fit = [
   'You have a product and need a **go-to-market plan**: positioning, ideal customer, channels and launch.',
   'Marketing is **ad-hoc today** and you need someone to build the system: funnel, CRM, pipeline and reporting.',

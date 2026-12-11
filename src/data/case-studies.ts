@@ -78,7 +78,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Marketing & Recruiting Manager',
     title: 'Building a dual growth engine for a blockchain development agency',
     summary: 'I built two growth engines from scratch: one to bring in clients, and another to deliver the talent needed to serve them.',
-    headline: { n: '10+ years', l: 'remote digital marketing experience' },
+    headline: { n: '30+', l: 'high-caliber software engineers hired' },
     overview: [
       'Bitorix, a blockchain software development agency, needed a more structured way to grow its business and deliver projects for its clients.',
       'I led a dual growth strategy and built two functions from the ground up: a **B2B client acquisition engine** to bring in new business, and a **talent acquisition pipeline** to source specialist engineers.',
@@ -193,7 +193,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'GTM Lead',
     title: 'Shaping go-to-market for an AI SaaS company',
     summary: 'Working with the founders on fundraising, product-market fit and go-to-market across the core SaaS products.',
-    headline: { n: '[X]', l: '[Headline result, e.g. pilots signed, pipeline built]' },
+    headline: { n: '3 SaaS products', l: 'Worked with founders on product discovery, gtm and launch' },
     draft: true,
     overview: [
       'AI Navi builds [what the products do, in one line].',
