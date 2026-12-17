@@ -5,15 +5,15 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const COLORS = {
-  desk: '#f3a43b', metal: '#1d1d21', board: '#121212', laptop: '#cfd3da', keys: '#2a2b30', mat: '#2b2c31',
-  chair: '#2b2d34', chrome: '#b8bcc3', mug: '#ee3d4c', coffee: '#4a2c1d', pot: '#c96a3b', soil: '#46301f',
+  desk: '#FFD84A', metal: '#1B2240', board: '#1B2240', laptop: '#cfd3da', keys: '#2a2b30', mat: '#2b2c31',
+  chair: '#3A5BEF', chrome: '#b8bcc3', mug: '#FF383C', coffee: '#4a2c1d', pot: '#c96a3b', soil: '#46301f',
   leaves: ['#2f8f5b', '#3ba86b', '#277a4c', '#4cb87a'], phone: '#16161a',
-  books: ['#ee3d4c', '#f4f1ea', '#3a3b40'], notebook: '#1d1d21', band: '#ee3d4c', pen: '#2f6bff',
+  books: ['#FF383C', '#FFF6DC', '#3A5BEF'], notebook: '#1B2240', band: '#FF383C', pen: '#3A5BEF',
 };
-const PAPER = ['#fff8e6', '#eaf4fb', '#fde8ec', '#fdf3c4'];
-const INK = '#121212', RED = '#ee3d4c', BLUE = '#2f6bff', MUTED = '#74716a';
+const PAPER = ['#FFFDF6', '#E3E8FF', '#FFE3EC', '#FFF2B8'];
+const INK = '#1B2240', RED = '#FF383C', BLUE = '#3A5BEF', MUTED = '#6B6880';
 const HAND = (px) => `600 ${px}px Caveat, "Segoe Print", cursive`;
-const SANS = (w, px) => `${w} ${px}px "Inter Tight", system-ui, sans-serif`;
+const SANS = (w, px) => `${Math.max(w, 700)} ${px}px "Bricolage Grotesque", "DM Sans", system-ui, sans-serif`;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -151,17 +151,24 @@ function boardFace(x, w, h) {
 }
 
 function laptopScreen(x, w, h) {
-  x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
-  x.fillStyle = '#eef1f4'; x.fillRect(0, 0, w, 44);
-  ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(30 + i * 26, 22, 8, 0, Math.PI * 2); x.fill(); });
+  x.fillStyle = '#FFF6DC'; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(58,91,239,.12)'; x.lineWidth = 2;
+  for (let gx = 0; gx < w; gx += 40) { x.beginPath(); x.moveTo(gx, 44); x.lineTo(gx, h); x.stroke(); }
+  for (let gy = 44; gy < h; gy += 40) { x.beginPath(); x.moveTo(0, gy); x.lineTo(w, gy); x.stroke(); }
+  x.fillStyle = INK; x.fillRect(0, 0, w, 44);
+  ['#FF383C', '#FFD84A', '#BDE5B5'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(30 + i * 26, 22, 8, 0, Math.PI * 2); x.fill(); });
   x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-  x.fillStyle = INK; x.font = SANS(700, 40); x.fillText('mikka', 60, 130);
+  x.fillStyle = INK; x.font = SANS(800, 40); x.fillText('mikka', 60, 130);
   const mw = x.measureText('mikka').width; x.fillStyle = RED; x.fillText('.', 60 + mw, 130);
-  x.fillStyle = INK; x.font = SANS(600, 70); x.fillText('I build the growth engine,', 60, 270);
-  x.fillStyle = RED; x.font = HAND(96); x.fillText('not just the campaigns.', 60, 380);
-  rr(x, 60, 440, 250, 74, 37); x.fillStyle = RED; x.fill();
-  x.fillStyle = '#fff'; x.font = SANS(600, 30); x.textAlign = 'center'; x.fillText('Book a call', 185, 487);
-  x.textAlign = 'left'; x.fillStyle = MUTED; x.font = SANS(500, 28); x.fillText('Click, then scroll to explore  →', 60, 590);
+  const fit = (t, px) => { x.font = SANS(800, px); while (x.measureText(t).width > w - 120 && px > 20) x.font = SANS(800, --px); return px; };
+  const hp = Math.min(fit('I BUILD THE GROWTH ENGINE,', 66), fit('NOT JUST THE CAMPAIGNS.', 66));
+  x.font = SANS(800, hp);
+  x.fillStyle = BLUE; x.fillText('I BUILD THE GROWTH ENGINE,', 60, 270);
+  x.fillStyle = RED; x.fillText('NOT JUST THE CAMPAIGNS.', 60, 270 + hp * 1.15);
+  rr(x, 66, 446, 250, 74, 37); x.fillStyle = INK; x.fill();
+  rr(x, 60, 440, 250, 74, 37); x.fillStyle = BLUE; x.fill(); x.lineWidth = 4; x.strokeStyle = INK; x.stroke();
+  x.fillStyle = '#fff'; x.font = SANS(700, 30); x.textAlign = 'center'; x.fillText('Book a call', 185, 487);
+  x.textAlign = 'left'; x.fillStyle = INK; x.font = HAND(40); x.fillText('click, then scroll to explore  →', 60, 600);
 }
 
 function phoneScreen(x, w, h) {
@@ -361,6 +368,8 @@ export async function init(desk) {
   if (!renderer.getContext()) return false;
 
   const tour = document.querySelector('[data-tour]');
+  // The hero frame is tilted, which would trap a fixed-position overlay inside it. Move the tour to <body>.
+  if (tour.parentElement !== document.body) document.body.appendChild(tour);
   const heroStage = desk.querySelector('[data-desk-stage]');
   const tourStage = tour.querySelector('[data-tour-stage]');
   const caps = [...tour.querySelectorAll('[data-cap]')];
