@@ -41,21 +41,25 @@ export const fit = [
 export const capabilities = [
   {
     t: 'GTM strategy & PMF',
+    sticker: { src: '/assets/brand/plane.webp', alt: 'Puffy blue paper plane sticker' },
     d: 'Working with founders on what to sell, to whom, and how to launch it.',
     items: ['Positioning & messaging', 'ICP & market research', 'Launch & GTM planning', 'Fundraising & pitch support'],
   },
   {
     t: 'Growth & acquisition',
+    sticker: { src: '/assets/brand/bars.webp', alt: 'Puffy black bar chart sticker' },
     d: 'Multi-channel plans that find the channels that work, then scale them.',
     items: ['SEO, SEM & GEO', 'Paid acquisition', 'Social organic', 'B2B outbound & lead gen'],
   },
   {
     t: 'Content & brand',
+    sticker: { src: '/assets/brand/play.webp', alt: 'Puffy yellow play button sticker' },
     d: 'Content and brand that make people stop, understand and act.',
     items: ['Content marketing', 'Brand strategy', 'Pitch decks & web design', 'Short-form video'],
   },
   {
     t: 'Marketing ops & systems',
+    sticker: { src: '/assets/brand/loop.webp', alt: 'Puffy red sticker of two circling arrows' },
     d: 'The systems behind growth, so results keep coming after launch.',
     items: ['CRM & pipeline set-up', 'Marketing operations', 'Project management', 'Cross-functional leadership'],
   },

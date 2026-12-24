@@ -16,22 +16,21 @@ const posts = (await getPosts()).slice(0, 3);
 <Base title={`${NAME} — ${ROLE}`} current="home">
 
     <!-- ============ HERO ============ -->
-    <section class="hero pf-hero" id="top">
-      <span class="blob blob--red pf-hero__blob" aria-hidden="true"></span>
-      <span class="blob blob--lilac pf-hero__blob2" aria-hidden="true"></span>
-      <span class="dots pf-hero__dots" aria-hidden="true"></span>
-      <svg class="spark spark--navy pf-hero__s1" aria-hidden="true"><use href="#d-spark" /></svg>
-      <svg class="spark spark--red pf-hero__s2" aria-hidden="true"><use href="#d-spark" /></svg>
-      <div class="container pf-hero__grid">
-        <div class="pf-hero__copy">
+    <section class="hero bh" id="top">
+      <div class="bh__banner">
+        <img src="/assets/brand/hero.webp" width="2000" height="1000" fetchpriority="high"
+          alt="The word mikka in thick black 3D letters with a glossy red ball as the dot on the i, and a polaroid of Mikka leaning on the last letter">
+      </div>
+      <div class="container bh__grid">
+        <div class="bh__copy">
           <p class="eyebrow hero__eyebrow reveal-up">
             <span class="pulse" aria-hidden="true"></span>
-            Available
+            Available for new projects
           </p>
 
           <h1 class="hero__title" aria-label="I build the growth engine, not just the campaigns.">
-            <span class="line"><span class="line__inner hero__blue">I build the growth engine,</span></span>
-            <span class="line"><span class="line__inner hero__red">not just the campaigns.</span></span>
+            <span class="line"><span class="line__inner">I build the growth engine,</span></span>
+            <span class="line"><span class="line__inner">not just the campaigns.</span></span>
           </h1>
 
           <div class="reveal-up" style="--d: .5s">
@@ -40,45 +39,21 @@ const posts = (await getPosts()).slice(0, 3);
               turn ad-hoc marketing into <strong>repeatable growth</strong>: positioning, channels, CRM and pipeline. Strategy, and the hands-on work to make it happen.
             </p>
             <div class="btn-row">
-              <a href={CALL_URL} class="btn btn--blue btn--go" target="_blank" rel="noopener">Book a 30-min call</a>
-              <a href="#work" class="btn btn--ghost btn--go">See my work</a>
+              <a href={CALL_URL} class="btn btn--dark" target="_blank" rel="noopener">Book a 30-min call <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <a href="#work" class="btn btn--ghost">See my work</a>
             </div>
             {!BOOKING_URL && <p class="micro"><span class="ph">[Add your booking link (Calendly / Cal.com) in src/data/profile.ts. Until then the button opens LinkedIn.]</span></p>}
           </div>
         </div>
 
-        <div class="pf-hero__media reveal-up" style="--d: .7s">
-          <div class="polaroid polaroid--desk">
-            <span class="tape tape--lilac" aria-hidden="true"></span>
+        <div class="bh__media reveal-up" style="--d: .7s">
+          <div class="desk-card">
             <DeskTour />
-            <p class="polaroid__cap" aria-hidden="true">my desk, come on in!</p>
           </div>
-          <div class="spin-badge" aria-hidden="true">
-            <svg viewBox="0 0 120 120">
-              <defs><path id="spin-path" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
-              <circle cx="60" cy="60" r="58" fill="#FF383C" stroke="#1B2240" stroke-width="3" />
-              <text textLength="272" lengthAdjust="spacing"><textPath href="#spin-path" textLength="272" lengthAdjust="spacing">GROWTH ✶ GTM ✶ CONTENT ✶ SYSTEMS ✶</textPath></text>
-            </svg>
-            <svg class="spin-badge__star"><use href="#d-spark" /></svg>
-          </div>
-          <div class="sticker-burst pf-hero__burst" aria-hidden="true">
-            <svg><use href="#d-burst" /></svg>
-            <span>10+ yrs<br>remote</span>
-          </div>
+          <p class="round-sticker bh__sticker" aria-label="10+ years remote">10+ yrs<br>remote</p>
         </div>
       </div>
     </section>
-
-    <!-- Ribbon -->
-    <div class="ribbon-wrap" aria-hidden="true">
-      <div class="ribbon">
-        <div class="ribbon__track">
-          {[0, 1].map(() => (
-            <span>Open for business ✶ Fractional GTM ✶ Growth systems ✶ Content engines ✶ AI · SaaS · Fintech · Web3 ✶&nbsp;</span>
-          ))}
-        </div>
-      </div>
-    </div>
 
     <!-- ============ PROOF ============ -->
     <section class="proof" aria-label="Results at a glance">
@@ -98,23 +73,21 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ FIT CHECK ============ -->
-    <section class="section" id="fit">
+    <section class="section section--tint" id="fit">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow"><span class="eyebrow__n">01</span> Quick fit check</p>
+          <p class="eyebrow">Quick fit check</p>
           <h2 class="h2">Am I the right fit? <em>See in 30 seconds.</em></h2>
-          <p class="scribble" aria-hidden="true">tick, tick, tick ✓</p>
         </div>
 
         <div class="fit">
-          <div class="card card--ruled fit__card reveal">
-            <span class="tape tape--green" aria-hidden="true"></span>
+          <div class="card fit__card reveal">
             <h3 class="h3">You're a strong fit if…</h3>
             <ul class="checklist">
               {fit.map((f) => <li set:html={fmt(f)} />)}
             </ul>
           </div>
-          <div class="card card--table fit__card reveal" style="--d:.1s">
+          <div class="card fit__card reveal" style="--d:.1s">
             <h3 class="h3">At a glance</h3>
             <dl class="glance">
               {glance.map((g) => (<div><dt>{g.k}</dt><dd set:html={fmt(g.v)} /></div>))}
@@ -125,13 +98,12 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ SELECTED WORK ============ -->
-    <section class="section section--tint" id="work">
+    <section class="section" id="work">
       <div class="container">
         <div class="section__head section__head--row reveal">
           <div>
-            <p class="eyebrow"><span class="eyebrow__n">02</span> Selected work</p>
+            <p class="eyebrow">Selected work</p>
             <h2 class="h2">Results first. <em>Then how I got them.</em></h2>
-            <p class="scribble" aria-hidden="true">real numbers ↓</p>
           </div>
           <div class="section__aside">
             <p>Each case study covers the challenge, what I did, and the numbers.</p>
@@ -140,11 +112,11 @@ const posts = (await getPosts()).slice(0, 3);
 
         <div class="case-grid">
           {caseStudies.map((c, i) => (
-            <a class="case-card reveal" style={`--d:${(i % 2) * 0.08}s`} href={`/work/${c.slug}`}>
-              <span class={`tape tape--${['pink', 'green', 'lilac', 'yellow'][i % 4]}`} aria-hidden="true"></span>
+            <a class={`case-card reveal case-card--${['yellow', 'paper', 'ink', 'paper'][i % 4]}`} style={`--d:${(i % 2) * 0.08}s`} href={`/work/${c.slug}`}>
               <p class="case-card__meta">{c.industry} · {c.years}</p>
+              <p class="case-card__n">{c.headline.n}</p>
+              <p class="case-card__l">{c.headline.l}</p>
               <h3 class="case-card__t">{c.title}</h3>
-              <p class="case-card__s">{c.summary}</p>
               <span class="case-card__more">Read case study <span aria-hidden="true">→</span></span>
             </a>
           ))}
@@ -153,17 +125,17 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ CAPABILITIES ============ -->
-    <section class="section" id="skills">
+    <section class="section section--tint" id="skills">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow"><span class="eyebrow__n">03</span> What I bring</p>
+          <p class="eyebrow">What I bring</p>
           <h2 class="h2">From strategy to <em>the systems that run it.</em></h2>
         </div>
 
         <div class="cap-grid">
-          {capabilities.map((c, i) => (
-            <article class="card cap reveal" style={`--d:${i * 0.06}s`}>
-              <span class="cap__n">0{i + 1}</span>
+          {['Marketing ops & systems', 'Content & brand', 'GTM strategy & PMF', 'Growth & acquisition'].map((t) => capabilities.find((c) => c.t === t)).filter(Boolean).map((c, i) => (
+            <article class="cap reveal" style={`--d:${i * 0.06}s`}>
+              <img class="cap__sticker" src={c.sticker.src} alt={c.sticker.alt} width="700" height="700" loading="lazy">
               <h3 class="h3">{c.t}</h3>
               <p>{c.d}</p>
               <ul>{c.items.map((it) => <li>{it}</li>)}</ul>
@@ -179,12 +151,11 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ WAYS TO WORK TOGETHER ============ -->
-    <section class="section section--tint" id="services">
+    <section class="section" id="services">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow"><span class="eyebrow__n">04</span> Ways to work together</p>
+          <p class="eyebrow">Ways to work together</p>
           <h2 class="h2">Fractional, project, <em>or outsourced.</em></h2>
-          <p class="scribble" aria-hidden="true">pick one ↓</p>
         </div>
 
         <div class="services">
@@ -203,16 +174,16 @@ const posts = (await getPosts()).slice(0, 3);
         </ol>
 
         <div class="engage__cta reveal">
-          <a href={CALL_URL} class="btn btn--blue btn--go" target="_blank" rel="noopener">Book an intro call</a>
+          <a href={CALL_URL} class="btn btn--dark" target="_blank" rel="noopener">Book an intro call <span class="btn__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
-    <section class="section" id="experience">
+    <section class="section section--tint" id="experience">
       <div class="container exp-wrap">
         <div class="reveal">
-          <p class="eyebrow"><span class="eyebrow__n">05</span> Experience</p>
+          <p class="eyebrow">Experience</p>
           <h2 class="h2">7+ years, <em>startups to agencies.</em></h2>
           <p class="note exp-wrap__note">From retail healthcare to blockchain, fintech and AI: every role added a new market, channel or system to the toolkit.</p>
           <a href={LINKEDIN_URL} class="link-arrow" target="_blank" rel="noopener">Full profile on LinkedIn <span aria-hidden="true">→</span></a>
@@ -239,17 +210,15 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ TESTIMONIALS ============ -->
-    <section class="section section--tint" id="testimonials">
+    <section class="section" id="testimonials">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow"><span class="eyebrow__n">06</span> What people say</p>
+          <p class="eyebrow">What people say</p>
           <h2 class="h2">In <em>their words.</em></h2>
-          <p class="scribble" aria-hidden="true">don't just take my word for it</p>
         </div>
         <div class="tm-grid">
           {testimonials.map((q, i) => (
             <figure class="tm-card reveal" style={`--d:${i * 0.08}s`}>
-              <span class={`tape tape--${i ? 'green' : 'pink'}`} aria-hidden="true"></span>
               <div class="tm-stars" role="img" aria-label="5 out of 5 stars">
                 {[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>)}
               </div>
@@ -261,9 +230,9 @@ const posts = (await getPosts()).slice(0, 3);
             </figure>
           ))}
           <figure class="tm-card tm-card--dark reveal" style="--d:.16s">
+            <span class="red-dot" aria-hidden="true"></span>
             <blockquote>&ldquo;{testimonialHighlight.quote}&rdquo;</blockquote>
             <figcaption class="tm-stat">
-              <span class="sticker-burst tm-stat__burst" aria-hidden="true"><svg><use href="#d-burst" /></svg></span>
               <span class="tm-stat__n">{testimonialHighlight.n}</span>
               <span class="tm-stat__l">{testimonialHighlight.l}</span>
             </figcaption>
@@ -273,25 +242,17 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
+    <section class="section section--yellow" id="about">
       <div class="container about pf-about">
         <div class="about__media reveal">
-          <div class="polaroid polaroid--portrait">
-            <span class="tape tape--pink" aria-hidden="true"></span>
-            <div class="portrait">
-              <img src="/assets/mikka.webp" width="864" height="1184" loading="lazy" alt="Mikka Layese holding up blue heart-shaped sunglasses">
-            </div>
-            <p class="polaroid__cap" aria-hidden="true">hi, it's me!</p>
-          </div>
-          <div class="stat sticker-burst">
-            <svg aria-hidden="true"><use href="#d-burst" /></svg>
-            <span class="stat__n">4M+</span>
-            <span class="stat__l">comedy views</span>
-          </div>
-          <svg class="about__heart" aria-hidden="true"><use href="#d-heart" /></svg>
+          <figure class="polaroid">
+            <span class="polaroid__tape" aria-hidden="true"></span>
+            <img src="/assets/brand/photo.jpg" width="640" height="640" loading="lazy" alt="Mikka Layese smiling and holding up blue heart-shaped sunglasses">
+            <figcaption class="hand">hi, it's me!</figcaption>
+          </figure>
         </div>
         <div class="about__copy reveal" style="--d:.1s">
-          <p class="eyebrow"><span class="eyebrow__n">07</span> About</p>
+          <p class="eyebrow">About</p>
           <h2 class="h2">Hi, I'm Mikka.</h2>
           <p class="lead">
             I'm a GTM and growth lead who likes building things from scratch. Most of what I know, I learned by needing it and figuring it out,
@@ -302,6 +263,7 @@ const posts = (await getPosts()).slice(0, 3);
             Outside client work I run a comedy channel with 4M+ views, which taught me more about content that travels than any course.
           </p>
           <div class="pf-about__stats">
+          <div class="mini-stat"><span class="mini-stat__n">4M+</span><span class="mini-stat__l">views on my comedy channel</span></div>
           <div class="mini-stat"><span class="mini-stat__n">5</span><span class="mini-stat__l">industries: AI, SaaS, fintech, blockchain, agency</span></div>
           <div class="mini-stat"><span class="mini-stat__n">2</span><span class="mini-stat__l">growth functions built from zero</span></div>
           </div>
@@ -314,7 +276,7 @@ const posts = (await getPosts()).slice(0, 3);
       <div class="container">
         <div class="section__head section__head--row reveal">
           <div>
-            <p class="eyebrow"><span class="eyebrow__n">08</span> Free tools & writing</p>
+            <p class="eyebrow">Free tools & writing</p>
             <h2 class="h2">I share what works, <em>for free.</em></h2>
           </div>
           <div class="section__aside">
@@ -329,17 +291,18 @@ const posts = (await getPosts()).slice(0, 3);
           </div>
         )}
 
-        <div class="inline-signup tip reveal">
-          <span class="tape tape--pink" aria-hidden="true"></span>
-          <svg class="tip__bolt" aria-hidden="true"><use href="#d-bolt" /></svg>
-          <p class="inline-signup__title"><span class="tip__label">Free every week</span>Get one experiment in your inbox every week.</p>
-          <form class="signup" data-signup novalidate>
-            <label class="sr-only" for="home-email">Your email</label>
-            <input id="home-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-            <button type="submit" class="btn btn--dark">Subscribe</button>
-            <p class="signup__msg" role="status" aria-live="polite"></p>
-          </form>
-          <a href="/blog" class="link-arrow">Read all posts <span aria-hidden="true">→</span></a>
+        <div class="inline-signup reveal">
+          <img class="inline-signup__sticker" src="/assets/brand/heart.webp" width="700" height="700" loading="lazy" alt="Puffy blue sticker of heart-shaped sunglasses">
+          <div class="inline-signup__body">
+            <p class="inline-signup__title">Get one experiment in your inbox every week.</p>
+            <form class="signup" data-signup novalidate>
+              <label class="sr-only" for="home-email">Your email</label>
+              <input id="home-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+              <button type="submit" class="btn btn--dark">Subscribe</button>
+              <p class="signup__msg" role="status" aria-live="polite"></p>
+            </form>
+            <a href="/blog" class="link-arrow">Read all posts <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
