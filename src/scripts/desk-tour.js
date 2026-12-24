@@ -4,16 +4,27 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
+// Matches the brand render: a white desk, white laptop with an ink and red bar chart,
+// a white cube pot, a yellow mug and a polaroid of Mikka.
 const COLORS = {
-  desk: '#FFD84A', metal: '#1B2240', board: '#1B2240', laptop: '#cfd3da', keys: '#2a2b30', mat: '#2b2c31',
-  chair: '#3A5BEF', chrome: '#b8bcc3', mug: '#FF383C', coffee: '#4a2c1d', pot: '#c96a3b', soil: '#46301f',
-  leaves: ['#2f8f5b', '#3ba86b', '#277a4c', '#4cb87a'], phone: '#16161a',
-  books: ['#FF383C', '#FFF6DC', '#3A5BEF'], notebook: '#1B2240', band: '#FF383C', pen: '#3A5BEF',
+  desk: '#F7F6F2', metal: '#F2F1ED', board: '#15110E', laptop: '#F4F3EF', keys: '#2A2522',
+  chair: '#2A2522', chairBase: '#F2F1ED', mug: '#FBEB6B', coffee: '#3B2A20', pot: '#F7F6F2', soil: '#3B2A20',
+  leaves: ['#2E6B45', '#3A7D52', '#25603D', '#438A5C'], phone: '#15110E', frame: '#FFFFFF',
 };
-const PAPER = ['#FFFDF6', '#E3E8FF', '#FFE3EC', '#FFF2B8'];
-const INK = '#1B2240', RED = '#FF383C', BLUE = '#3A5BEF', MUTED = '#6B6880';
-const HAND = (px) => `600 ${px}px Caveat, "Segoe Print", cursive`;
-const SANS = (w, px) => `${Math.max(w, 700)} ${px}px "Bricolage Grotesque", "DM Sans", system-ui, sans-serif`;
+const PAPER = ['#FFFFFF', '#F1F0EC', '#FDF8D2', '#E4F0FC'];
+const INK = '#15110E', RED = '#FF383C', BLUE = '#7CB8F2', YELLOW = '#FBEB6B', MUTED = '#57504A';
+const HAND = (px) => `400 ${Math.round(px * 1.25)}px "Reenie Beanie", "Segoe Print", cursive`;
+const SANS = (w, px) => `${w >= 700 ? 800 : 600} ${px}px "Funnel Display", "Funnel Sans", system-ui, sans-serif`;
+
+// The wordmark, drawn from the same outline as the site logo (viewBox 0 -870 3560 890)
+const LOGO_PATH = 'M110 0V-420H20V-600H204V-500H246Q280 -553 331.5 -582Q383 -611 460 -611Q533 -611 584.5 -586.5Q636 -562 668 -515H672Q743 -611 876 -611Q995 -611 1064.5 -542Q1134 -473 1134 -357V0H950V-321Q950 -447 832 -447Q714 -447 714 -321V0H530V-321Q530 -447 410 -447Q352 -447 323 -416Q294 -385 294 -321V0ZM1245 0V-600H1429V0ZM1544 0V-840H1728V-403H1732L1950 -600H2168L1920 -376L2186 0H1972L1790 -264L1728 -214V0ZM2246 0V-840H2430V-403H2434L2652 -600H2870L2622 -376L2888 0H2674L2492 -264L2430 -214V0ZM3149 11Q3041 11 2980.5 -40.5Q2920 -92 2920 -178Q2920 -267 2983.5 -315.5Q3047 -364 3165 -364H3326V-386Q3326 -468 3222 -468Q3130 -468 3110 -406H2928Q2949 -508 3023 -560Q3097 -612 3221 -612Q3358 -612 3430 -551.5Q3502 -491 3502 -375V-180H3588V0H3404V-100H3362Q3331 -46 3280 -17.5Q3229 11 3149 11ZM3177 -127Q3221 -127 3254.5 -142Q3288 -157 3307 -183Q3326 -209 3326 -241V-244H3173Q3096 -244 3096 -187Q3096 -158 3117.5 -142.5Q3139 -127 3177 -127Z';
+function drawLogo(x, left, top, width, color = INK) {
+  const k = width / 3560;
+  x.save(); x.translate(left, top + 870 * k); x.scale(k, k);
+  x.fillStyle = color; x.fill(new Path2D(LOGO_PATH));
+  x.fillStyle = RED; x.beginPath(); x.arc(1337, -742, 118, 0, Math.PI * 2); x.fill();
+  x.restore();
+}
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -78,22 +89,22 @@ function paper(x, w, h, color, title) {
 const PANELS = [
   (x, w, h) => { // GTM strategy & PMF
     paper(x, w, h, PAPER[0], 'GTM strategy & PMF');
-    sticky(x, 140, 210, 170, 110, '#fde99a', 'ICP', -0.05, 50);
-    sticky(x, 375, 215, 210, 110, '#fcd3dc', 'Positioning', 0.04, 44);
-    sticky(x, 605, 205, 170, 110, '#cfe3ff', 'Launch', -0.03, 48);
+    sticky(x, 140, 210, 170, 110, YELLOW, 'ICP', -0.05, 50);
+    sticky(x, 375, 215, 210, 110, '#FFFFFF', 'Positioning', 0.04, 44);
+    sticky(x, 605, 205, 170, 110, '#DCEBFB', 'Launch', -0.03, 48);
     arrow(x, 230, 215, 262, 215); arrow(x, 485, 215, 515, 212);
     // target
     const cx = 860, cy = 300;
     [[118, RED], [90, '#fff'], [62, RED], [34, '#fff'], [14, RED]].forEach(([r, c]) => { x.fillStyle = c; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); });
     arrow(x, 700, 420, cx - 10, cy + 6, INK, 6);
-    pill(x, 60, 330, 210, 66, '#12a36b', 'PMF  ✓', '#fff', 44);
+    pill(x, 60, 330, 210, 66, INK, 'PMF  ✓', '#fff', 44);
     x.fillStyle = MUTED; x.font = HAND(40); x.textAlign = 'left';
     x.fillText('what · who · how', 60, 460);
   },
   (x, w, h) => { // Growth & acquisition
     paper(x, w, h, PAPER[1], 'Growth & acquisition');
     const base = 450, hs = [60, 95, 135, 185, 245];
-    hs.forEach((bh, i) => { x.fillStyle = i === hs.length - 1 ? RED : BLUE; rr(x, 60 + i * 90, base - bh, 62, bh, 8); x.fill(); });
+    hs.forEach((bh, i) => { x.fillStyle = i === hs.length - 1 ? RED : INK; rr(x, 60 + i * 90, base - bh, 62, bh, 8); x.fill(); });
     x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); x.moveTo(40, base + 2); x.lineTo(520, base + 2); x.stroke();
     arrow(x, 70, 360, 500, 170, RED, 6);
     pill(x, 590, 190, 150, 70, '#fff', 'SEO', INK, 44, INK);
@@ -107,14 +118,14 @@ const PANELS = [
     paper(x, w, h, PAPER[2], 'Content & brand');
     x.save(); x.shadowColor = 'rgba(0,0,0,.12)'; x.shadowBlur = 12; x.shadowOffsetY = 5;
     x.fillStyle = '#fff'; x.fillRect(50, 125, 420, 320); x.restore();
-    x.strokeStyle = '#9cc3ea'; x.lineWidth = 3;
+    x.strokeStyle = '#D8D4CC'; x.lineWidth = 3;
     [205, 285, 365].forEach((y) => { x.beginPath(); x.moveTo(70, y + 14); x.lineTo(450, y + 14); x.stroke(); });
     x.font = HAND(52); x.textAlign = 'left'; x.fillStyle = INK;
     x.fillText('hook', 80, 205); x.fillText('story', 80, 285); x.fillStyle = RED; x.fillText('call to action', 80, 365);
     x.fillStyle = INK; rr(x, 540, 130, 250, 150, 14); x.fill();
     x.fillStyle = '#fff'; x.beginPath(); x.moveTo(645, 170); x.lineTo(645, 240); x.lineTo(705, 205); x.closePath(); x.fill();
-    pill(x, 540, 320, 280, 80, BLUE, '4M+ views', '#fff', 52);
-    sticky(x, 900, 215, 130, 110, '#d5f5e3', 'brand', 0.08, 44);
+    pill(x, 540, 320, 280, 80, INK, '4M+ views', '#fff', 52);
+    sticky(x, 900, 215, 130, 110, YELLOW, 'brand', 0.08, 44);
     x.fillStyle = MUTED; x.font = HAND(38); x.textAlign = 'left'; x.fillText('like · share · save', 545, 455);
   },
   (x, w, h) => { // Marketing ops & systems
@@ -130,63 +141,59 @@ const PANELS = [
     x.globalAlpha = 1;
     x.fillStyle = MUTED; x.font = HAND(36); x.textAlign = 'left'; x.fillText('funnel', 60, 470);
     // gear
-    const gx = 455, gy = 355; x.fillStyle = '#6b6b70';
+    const gx = 455, gy = 355; x.fillStyle = INK;
     for (let i = 0; i < 8; i++) { x.save(); x.translate(gx, gy); x.rotate((i * Math.PI) / 4); x.fillRect(-14, -78, 28, 30); x.restore(); }
     x.beginPath(); x.arc(gx, gy, 58, 0, Math.PI * 2); x.fill();
     x.fillStyle = PAPER[3]; x.beginPath(); x.arc(gx, gy, 24, 0, Math.PI * 2); x.fill();
     // pipeline card
-    x.fillStyle = '#dbe9fb'; rr(x, 620, 250, 300, 200, 14); x.fill();
+    x.fillStyle = '#fff'; rr(x, 620, 250, 300, 200, 14); x.fill();
     x.fillStyle = INK; x.font = HAND(42); x.fillText('pipeline', 645, 300);
-    [70, 110, 150].forEach((bh, i) => { x.fillStyle = BLUE; rr(x, 660 + i * 80, 430 - bh, 50, bh, 6); x.fill(); });
+    [70, 110, 150].forEach((bh, i) => { x.fillStyle = i === 2 ? RED : INK; rr(x, 660 + i * 80, 430 - bh, 50, bh, 6); x.fill(); });
   },
 ];
 
 function boardFace(x, w, h) {
-  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#1b1b1d'); g.addColorStop(1, '#111113');
-  x.fillStyle = g; x.fillRect(0, 0, w, h);
-  x.fillStyle = '#f5f9fc'; x.font = SANS(600, 92); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = INK; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#fff'; x.font = SANS(800, 92); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   x.fillText('What I bring', 92, 150);
-  x.fillStyle = '#a09d95'; x.font = HAND(64); x.textAlign = 'right';
-  x.fillText('GTM · growth · content · ops', w - 92, 146);
+  const tw = x.measureText('What I bring').width;
+  x.fillStyle = RED; x.beginPath(); x.arc(92 + tw + 26, 132, 14, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#D3CCC4'; x.font = SANS(600, 46); x.textAlign = 'right';
+  x.fillText('GTM · growth · content · ops', w - 92, 140);
 }
 
 function laptopScreen(x, w, h) {
-  x.fillStyle = '#FFF6DC'; x.fillRect(0, 0, w, h);
-  x.strokeStyle = 'rgba(58,91,239,.12)'; x.lineWidth = 2;
-  for (let gx = 0; gx < w; gx += 40) { x.beginPath(); x.moveTo(gx, 44); x.lineTo(gx, h); x.stroke(); }
-  for (let gy = 44; gy < h; gy += 40) { x.beginPath(); x.moveTo(0, gy); x.lineTo(w, gy); x.stroke(); }
-  x.fillStyle = INK; x.fillRect(0, 0, w, 44);
-  ['#FF383C', '#FFD84A', '#BDE5B5'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(30 + i * 26, 22, 8, 0, Math.PI * 2); x.fill(); });
+  x.fillStyle = '#F1F0EC'; x.fillRect(0, 0, w, h);
   x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-  x.fillStyle = INK; x.font = SANS(800, 40); x.fillText('mikka', 60, 130);
-  const mw = x.measureText('mikka').width; x.fillStyle = RED; x.fillText('.', 60 + mw, 130);
-  const fit = (t, px) => { x.font = SANS(800, px); while (x.measureText(t).width > w - 120 && px > 20) x.font = SANS(800, --px); return px; };
-  const hp = Math.min(fit('I BUILD THE GROWTH ENGINE,', 66), fit('NOT JUST THE CAMPAIGNS.', 66));
-  x.font = SANS(800, hp);
-  x.fillStyle = BLUE; x.fillText('I BUILD THE GROWTH ENGINE,', 60, 270);
-  x.fillStyle = RED; x.fillText('NOT JUST THE CAMPAIGNS.', 60, 270 + hp * 1.15);
-  rr(x, 66, 446, 250, 74, 37); x.fillStyle = INK; x.fill();
-  rr(x, 60, 440, 250, 74, 37); x.fillStyle = BLUE; x.fill(); x.lineWidth = 4; x.strokeStyle = INK; x.stroke();
-  x.fillStyle = '#fff'; x.font = SANS(700, 30); x.textAlign = 'center'; x.fillText('Book a call', 185, 487);
-  x.textAlign = 'left'; x.fillStyle = INK; x.font = HAND(40); x.fillText('click, then scroll to explore  →', 60, 600);
+  // wordmark: lowercase, red dot on the i
+  drawLogo(x, 60, 60, 190);
+  // headline
+  x.fillStyle = INK; x.font = SANS(800, 50);
+  ['I build the growth', 'engine, not just', 'the campaigns.'].forEach((t, i) => x.fillText(t, 60, 250 + i * 58));
+  rr(x, 60, 452, 260, 72, 36); x.fillStyle = INK; x.fill();
+  x.fillStyle = '#fff'; x.font = SANS(600, 28); x.textAlign = 'center'; x.fillText('Book a call', 172, 497);
+  x.fillStyle = RED; x.beginPath(); x.arc(282, 488, 17, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#fff'; x.font = SANS(800, 22); x.fillText('→', 282, 496);
+  // bar chart: ink, ink, red
+  const base = 560;
+  [[640, 90, INK], [740, 160, INK], [840, 290, RED]].forEach(([bx, bh, c]) => { x.fillStyle = c; rr(x, bx, base - bh, 76, bh, 12); x.fill(); });
+  x.textAlign = 'left'; x.fillStyle = MUTED; x.font = SANS(600, 24); x.fillText('Click, then scroll up to explore', 60, 600);
 }
 
 function phoneScreen(x, w, h) {
-  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#fde8ec');
-  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = '#F1F0EC'; x.fillRect(0, 0, w, h);
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  x.fillStyle = INK; x.font = SANS(700, 44); x.fillText('mikka', w / 2 - 8, 150);
-  x.fillStyle = RED; x.fillText('.', w / 2 + x.measureText('mikka').width / 2 - 2, 150);
+  drawLogo(x, w / 2 - 110, 100, 220);
   x.fillStyle = INK; x.font = SANS(700, 76); x.fillText("Let's talk", w / 2, 400);
   x.fillStyle = MUTED; x.font = SANS(500, 34); x.fillText('30-min intro call', w / 2, 460);
   // little calendar
   x.fillStyle = '#fff'; rr(x, w / 2 - 120, 520, 240, 190, 18); x.fill();
-  x.fillStyle = RED; rr(x, w / 2 - 120, 520, 240, 50, 18); x.fill(); x.fillRect(w / 2 - 120, 548, 240, 22);
+  x.fillStyle = INK; rr(x, w / 2 - 120, 520, 240, 50, 18); x.fill(); x.fillRect(w / 2 - 120, 548, 240, 22);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
     x.fillStyle = r === 1 && c === 2 ? RED : '#e4e6ea';
     x.beginPath(); x.arc(w / 2 - 78 + c * 52, 605 + r * 40, 12, 0, Math.PI * 2); x.fill();
   }
-  rr(x, 50, 790, w - 100, 120, 60); x.fillStyle = RED; x.fill();
+  rr(x, 50, 790, w - 100, 120, 60); x.fillStyle = INK; x.fill();
   x.fillStyle = '#fff'; x.font = SANS(700, 46); x.fillText('Book a call', w / 2, 866);
   x.fillStyle = MUTED; x.font = HAND(44); x.fillText('tap to book', w / 2, 980);
 }
@@ -212,14 +219,13 @@ function buildScene(anchors) {
 
   // Desk
   const deskTop = 0.76;
-  const top = rbox(1.6, 0.05, 0.72, 0.022, mat(COLORS.desk, { roughness: 0.5 }));
-  top.position.set(0, deskTop - 0.025, 0); root.add(top);
-  const metal = mat(COLORS.metal, { roughness: 0.45, metalness: 0.3 });
-  [-0.74, 0.74].forEach((lx) => {
-    [-0.3, 0.3].forEach((lz) => { const leg = rbox(0.035, deskTop - 0.05, 0.035, 0.008, metal); leg.position.set(lx, (deskTop - 0.05) / 2, lz); root.add(leg); });
-    const bar = rbox(0.035, 0.035, 0.64, 0.008, metal); bar.position.set(lx, 0.03, 0); root.add(bar);
-    const bar2 = rbox(0.035, 0.035, 0.64, 0.008, metal); bar2.position.set(lx, deskTop - 0.07, 0); root.add(bar2);
+  const top = rbox(1.6, 0.06, 0.72, 0.028, mat(COLORS.desk, { roughness: 0.55 }));
+  top.position.set(0, deskTop - 0.03, 0); root.add(top);
+  const metal = mat(COLORS.metal, { roughness: 0.5 });
+  [-0.7, 0.7].forEach((lx) => {
+    [-0.28, 0.28].forEach((lz) => { const leg = cyl(0.022, 0.02, deskTop - 0.06, metal, 24); leg.position.set(lx, (deskTop - 0.06) / 2, lz); root.add(leg); });
   });
+  const boardMetal = mat(COLORS.board, { roughness: 0.5 });
 
   // Board on a stand behind the desk
   const boardW = 1.8, boardH = 1.1, boardY = 0.94 + boardH / 2, boardZ = -0.42;
@@ -228,12 +234,12 @@ function buildScene(anchors) {
   const face = new THREE.Mesh(new THREE.PlaneGeometry(boardW, boardH), new THREE.MeshStandardMaterial({ map: canvasTexture(2048, 1252, boardFace), roughness: 0.85 }));
   face.position.set(0, boardY, boardZ + 0.026); face.receiveShadow = true; root.add(face);
   [-0.86, 0.86].forEach((px) => {
-    const post = rbox(0.04, boardY - boardH / 2, 0.04, 0.01, metal); post.position.set(px, (boardY - boardH / 2) / 2, boardZ); root.add(post);
-    const foot = rbox(0.06, 0.03, 0.42, 0.01, metal); foot.position.set(px, 0.015, boardZ); root.add(foot);
+    const post = rbox(0.04, boardY - boardH / 2, 0.04, 0.01, boardMetal); post.position.set(px, (boardY - boardH / 2) / 2, boardZ); root.add(post);
+    const foot = rbox(0.06, 0.03, 0.42, 0.01, boardMetal); foot.position.set(px, 0.015, boardZ); root.add(foot);
   });
 
   // Panels (2 x 2) with tape
-  const pw = 0.82, ph = 0.40, tapeColors = ['#f7a8b8', '#9cc7f2', '#f8d96a', '#f7a8b8'];
+  const pw = 0.82, ph = 0.40, tapeColors = ['#E4E1DA', '#E4E1DA', '#E4E1DA', '#E4E1DA'];
   const spots = [[-0.44, 0.16], [0.44, 0.16], [-0.44, -0.28], [0.44, -0.28]];
   spots.forEach(([px, py], i) => {
     const tex = canvasTexture(1024, 500, PANELS[i]);
@@ -246,17 +252,14 @@ function buildScene(anchors) {
     anchors.panels.push(new THREE.Vector3(px, boardY + py, boardZ + 0.03));
   });
 
-  // Desk mat
-  const deskMat = rbox(0.8, 0.006, 0.36, 0.003, mat(COLORS.mat, { roughness: 0.9 }));
-  deskMat.position.set(-0.02, deskTop + 0.003, 0.04); root.add(deskMat);
 
   // Laptop
-  const lap = new THREE.Group(); lap.position.set(-0.02, deskTop + 0.006, 0.06); root.add(lap);
-  const alu = mat(COLORS.laptop, { roughness: 0.35, metalness: 0.45 });
+  const lap = new THREE.Group(); lap.position.set(-0.02, deskTop, 0.06); root.add(lap);
+  const alu = mat(COLORS.laptop, { roughness: 0.45 });
   const base = rbox(0.36, 0.016, 0.25, 0.006, alu); base.position.y = 0.008; lap.add(base);
   const keys = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.11), mat(COLORS.keys, { roughness: 0.8 }));
   keys.rotation.x = -Math.PI / 2; keys.position.set(0, 0.0165, -0.03); lap.add(keys);
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.07), mat('#b9bec6', { roughness: 0.4 }));
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.07), mat('#E9E7E2', { roughness: 0.4 }));
   pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.0165, 0.075); lap.add(pad);
   const hinge = new THREE.Group(); hinge.position.set(0, 0.016, -0.12); hinge.rotation.x = -0.24; lap.add(hinge);
   const lid = rbox(0.36, 0.235, 0.01, 0.006, alu); lid.position.set(0, 0.1175, -0.005); hinge.add(lid);
@@ -266,7 +269,7 @@ function buildScene(anchors) {
 
   // Phone on a small stand, right of the laptop
   const phoneG = new THREE.Group(); phoneG.position.set(0.37, deskTop, 0.1); phoneG.rotation.y = -0.32; root.add(phoneG);
-  const stand = rbox(0.09, 0.02, 0.08, 0.008, mat('#e9e6df')); stand.position.set(0, 0.01, 0); phoneG.add(stand);
+  const stand = rbox(0.09, 0.02, 0.08, 0.008, mat('#F2F1ED')); stand.position.set(0, 0.01, 0); phoneG.add(stand);
   const tilt = new THREE.Group(); tilt.position.set(0, 0.018, -0.01); tilt.rotation.x = -0.32; phoneG.add(tilt);
   const body = rbox(0.078, 0.16, 0.009, 0.012, mat(COLORS.phone, { roughness: 0.3, metalness: 0.2 })); body.position.y = 0.08; tilt.add(body);
   const pScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.15), new THREE.MeshBasicMaterial({ map: canvasTexture(540, 1080, phoneScreen), toneMapped: false }));
@@ -274,34 +277,31 @@ function buildScene(anchors) {
   anchors.phone = pScreen; anchors.phoneBody = body;
 
   // Mug
-  const mug = new THREE.Group(); mug.position.set(-0.5, deskTop, 0.08); root.add(mug);
-  const red = mat(COLORS.mug, { roughness: 0.35 });
+  const mug = new THREE.Group(); mug.position.set(0.6, deskTop, 0.14); root.add(mug);
+  const red = mat(COLORS.mug, { roughness: 0.3 });
   const cup = cyl(0.042, 0.038, 0.095, red); cup.position.y = 0.0475; mug.add(cup);
   const coffee = cyl(0.037, 0.037, 0.004, mat(COLORS.coffee, { roughness: 0.2 }), 32, { cast: false }); coffee.position.y = 0.088; mug.add(coffee);
   const handle = solid(new THREE.TorusGeometry(0.026, 0.008, 12, 24, Math.PI), red); handle.position.set(0.04, 0.048, 0); handle.rotation.z = -Math.PI / 2; mug.add(handle);
 
-  // Books
-  const books = new THREE.Group(); books.position.set(0.56, deskTop, -0.18); books.rotation.y = 0.12; root.add(books);
-  [[0.24, 0.035, 0.17, 0], [0.22, 0.03, 0.16, 0.035], [0.2, 0.04, 0.15, 0.065]].forEach(([w, h, d, y], i) => {
-    const b = rbox(w, h, d, 0.004, mat(COLORS.books[2 - i], { roughness: 0.7 })); b.position.y = y + h / 2; b.rotation.y = [0.03, -0.06, 0.08][i]; books.add(b);
-  });
-
-  // Notebook + pen
-  const nb = rbox(0.15, 0.014, 0.2, 0.004, mat(COLORS.notebook, { roughness: 0.6 })); nb.position.set(-0.3, deskTop + 0.007, 0.2); nb.rotation.y = 0.2; root.add(nb);
-  const band = rbox(0.018, 0.016, 0.205, 0.003, mat(COLORS.band)); band.position.set(-0.255, deskTop + 0.008, 0.21); band.rotation.y = 0.2; root.add(band);
-  const pen = cyl(0.006, 0.006, 0.15, mat(COLORS.pen, { roughness: 0.3 }), 16); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.5; pen.position.set(-0.16, deskTop + 0.006, 0.26); root.add(pen);
+  // Polaroid of Mikka, standing at the back right
+  const pol = new THREE.Group(); pol.position.set(0.5, deskTop, -0.16); pol.rotation.y = -0.18; root.add(pol);
+  const card = rbox(0.17, 0.205, 0.006, 0.002, mat(COLORS.frame, { roughness: 0.8 })); card.position.y = 0.1025; card.rotation.x = -0.12; pol.add(card);
+  const photoTex = new THREE.TextureLoader().load('/assets/brand/photo.jpg', (t) => { t.needsUpdate = true; });
+  photoTex.colorSpace = THREE.SRGBColorSpace;
+  const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.146, 0.146), new THREE.MeshStandardMaterial({ map: photoTex, roughness: 0.6 }));
+  photo.position.set(0, 0.02, 0.0032); card.add(photo);
 
   // Plant (front right corner, so it never blocks the board)
-  const plant = new THREE.Group(); plant.position.set(0.66, deskTop, 0.2); root.add(plant);
-  const pot = cyl(0.07, 0.055, 0.12, mat(COLORS.pot, { roughness: 0.8 })); pot.position.y = 0.06; plant.add(pot);
+  const plant = new THREE.Group(); plant.position.set(-0.62, deskTop, 0.2); root.add(plant);
+  const pot = rbox(0.13, 0.12, 0.13, 0.03, mat(COLORS.pot, { roughness: 0.55 })); pot.position.y = 0.06; plant.add(pot);
   const soil = cyl(0.064, 0.064, 0.01, mat(COLORS.soil, { roughness: 1 }), 32, { cast: false }); soil.position.y = 0.115; plant.add(soil);
   const leafGeo = new THREE.SphereGeometry(1, 16, 12);
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2 + (i % 2) * 0.2, len = 0.16 + ((i * 37) % 7) * 0.012;
     const leaf = solid(leafGeo, mat(COLORS.leaves[i % 4], { roughness: 0.55 }));
-    leaf.scale.set(0.011, len * 0.5, 0.024);
+    leaf.scale.set(0.012, len * 0.42, 0.03);
     const pivot = new THREE.Group(); pivot.position.y = 0.115; pivot.rotation.y = a;
-    leaf.position.y = len * 0.46;
+    leaf.position.y = len * 0.36;
     const lean = new THREE.Group(); lean.rotation.z = 0.25 + ((i * 13) % 5) * 0.08; lean.add(leaf); pivot.add(lean);
     plant.add(pivot);
     anchors.leaves.push(lean);
@@ -309,19 +309,19 @@ function buildScene(anchors) {
 
   // Office chair, front left, backrest towards the viewer
   const chair = new THREE.Group(); chair.position.set(-0.46, 0, 0.66); chair.rotation.y = 0.35; root.add(chair);
-  const fabric = mat(COLORS.chair, { roughness: 0.8 }), chrome = mat(COLORS.chrome, { roughness: 0.25, metalness: 0.8 });
+  const fabric = mat(COLORS.chair, { roughness: 0.8 }), chrome = mat(COLORS.chairBase, { roughness: 0.4 });
   const seat = rbox(0.46, 0.08, 0.44, 0.035, fabric); seat.position.y = 0.48; chair.add(seat);
   const back = rbox(0.42, 0.5, 0.07, 0.04, fabric); back.position.set(0, 0.84, 0.21); back.rotation.x = 0.1; chair.add(back);
-  const postB = rbox(0.05, 0.3, 0.03, 0.01, mat(COLORS.metal)); postB.position.set(0, 0.6, 0.23); chair.add(postB);
+  const postB = rbox(0.05, 0.3, 0.03, 0.01, mat(COLORS.chair)); postB.position.set(0, 0.6, 0.23); chair.add(postB);
   [-0.25, 0.25].forEach((ax) => {
-    const sup = rbox(0.03, 0.16, 0.03, 0.01, mat(COLORS.metal)); sup.position.set(ax, 0.58, 0.02); chair.add(sup);
+    const sup = rbox(0.03, 0.16, 0.03, 0.01, mat(COLORS.chair)); sup.position.set(ax, 0.58, 0.02); chair.add(sup);
     const arm = rbox(0.06, 0.03, 0.24, 0.012, fabric); arm.position.set(ax, 0.67, 0.0); chair.add(arm);
   });
   const col = cyl(0.025, 0.025, 0.36, chrome, 20); col.position.y = 0.26; chair.add(col);
   for (let i = 0; i < 5; i++) {
     const spokeG = new THREE.Group(); spokeG.rotation.y = (i / 5) * Math.PI * 2; chair.add(spokeG);
     const spoke = rbox(0.04, 0.03, 0.3, 0.012, chrome); spoke.position.set(0, 0.07, 0.15); spokeG.add(spoke);
-    const wheel = solid(new THREE.SphereGeometry(0.03, 16, 12), mat(COLORS.metal)); wheel.position.set(0, 0.03, 0.29); spokeG.add(wheel);
+    const wheel = solid(new THREE.SphereGeometry(0.03, 16, 12), mat(COLORS.chair)); wheel.position.set(0, 0.03, 0.29); spokeG.add(wheel);
   }
 
   return scene;
