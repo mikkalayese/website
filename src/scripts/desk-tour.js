@@ -3,11 +3,12 @@
 // drawn on canvases so their text stays sharp and easy to change.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { openVideo, isVideoOpen, bindVideoButtons } from './video-modal.js';
 
 // Matches the brand render: a white desk, white laptop with an ink and red bar chart,
 // a white cube pot, a yellow mug and a polaroid of Mikka.
 const COLORS = {
-  desk: '#F7F6F2', metal: '#F2F1ED', board: '#15110E', laptop: '#F4F3EF', keys: '#2A2522',
+  desk: '#F7F6F2', metal: '#F2F1ED', board: '#15110E', laptop: '#D5D7DA', keys: '#1C1C1E',
   chair: '#2A2522', chairBase: '#F2F1ED', mug: '#FBEB6B', coffee: '#3B2A20', pot: '#F7F6F2', soil: '#3B2A20',
   leaves: ['#2E6B45', '#3A7D52', '#25603D', '#438A5C'], phone: '#15110E', frame: '#FFFFFF',
 };
@@ -198,6 +199,23 @@ function phoneScreen(x, w, h) {
   x.fillStyle = MUTED; x.font = HAND(44); x.fillText('tap to book', w / 2, 980);
 }
 
+// MacBook Air style keyboard: black keys in a recessed well
+function keyboardFace(x, w, h) {
+  x.fillStyle = '#B9BBBF'; x.fillRect(0, 0, w, h);
+  const rows = [14, 14, 14, 13, 12], gap = 6, top = 10, rh = (h - top * 2 - gap * 5) / 6;
+  // function row (short keys)
+  for (let i = 0; i < 14; i++) { const kw = (w - 20 - gap * 13) / 14; x.fillStyle = '#1C1C1E'; rr(x, 10 + i * (kw + gap), top, kw, rh * 0.62, 5); x.fill(); }
+  rows.forEach((n, r) => {
+    const y = top + rh * 0.62 + gap + r * (rh + gap);
+    const kw = (w - 20 - gap * (n - 1)) / n;
+    for (let i = 0; i < n; i++) { x.fillStyle = '#1C1C1E'; rr(x, 10 + i * (kw + gap), y, kw, rh, 6); x.fill(); }
+  });
+  // space bar row
+  const y = top + rh * 0.62 + gap + 5 * (rh + gap) - rh * 0.05;
+  const small = (w - 20) * 0.075;
+  [[10, small], [10 + small + gap, small], [10 + 2 * (small + gap), small * 1.2], [10 + 2 * (small + gap) + small * 1.2 + gap, (w - 20) * 0.44], ].forEach(([px, kw]) => { x.fillStyle = '#1C1C1E'; rr(x, px, y, kw, rh * 0.95, 6); x.fill(); });
+}
+
 // ---------- the scene ----------
 function buildScene(anchors) {
   const scene = new THREE.Scene();
@@ -254,18 +272,24 @@ function buildScene(anchors) {
 
 
   // Laptop
+  // Silver, MacBook Air style: thin aluminium body, black keys, big trackpad, black glass bezel with a notch
   const lap = new THREE.Group(); lap.position.set(-0.02, deskTop, 0.06); root.add(lap);
-  const alu = mat(COLORS.laptop, { roughness: 0.45 });
-  const base = rbox(0.36, 0.016, 0.25, 0.006, alu); base.position.y = 0.008; lap.add(base);
-  const keys = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.11), mat(COLORS.keys, { roughness: 0.8 }));
-  keys.rotation.x = -Math.PI / 2; keys.position.set(0, 0.0165, -0.03); lap.add(keys);
-  const pad = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.07), mat('#E9E7E2', { roughness: 0.4 }));
-  pad.rotation.x = -Math.PI / 2; pad.position.set(0, 0.0165, 0.075); lap.add(pad);
-  const hinge = new THREE.Group(); hinge.position.set(0, 0.016, -0.12); hinge.rotation.x = -0.24; lap.add(hinge);
-  const lid = rbox(0.36, 0.235, 0.01, 0.006, alu); lid.position.set(0, 0.1175, -0.005); hinge.add(lid);
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.206), new THREE.MeshBasicMaterial({ map: canvasTexture(1024, 640, laptopScreen), toneMapped: false }));
-  screen.position.set(0, 0.1175, 0.0006); hinge.add(screen);
-  anchors.laptop = screen;
+  const alu = mat(COLORS.laptop, { roughness: 0.32, metalness: 0.55 });
+  const base = rbox(0.36, 0.011, 0.25, 0.005, alu); base.position.y = 0.0055; lap.add(base);
+  const foot = rbox(0.33, 0.003, 0.22, 0.0015, mat('#9EA0A4', { roughness: 0.6 })); foot.position.y = 0.0015; lap.add(foot);
+  const keys = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.112), new THREE.MeshStandardMaterial({ map: canvasTexture(1024, 384, keyboardFace), roughness: 0.55, metalness: 0.2 }));
+  keys.rotation.x = -Math.PI / 2; keys.position.set(0, 0.0112, -0.04); keys.receiveShadow = true; lap.add(keys);
+  const pad = rbox(0.15, 0.0012, 0.092, 0.006, mat('#C9CBCE', { roughness: 0.22, metalness: 0.45 })); pad.position.set(0, 0.0112, 0.068); lap.add(pad);
+  const hinge = new THREE.Group(); hinge.position.set(0, 0.011, -0.122); hinge.rotation.x = -0.26; lap.add(hinge);
+  const barrel = cyl(0.0045, 0.0045, 0.3, mat('#2A2A2C', { roughness: 0.5 }), 16); barrel.rotation.z = Math.PI / 2; hinge.add(barrel);
+  const lid = rbox(0.36, 0.236, 0.0055, 0.005, alu); lid.position.set(0, 0.118, -0.003); hinge.add(lid);
+  const bezel = rbox(0.354, 0.23, 0.0012, 0.004, mat('#0B0B0C', { roughness: 0.15, metalness: 0.1 }), { cast: false }); bezel.position.set(0, 0.118, 0.0001); hinge.add(bezel);
+  const screenMat = new THREE.MeshBasicMaterial({ map: canvasTexture(1024, 640, laptopScreen), toneMapped: false });
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.206), screenMat);
+  screen.position.set(0, 0.1155, 0.0008); hinge.add(screen);
+  const notch = new THREE.Mesh(new THREE.PlaneGeometry(0.034, 0.0065), new THREE.MeshBasicMaterial({ color: '#0B0B0C' }));
+  notch.position.set(0, 0.1155 + 0.103 - 0.003, 0.0009); hinge.add(notch);
+  anchors.laptop = screen; anchors.screenMat = screenMat;
 
   // Phone on a small stand, right of the laptop
   const phoneG = new THREE.Group(); phoneG.position.set(0.37, deskTop, 0.1); phoneG.rotation.y = -0.32; root.add(phoneG);
@@ -352,6 +376,37 @@ function viewFor(stop, W, H, inset) {
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+// ---------- laptop screen media (desktop computers only) ----------
+// Shows the intro still, or a short muted looping video if one is set, cropped to fill the screen.
+const BIG_SCREEN = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
+const SCREEN_ASPECT = 0.33 / 0.206;
+function cover(tex, aspect) {
+  if (aspect > SCREEN_ASPECT) { const k = SCREEN_ASPECT / aspect; tex.repeat.set(k, 1); tex.offset.set((1 - k) / 2, 0); }
+  else { const k = aspect / SCREEN_ASPECT; tex.repeat.set(1, k); tex.offset.set(0, (1 - k) / 2); }
+}
+function laptopMedia(anchors, poster, video) {
+  if (!BIG_SCREEN || !anchors.screenMat) return;
+  let showingVideo = false;
+  const use = (tex) => { tex.colorSpace = THREE.SRGBColorSpace; anchors.screenMat.map = tex; anchors.screenMat.needsUpdate = true; };
+  if (poster) {
+    new THREE.TextureLoader().load(poster, (t) => {
+      if (showingVideo) return;
+      t.anisotropy = maxAniso; cover(t, t.image.width / t.image.height); use(t);
+    });
+  }
+  if (video && !reduceMotion) {
+    const v = document.createElement('video');
+    Object.assign(v, { src: video, muted: true, loop: true, playsInline: true, preload: 'auto' });
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.addEventListener('loadeddata', () => {
+      const t = new THREE.VideoTexture(v);
+      cover(t, v.videoWidth / v.videoHeight); use(t); showingVideo = true;
+    }, { once: true });
+    v.play().catch(() => {});
+    anchors.video = v;
+  }
+}
+
 // ---------- entry point ----------
 export async function init(desk) {
   if (!desk) return false;
@@ -386,9 +441,13 @@ export async function init(desk) {
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1;
 
-  const anchors = { panels: [], leaves: [], laptop: null, phone: null, phoneBody: null };
+  const anchors = { panels: [], leaves: [], laptop: null, screenMat: null, video: null, phone: null, phoneBody: null };
   const scene = buildScene(anchors);
   scene.updateMatrixWorld(true);
+  const probe = document.createElement('video');
+  const loop = (probe.canPlayType('video/webm; codecs="vp9"') && desk.dataset.laptopWebm) || desk.dataset.laptopMp4 || '';
+  laptopMedia(anchors, desk.dataset.laptopPoster, loop);
+  bindVideoButtons(tour);
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.02, 50);
 
   const canvas = renderer.domElement;
@@ -463,6 +522,7 @@ export async function init(desk) {
   const sync = () => {
     const want = open || visible;
     if (want !== running) { running = want; renderer.setAnimationLoop(want ? frame : null); }
+    if (anchors.video) { if (want) anchors.video.play().catch(() => {}); else anchors.video.pause(); }
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(desk);
   resize(); sync();
@@ -536,7 +596,7 @@ export async function init(desk) {
 
   // Keyboard
   document.addEventListener('keydown', (e) => {
-    if (!open) return;
+    if (!open || isVideoOpen()) return;
     if (e.key === 'Escape') { e.preventDefault(); closeTour(); }
     else if (['ArrowUp', 'ArrowRight', 'PageUp'].includes(e.key) || (e.key === ' ' && !e.target.closest('a, button'))) { e.preventDefault(); step(1); }
     else if (['ArrowDown', 'ArrowLeft', 'PageDown'].includes(e.key)) { e.preventDefault(); step(-1); }
@@ -559,7 +619,10 @@ export async function init(desk) {
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hitPhone = ray.intersectObjects([anchors.phone, anchors.phoneBody], false).length > 0;
-    if (hitPhone && index === last) window.open(callUrl, '_blank', 'noopener');
+    const hitLaptop = ray.intersectObject(anchors.laptop, false).length > 0;
+    if (hitLaptop && index === 1) openVideo();
+    else if (hitLaptop) flyTo(1);
+    else if (hitPhone && index === last) window.open(callUrl, '_blank', 'noopener');
     else if (hitPhone) flyTo(last);
     else step(1);
   });

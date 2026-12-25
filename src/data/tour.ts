@@ -6,6 +6,8 @@ export interface TourStop {
   title: string;
   text: string;
   link?: { href: string; label: string };
+  /** Shows a button that plays the intro video. */
+  video?: boolean;
 }
 
 export const tourStops: TourStop[] = [
@@ -17,7 +19,8 @@ export const tourStops: TourStop[] = [
   {
     eyebrow: "Hi, I'm Mikka",
     title: 'I build the growth engine, not just the campaigns.',
-    text: "Fractional GTM & growth lead for AI, SaaS, fintech and Web3. Here's what I bring.",
+    text: "Fractional GTM & growth lead for AI, SaaS, fintech and Web3. Press play for a quick hello, or keep scrolling to see what I bring.",
+    video: true,
   },
   {
     eyebrow: '01 · GTM strategy & PMF',

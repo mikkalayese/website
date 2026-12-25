@@ -1246,3 +1246,26 @@ body { background: var(--bg); color: var(--ink); }
 
 /* Page heads on inner pages */
 .page-hero, .blog-head, .post-head, .tools-page { position: relative; }
+
+/* Intro video pop-up (opens from the laptop in the desk tour) */
+html.video-open, html.video-open body { overflow: hidden; }
+.vmodal { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: clamp(16px, 4vw, 56px); }
+.vmodal[hidden] { display: none; }
+.vmodal__backdrop { position: absolute; inset: 0; background: rgba(21, 17, 14, .92); opacity: 0; transition: opacity .3s var(--ease); }
+.vmodal__frame {
+  position: relative; width: min(100%, calc((100vh - 120px) * 16 / 9), 1280px); aspect-ratio: 16 / 9;
+  border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 40px 90px -30px rgba(0,0,0,.7);
+  opacity: 0; transform: scale(.96); transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.vmodal.is-open .vmodal__backdrop { opacity: 1; }
+.vmodal.is-open .vmodal__frame { opacity: 1; transform: none; }
+.vmodal__player, .vmodal__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vmodal__close {
+  position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  background: #fff; color: var(--ink); display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6);
+}
+.vmodal__close:hover { background: var(--yellow); }
+.vmodal__close:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.tour__play { margin-top: 18px; }
+.tour__play-icon { display: inline-grid; place-items: center; width: 24px; height: 24px; margin: -4px 0 -4px -8px; border-radius: 50%; background: var(--accent); color: #fff; }
+.tour__play-icon svg { margin-left: 2px; }
