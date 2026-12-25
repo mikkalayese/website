@@ -386,33 +386,56 @@ function cover(tex, aspect) {
 }
 function laptopMedia(anchors, poster, loopSrc) {
   const mat = anchors.screenMat;
-  let still = null, video = null, videoTex = null, want = false, live = false;
-  const show = (tex) => { if (tex && mat.map !== tex) { mat.map = tex; mat.needsUpdate = true; } };
+  // The loop sits on its own layer just in front of the still and fades in and out over it,
+  // so going from the still to the moving clip is a soft dissolve, not a jump cut.
+  const FADE = 0.7; // seconds
+  let video = null, layer = null, want = false, ready = false, opacity = 0, last = 0;
   if (poster) {
     new THREE.TextureLoader().load(poster, (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; cover(t, t.image.width / t.image.height);
-      still = t; if (!live) show(t);
+      mat.map = t; mat.needsUpdate = true;
     });
   }
   const startVideo = () => {
     video = document.createElement('video');
     Object.assign(video, { src: loopSrc, muted: true, loop: true, playsInline: true, preload: 'auto' });
     video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
-    // switch to the video only once it is really playing, so there is no black flash
+    // fade in only once frames are really coming, so there is no black flash
     video.addEventListener('playing', () => {
-      if (!want) return;
-      if (!videoTex) { videoTex = new THREE.VideoTexture(video); videoTex.colorSpace = THREE.SRGBColorSpace; cover(videoTex, video.videoWidth / video.videoHeight); }
-      live = true; show(videoTex);
+      if (!layer) {
+        const tex = new THREE.VideoTexture(video);
+        tex.colorSpace = THREE.SRGBColorSpace; cover(tex, video.videoWidth / video.videoHeight);
+        layer = new THREE.Mesh(anchors.laptop.geometry, new THREE.MeshBasicMaterial({
+          map: tex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false,
+          polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3,
+        }));
+        layer.position.z = 0.0003; layer.visible = false;
+        anchors.laptop.add(layer);
+      }
+      ready = true;
     });
   };
   return {
-    // Called every frame; only acts when the wanted state changes
-    update(on) {
+    // Called every frame with the frame time
+    update(on, now) {
       on = on && !!loopSrc && !reduceMotion;
-      if (on === want) return;
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+      if (on && !want) {
+        if (!video) startVideo();
+        if (opacity === 0) video.currentTime = 0; // start from the top unless it is still fading out
+        video.play().catch(() => {});
+      }
       want = on;
-      if (on) { if (!video) startVideo(); video.currentTime = 0; video.play().catch(() => {}); }
-      else { live = false; video?.pause(); show(still); }
+      const target = want && ready ? 1 : 0;
+      if (opacity !== target) {
+        opacity = target > opacity ? Math.min(1, opacity + dt / FADE) : Math.max(0, opacity - dt / FADE);
+        if (opacity === 0 && !want) video?.pause();
+      }
+      if (layer) {
+        // ease the dissolve
+        layer.material.opacity = opacity * opacity * (3 - 2 * opacity);
+        layer.visible = opacity > 0;
+      }
     },
   };
 }
@@ -524,7 +547,7 @@ export async function init(desk) {
       pos.copy(cur.target).add(off); pos.y += pointer.sy * amt * 0.6;
       anchors.leaves.forEach((l, i) => { l.rotation.x = Math.sin(time * 0.9 + i) * 0.03; });
     }
-    media.update(open && index === 1 && !to && !isVideoOpen());
+    media.update(open && index === 1 && !to && !isVideoOpen(), now);
     camera.position.copy(pos); camera.lookAt(cur.target);
     camera.setViewOffset(W, H, -cur.offX, cur.offY, W, H);
     renderer.render(scene, camera);
