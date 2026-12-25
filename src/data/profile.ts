@@ -49,24 +49,32 @@ export const capabilities = [
     sticker: { src: '/assets/brand/plane.webp', alt: 'Puffy blue paper plane sticker' },
     d: 'Working with founders on what to sell, to whom, and how to launch it.',
     items: ['Positioning & messaging', 'ICP & market research', 'Launch & GTM planning', 'Fundraising & pitch support'],
+    tools: ['claude', 'figma'],
+    photo: { src: '/assets/skills/gtm.webp', alt: 'A strategist pointing at a wall of colourful sticky notes in a planning session' },
   },
   {
     t: 'Growth & acquisition',
     sticker: { src: '/assets/brand/bars.webp', alt: 'Puffy black bar chart sticker' },
     d: 'Multi-channel plans that find the channels that work, then scale them.',
     items: ['SEO, SEM & GEO', 'Paid acquisition', 'Social organic', 'B2B outbound & lead gen'],
+    tools: ['googleads', 'meta', 'semrush'],
+    photo: { src: '/assets/skills/growth.webp', alt: 'A hand-drawn rising line chart on paper beside a ruler and pens' },
   },
   {
     t: 'Content & brand',
     sticker: { src: '/assets/brand/play.webp', alt: 'Puffy yellow play button sticker' },
     d: 'Content and brand that make people stop, understand and act.',
     items: ['Content marketing', 'Brand strategy', 'Pitch decks & web design', 'Short-form video'],
+    tools: ['figma', 'davinci', 'elevenlabs'],
+    photo: { src: '/assets/skills/content.webp', alt: 'A tablet showing a hand-lettered A, with headphones and an orange brand book on a desk' },
   },
   {
     t: 'Marketing ops & systems',
     sticker: { src: '/assets/brand/loop.webp', alt: 'Puffy red sticker of two circling arrows' },
     d: 'The systems behind growth, so results keep coming after launch.',
     items: ['CRM & pipeline set-up', 'Marketing operations', 'Project management', 'Cross-functional leadership'],
+    tools: ['claude', 'hubspot', 'notion'],
+    photo: { src: '/assets/skills/ops.webp', alt: 'A hand pinning a process map with connected steps on a whiteboard' },
   },
 ];
 

@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import DeskTour from '../components/DeskTour.astro';
+import FitBook from '../components/FitBook.astro';
 import FreebieModal from '../components/FreebieModal.astro';
 import { getPosts } from '../lib/posts';
 import { caseStudies } from '../data/case-studies';
 import {
   BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
-  glance, fit, capabilities, tools, engagements, process, experience, fmt,
+  engagements, process, experience, fmt,
   testimonials, testimonialHighlight,
 } from '../data/profile';
 
@@ -76,60 +77,20 @@ const posts = (await getPosts()).slice(0, 3);
       </div>
     </section>
 
-    <!-- ============ FIT CHECK ============ -->
-    <section class="section" id="fit">
+    <!-- ============ FIT CHECK + WHAT I BRING: the book ============ -->
+    <section class="section book-section" id="fit" aria-labelledby="fit-title">
+      <span id="skills" class="anchor" aria-hidden="true"></span>
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Quick fit check</p>
-          <h2 class="h2">Am I the right fit? <em>See in 30 seconds.</em></h2>
+          <h2 class="h2" id="fit-title">Am I the right fit? <em>Open the book and see in 30 seconds.</em></h2>
         </div>
-
-        <div class="fit">
-          <div class="card fit__card reveal">
-            <h3 class="h3">You're a strong fit if…</h3>
-            <ul class="checklist">
-              {fit.map((f) => <li set:html={fmt(f)} />)}
-            </ul>
-          </div>
-          <div class="card fit__card reveal" style="--d:.1s">
-            <h3 class="h3">At a glance</h3>
-            <dl class="glance">
-              {glance.map((g) => (<div><dt>{g.k}</dt><dd set:html={fmt(g.v)} /></div>))}
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============ CAPABILITIES ============ -->
-    <section class="section section--tint" id="skills">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">What I bring</p>
-          <h2 class="h2">From strategy to <em>the systems that run it.</em></h2>
-        </div>
-
-        <div class="cap-grid">
-          {['Marketing ops & systems', 'Content & brand', 'GTM strategy & PMF', 'Growth & acquisition'].map((t) => capabilities.find((c) => c.t === t)).filter(Boolean).map((c, i) => (
-            <article class="cap reveal" style={`--d:${i * 0.06}s`}>
-              <img class="cap__sticker" src={c.sticker.src} alt={c.sticker.alt} width="700" height="700" loading="lazy">
-              <h3 class="h3">{c.t}</h3>
-              <p>{c.d}</p>
-              <ul>{c.items.map((it) => <li>{it}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-
-        <div class="tools-row reveal">
-          <p class="tools-row__label">Tools I use</p>
-          <ul class="pillars">{tools.map((t) => <li set:html={fmt(t)} />)}</ul>
-        </div>
+        <FitBook />
       </div>
     </section>
 
     <!-- ============ WAYS TO WORK TOGETHER ============ -->
-    <section class="section" id="services">
+    <section class="section section--tint" id="services">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Ways to work together</p>
@@ -158,7 +119,7 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
-    <section class="section section--tint" id="experience">
+    <section class="section" id="experience">
       <div class="container exp-wrap">
         <div class="reveal">
           <p class="eyebrow">Experience</p>
@@ -188,7 +149,7 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ TESTIMONIALS ============ -->
-    <section class="section" id="testimonials">
+    <section class="section section--tint" id="testimonials">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">What people say</p>
