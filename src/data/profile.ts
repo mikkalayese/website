@@ -5,6 +5,11 @@
 export const BOOKING_URL = 'https://calendar.app.google/w7debAY84frr1UwUA';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/mikkalayese';
 export const CALL_URL = BOOKING_URL || LINKEDIN_URL;
+/** Intro video on YouTube. Plays full screen from the laptop in the desk tour. */
+export const INTRO_VIDEO_ID = 'crrHRV-HEkg';
+/** What the 3D laptop screen shows on desktop computers: a still, plus an optional short muted loop
+ *  (WebM for most browsers, MP4 for the rest). Leave webm and mp4 empty to show only the still. */
+export const LAPTOP_MEDIA = { poster: '/assets/brand/laptop-intro.webp', webm: '/assets/brand/laptop-intro.webm', mp4: '/assets/brand/laptop-intro.mp4' };
 
 export const NAME = 'Mikka Layese';
 export const ROLE = 'Fractional GTM & Growth Lead';

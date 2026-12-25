@@ -3,10 +3,10 @@
 // laptop → the four specialties on the board → the phone with the booking link.
 // The scene is drawn by src/scripts/desk-tour.js (three.js), loaded after the page.
 import { tourStops } from '../data/tour';
-import { CALL_URL, LINKEDIN_URL } from '../data/profile';
+import { CALL_URL, LINKEDIN_URL, INTRO_VIDEO_ID, LAPTOP_MEDIA } from '../data/profile';
 const last = tourStops.length - 1;
 ---
-<div class="desk" data-desk data-call={CALL_URL}>
+<div class="desk" data-desk data-call={CALL_URL} data-laptop-poster={LAPTOP_MEDIA.poster} data-laptop-webm={LAPTOP_MEDIA.webm} data-laptop-mp4={LAPTOP_MEDIA.mp4}>
   <div class="desk__stage" data-desk-stage>
     <noscript><img src="/assets/brand/desk.webp" width="1500" height="1000" alt="A white 3D desk with a plant, a laptop showing a growth chart, a yellow mug and a polaroid of Mikka"></noscript>
   </div>
@@ -25,6 +25,12 @@ const last = tourStops.length - 1;
         <h2 class="tour__title">{s.title}</h2>
         <p class="tour__text">{s.text}</p>
         {i === 0 && <p class="tour__hint" aria-hidden="true"><span class="tour__mouse"></span> Scroll up</p>}
+        {s.video && (
+          <button type="button" class="btn btn--dark tour__play" data-video-open aria-haspopup="dialog">
+            <span class="tour__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
+            Play my intro
+          </button>
+        )}
         {s.link && <a class="link-arrow tour__link" href={s.link.href}>{s.link.label} <span aria-hidden="true">→</span></a>}
         {i === last && (
           <div class="btn-row tour__cta">
@@ -47,6 +53,14 @@ const last = tourStops.length - 1;
   </div>
 
   <button type="button" class="tour__close" data-tour-close aria-label="Close the tour">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<div class="vmodal" data-video-modal data-video-id={INTRO_VIDEO_ID} role="dialog" aria-modal="true" aria-label="Intro video" hidden>
+  <div class="vmodal__backdrop" data-video-close></div>
+  <div class="vmodal__frame"><div class="vmodal__player" data-video-player></div></div>
+  <button type="button" class="vmodal__close" data-video-close aria-label="Close the video">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
 </div>
