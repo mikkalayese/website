@@ -283,12 +283,12 @@ function buildScene(anchors) {
   const hinge = new THREE.Group(); hinge.position.set(0, 0.011, -0.122); hinge.rotation.x = -0.26; lap.add(hinge);
   const barrel = cyl(0.0045, 0.0045, 0.3, mat('#2A2A2C', { roughness: 0.5 }), 16); barrel.rotation.z = Math.PI / 2; hinge.add(barrel);
   const lid = rbox(0.36, 0.236, 0.0055, 0.005, alu); lid.position.set(0, 0.118, -0.003); hinge.add(lid);
-  const bezel = rbox(0.354, 0.23, 0.0012, 0.004, mat('#0B0B0C', { roughness: 0.15, metalness: 0.1 }), { cast: false }); bezel.position.set(0, 0.118, 0.0001); hinge.add(bezel);
-  const screenMat = new THREE.MeshBasicMaterial({ map: canvasTexture(1024, 640, laptopScreen), toneMapped: false });
+  const bezel = rbox(0.354, 0.23, 0.001, 0.004, mat('#0B0B0C', { roughness: 0.15, metalness: 0.1 }), { cast: false }); bezel.position.set(0, 0.118, 0.0001); hinge.add(bezel);
+  const screenMat = new THREE.MeshBasicMaterial({ map: canvasTexture(1024, 640, laptopScreen), toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.206), screenMat);
-  screen.position.set(0, 0.1155, 0.0008); hinge.add(screen);
-  const notch = new THREE.Mesh(new THREE.PlaneGeometry(0.034, 0.0065), new THREE.MeshBasicMaterial({ color: '#0B0B0C' }));
-  notch.position.set(0, 0.1155 + 0.103 - 0.003, 0.0009); hinge.add(notch);
+  screen.position.set(0, 0.1155, 0.0018); hinge.add(screen);
+  const notch = new THREE.Mesh(new THREE.PlaneGeometry(0.034, 0.0065), new THREE.MeshBasicMaterial({ color: '#0B0B0C', polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+  notch.position.set(0, 0.1155 + 0.103 - 0.003, 0.0024); hinge.add(notch);
   anchors.laptop = screen; anchors.screenMat = screenMat;
 
   // Phone on a small stand, right of the laptop
@@ -376,35 +376,45 @@ function viewFor(stop, W, H, inset) {
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-// ---------- laptop screen media (desktop computers only) ----------
-// Shows the intro still, or a short muted looping video if one is set, cropped to fill the screen.
-const BIG_SCREEN = window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches;
+// ---------- laptop screen media ----------
+// The screen shows the intro still. The short muted loop plays only while the tour is stopped at the
+// laptop, and is loaded the first time that happens; everywhere else the still stays, so nothing shimmers.
 const SCREEN_ASPECT = 0.33 / 0.206;
 function cover(tex, aspect) {
   if (aspect > SCREEN_ASPECT) { const k = SCREEN_ASPECT / aspect; tex.repeat.set(k, 1); tex.offset.set((1 - k) / 2, 0); }
   else { const k = aspect / SCREEN_ASPECT; tex.repeat.set(1, k); tex.offset.set(0, (1 - k) / 2); }
 }
-function laptopMedia(anchors, poster, video) {
-  if (!BIG_SCREEN || !anchors.screenMat) return;
-  let showingVideo = false;
-  const use = (tex) => { tex.colorSpace = THREE.SRGBColorSpace; anchors.screenMat.map = tex; anchors.screenMat.needsUpdate = true; };
+function laptopMedia(anchors, poster, loopSrc) {
+  const mat = anchors.screenMat;
+  let still = null, video = null, videoTex = null, want = false, live = false;
+  const show = (tex) => { if (tex && mat.map !== tex) { mat.map = tex; mat.needsUpdate = true; } };
   if (poster) {
     new THREE.TextureLoader().load(poster, (t) => {
-      if (showingVideo) return;
-      t.anisotropy = maxAniso; cover(t, t.image.width / t.image.height); use(t);
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; cover(t, t.image.width / t.image.height);
+      still = t; if (!live) show(t);
     });
   }
-  if (video && !reduceMotion) {
-    const v = document.createElement('video');
-    Object.assign(v, { src: video, muted: true, loop: true, playsInline: true, preload: 'auto' });
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.addEventListener('loadeddata', () => {
-      const t = new THREE.VideoTexture(v);
-      cover(t, v.videoWidth / v.videoHeight); use(t); showingVideo = true;
-    }, { once: true });
-    v.play().catch(() => {});
-    anchors.video = v;
-  }
+  const startVideo = () => {
+    video = document.createElement('video');
+    Object.assign(video, { src: loopSrc, muted: true, loop: true, playsInline: true, preload: 'auto' });
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+    // switch to the video only once it is really playing, so there is no black flash
+    video.addEventListener('playing', () => {
+      if (!want) return;
+      if (!videoTex) { videoTex = new THREE.VideoTexture(video); videoTex.colorSpace = THREE.SRGBColorSpace; cover(videoTex, video.videoWidth / video.videoHeight); }
+      live = true; show(videoTex);
+    });
+  };
+  return {
+    // Called every frame; only acts when the wanted state changes
+    update(on) {
+      on = on && !!loopSrc && !reduceMotion;
+      if (on === want) return;
+      want = on;
+      if (on) { if (!video) startVideo(); video.currentTime = 0; video.play().catch(() => {}); }
+      else { live = false; video?.pause(); show(still); }
+    },
+  };
 }
 
 // ---------- entry point ----------
@@ -441,14 +451,14 @@ export async function init(desk) {
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1;
 
-  const anchors = { panels: [], leaves: [], laptop: null, screenMat: null, video: null, phone: null, phoneBody: null };
+  const anchors = { panels: [], leaves: [], laptop: null, screenMat: null, phone: null, phoneBody: null };
   const scene = buildScene(anchors);
   scene.updateMatrixWorld(true);
   const probe = document.createElement('video');
   const loop = (probe.canPlayType('video/webm; codecs="vp9"') && desk.dataset.laptopWebm) || desk.dataset.laptopMp4 || '';
-  laptopMedia(anchors, desk.dataset.laptopPoster, loop);
+  const media = laptopMedia(anchors, desk.dataset.laptopPoster, loop);
   bindVideoButtons(tour);
-  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.02, 50);
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.05, 40);
 
   const canvas = renderer.domElement;
   canvas.className = 'desk__canvas';
@@ -514,6 +524,7 @@ export async function init(desk) {
       pos.copy(cur.target).add(off); pos.y += pointer.sy * amt * 0.6;
       anchors.leaves.forEach((l, i) => { l.rotation.x = Math.sin(time * 0.9 + i) * 0.03; });
     }
+    media.update(open && index === 1 && !to && !isVideoOpen());
     camera.position.copy(pos); camera.lookAt(cur.target);
     camera.setViewOffset(W, H, -cur.offX, cur.offY, W, H);
     renderer.render(scene, camera);
@@ -522,7 +533,6 @@ export async function init(desk) {
   const sync = () => {
     const want = open || visible;
     if (want !== running) { running = want; renderer.setAnimationLoop(want ? frame : null); }
-    if (anchors.video) { if (want) anchors.video.play().catch(() => {}); else anchors.video.pause(); }
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(desk);
   resize(); sync();
