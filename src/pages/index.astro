@@ -7,7 +7,7 @@ import { getPosts } from '../lib/posts';
 import { caseStudies } from '../data/case-studies';
 import {
   BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
-  proof, glance, fit, capabilities, tools, engagements, process, experience, fmt,
+  glance, fit, capabilities, tools, engagements, process, experience, fmt,
   testimonials, testimonialHighlight,
 } from '../data/profile';
 
@@ -17,17 +17,8 @@ const posts = (await getPosts()).slice(0, 3);
 
     <!-- ============ HERO ============ -->
     <section class="hero bh" id="top">
-      <div class="bh__banner">
-        <img src="/assets/brand/hero.webp" width="2000" height="1000" fetchpriority="high"
-          alt="The word mikka in thick black 3D letters with a glossy red ball as the dot on the i, and a polaroid of Mikka leaning on the last letter">
-      </div>
       <div class="container bh__grid">
         <div class="bh__copy">
-          <p class="eyebrow hero__eyebrow reveal-up">
-            <span class="pulse" aria-hidden="true"></span>
-            Available for new projects
-          </p>
-
           <h1 class="hero__title" aria-label="I build the growth engine, not just the campaigns.">
             <span class="line"><span class="line__inner">I build the growth engine,</span></span>
             <span class="line"><span class="line__inner">not just the campaigns.</span></span>
@@ -55,25 +46,38 @@ const posts = (await getPosts()).slice(0, 3);
       </div>
     </section>
 
-    <!-- ============ PROOF ============ -->
-    <section class="proof" aria-label="Results at a glance">
+    <!-- ============ SELECTED WORK: polaroids on a line ============ -->
+    <section class="line-up" id="work" aria-labelledby="work-title">
       <div class="container">
-        <ul class="proof__grid">
-          {proof.map((p, i) => (
-            <li class="reveal" style={`--d:${i * 0.06}s`}>
-              <a href={p.href}>
-                <span class="proof__n">{p.n}</span>
-                <span class="proof__l">{p.l}</span>
-                <span class="proof__by">{p.by}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div class="line-up__head reveal">
+          <p class="eyebrow">Selected work</p>
+          <h2 class="line-up__title" id="work-title">Results first. Pick a photo for the full story.</h2>
+        </div>
+        <div class="line-up__line">
+          <svg class="line-up__rope" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 6 Q500 66 1000 6" />
+          </svg>
+          <ul class="line-up__list">
+            {caseStudies.map((c, i) => (
+              <li style={`--tilt:${['-2.5deg', '1.5deg', '-1deg', '2.5deg'][i % 4]}; --drop:${[0.42, 0.94, 0.94, 0.42][i % 4]}`}>
+                <a class="snap" href={`/work/${c.slug}`} data-sway aria-label={`${c.headline.n}: ${c.headline.l}. Read the ${c.company} case study`}>
+                  <span class="snap__clip" aria-hidden="true"></span>
+                  <span class="snap__photo"><img src={c.photo.src} alt="" width="900" height="760" loading="lazy" decoding="async"></span>
+                  <span class="snap__text">
+                    <span class="snap__n">{c.headline.n}</span>
+                    <span class="snap__l">{c.headline.l}</span>
+                    <span class="snap__meta">{String(i + 1).padStart(2, '0')} · {c.industry.split(' & ')[0]}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- ============ FIT CHECK ============ -->
-    <section class="section section--tint" id="fit">
+    <section class="section" id="fit">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Quick fit check</p>
@@ -97,32 +101,6 @@ const posts = (await getPosts()).slice(0, 3);
       </div>
     </section>
 
-    <!-- ============ SELECTED WORK ============ -->
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section__head section__head--row reveal">
-          <div>
-            <p class="eyebrow">Selected work</p>
-            <h2 class="h2">Results first. <em>Then how I got them.</em></h2>
-          </div>
-          <div class="section__aside">
-            <p>Each case study covers the challenge, what I did, and the numbers.</p>
-          </div>
-        </div>
-
-        <div class="case-grid">
-          {caseStudies.map((c, i) => (
-            <a class={`case-card reveal case-card--${['yellow', 'paper', 'ink', 'paper'][i % 4]}`} style={`--d:${(i % 2) * 0.08}s`} href={`/work/${c.slug}`}>
-              <p class="case-card__meta">{c.industry} · {c.years}</p>
-              <p class="case-card__n">{c.headline.n}</p>
-              <p class="case-card__l">{c.headline.l}</p>
-              <h3 class="case-card__t">{c.title}</h3>
-              <span class="case-card__more">Read case study <span aria-hidden="true">→</span></span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
 
     <!-- ============ CAPABILITIES ============ -->
     <section class="section section--tint" id="skills">
@@ -309,4 +287,9 @@ const posts = (await getPosts()).slice(0, 3);
 
     <FreebieModal />
 
+<script>
+  import { initSway, hangLine } from '../scripts/sway.js';
+  document.querySelectorAll<HTMLElement>('.line-up__line').forEach(hangLine);
+  initSway(document.querySelectorAll('[data-sway]'));
+</script>
 </Base>

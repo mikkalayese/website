@@ -21,6 +21,8 @@ export interface CaseStudy {
   title: string;
   summary: string;
   headline: { n: string; l: string };
+  /** Photo for the polaroid on the homepage. Swap `src` for your own image in public/assets/work/photos/. */
+  photo: { src: string; alt: string };
   /** True while most of the content is still placeholders. */
   draft?: boolean;
   overview: string[];
@@ -43,6 +45,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Beating a full year's results in 60 days for a new fintech vertical",
     summary: 'Led the digital growth strategy for a new brand vertical in the Philippines, using SEO, social organic and paid acquisition together.',
     headline: { n: '60 days', l: "outperformed previous year's total performance" },
+    photo: { src: '/assets/work/photos/fintech.webp', alt: 'A small green plant growing out of a pile of coins' },
     overview: [
       'Jeff.app was launching a new brand vertical in the Philippines and needed it to grow fast.',
       'I led the digital growth strategy and was the main point of contact between marketing research, content, performance marketing and the local team.',
@@ -104,6 +107,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Building a dual growth engine for a blockchain development agency',
     summary: 'I built two growth engines from scratch: one to bring in clients, and another to deliver the talent needed to serve them.',
     headline: { n: '30+', l: 'high-caliber software engineers hired' },
+    photo: { src: '/assets/work/photos/blockchain-development.webp', alt: 'Software engineers coding on laptops around a shared table' },
     overview: [
       'Bitorix, a blockchain software development agency, needed a more structured way to grow its business and deliver projects for its clients.',
       'I led a dual growth strategy and built two functions from the ground up: a **B2B client acquisition engine** to bring in new business, and a **talent acquisition pipeline** to source specialist engineers.',
@@ -182,6 +186,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Tripling client ROI without a bigger team or budget',
     summary: 'Ran cross-channel strategies for agency clients, combining paid media, SEO and CRM operations.',
     headline: { n: '7:1 → 20:1', l: 'client ROI, with 100%+ revenue growth' },
+    photo: { src: '/assets/work/photos/marketing-operations.webp', alt: 'A laptop showing a marketing analytics dashboard with charts' },
     overview: [
       'Universal Creative Solutions is a marketing agency. As Marketing Manager, I ran cross-channel digital strategies for its clients, managing paid media, SEO and CRM operations.',
       'I raised client ROI from **7:1 to over 20:1** and delivered **100%+ revenue growth**, without adding people or budget.',
@@ -243,6 +248,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Shaping go-to-market for an AI SaaS company',
     summary: 'Working with the founders on fundraising, product-market fit and go-to-market across the core SaaS products.',
     headline: { n: '3 SaaS products', l: 'Worked with founders on product discovery, gtm and launch' },
+    photo: { src: '/assets/work/photos/ai-consulting.webp', alt: 'A founder presenting to his team in a bright startup office' },
     overview: [
       'AI Navi is an AI company building a family of SaaS products that help businesses put AI to work on real, everyday jobs.',
       'As GTM Lead, I partner closely with the founders on fundraising, product-market fit and go-to-market strategy across the **3 core SaaS products**, shaping growth priorities and speeding up commercial traction.',
