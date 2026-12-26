@@ -18,8 +18,8 @@ export const tourStops: TourStop[] = [
   },
   {
     eyebrow: "Hi, I'm Mikka",
-    title: 'I build the growth engine, not just the campaigns.',
-    text: "Fractional GTM & growth lead for AI, SaaS, fintech and Web3. Press play for a quick hello, or keep scrolling to see what I bring.",
+    title: 'I turn early-stage products into market-ready growth engines.',
+    text: "From product positioning and GTM strategy to acquisition, content and marketing operations. I don't just make the plan. I help execute it",
     video: true,
   },
   {
