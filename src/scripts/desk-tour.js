@@ -82,14 +82,16 @@ function pill(x, px, py, w, h, fill, text, color = '#fff', size = 46, stroke) {
 function paper(x, w, h, color, title) {
   x.fillStyle = color; x.fillRect(0, 0, w, h);
   x.strokeStyle = 'rgba(0,0,0,.06)'; x.lineWidth = 4; x.strokeRect(2, 2, w - 4, h - 4);
-  x.fillStyle = INK; x.font = HAND(76); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = INK; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  let size = 76; x.font = HAND(size);
+  while (size > 44 && x.measureText(title).width > w - 80) { size -= 4; x.font = HAND(size); }
   x.fillText(title, 40, 82);
 }
 
 // ---------- board panels (1024 x 500) ----------
 const PANELS = [
   (x, w, h) => { // GTM strategy & PMF
-    paper(x, w, h, PAPER[0], 'GTM strategy & PMF');
+    paper(x, w, h, PAPER[0], 'AI product GTM');
     sticky(x, 140, 210, 170, 110, YELLOW, 'ICP', -0.05, 50);
     sticky(x, 375, 215, 210, 110, '#FFFFFF', 'Positioning', 0.04, 44);
     sticky(x, 605, 205, 170, 110, '#DCEBFB', 'Launch', -0.03, 48);
@@ -103,7 +105,7 @@ const PANELS = [
     x.fillText('what · who · how', 60, 460);
   },
   (x, w, h) => { // Growth & acquisition
-    paper(x, w, h, PAPER[1], 'Growth & acquisition');
+    paper(x, w, h, PAPER[1], 'Building growth engines');
     const base = 450, hs = [60, 95, 135, 185, 245];
     hs.forEach((bh, i) => { x.fillStyle = i === hs.length - 1 ? RED : INK; rr(x, 60 + i * 90, base - bh, 62, bh, 8); x.fill(); });
     x.strokeStyle = INK; x.lineWidth = 4; x.beginPath(); x.moveTo(40, base + 2); x.lineTo(520, base + 2); x.stroke();
@@ -116,7 +118,7 @@ const PANELS = [
     pill(x, -120, -40, 240, 80, RED, '60 days ↑', '#fff', 48); x.restore();
   },
   (x, w, h) => { // Content & brand
-    paper(x, w, h, PAPER[2], 'Content & brand');
+    paper(x, w, h, PAPER[2], 'Content & distribution');
     x.save(); x.shadowColor = 'rgba(0,0,0,.12)'; x.shadowBlur = 12; x.shadowOffsetY = 5;
     x.fillStyle = '#fff'; x.fillRect(50, 125, 420, 320); x.restore();
     x.strokeStyle = '#D8D4CC'; x.lineWidth = 3;
@@ -125,12 +127,12 @@ const PANELS = [
     x.fillText('hook', 80, 205); x.fillText('story', 80, 285); x.fillStyle = RED; x.fillText('call to action', 80, 365);
     x.fillStyle = INK; rr(x, 540, 130, 250, 150, 14); x.fill();
     x.fillStyle = '#fff'; x.beginPath(); x.moveTo(645, 170); x.lineTo(645, 240); x.lineTo(705, 205); x.closePath(); x.fill();
-    pill(x, 540, 320, 280, 80, INK, '4M+ views', '#fff', 52);
+    pill(x, 540, 320, 280, 80, INK, '6M+ views', '#fff', 52);
     sticky(x, 900, 215, 130, 110, YELLOW, 'brand', 0.08, 44);
     x.fillStyle = MUTED; x.font = HAND(38); x.textAlign = 'left'; x.fillText('like · share · save', 545, 455);
   },
   (x, w, h) => { // Marketing ops & systems
-    paper(x, w, h, PAPER[3], 'Marketing ops & systems');
+    paper(x, w, h, PAPER[3], 'Marketing operations & systems');
     ['Lead', 'CRM', 'Report'].forEach((t, i) => {
       const px = 50 + i * 280;
       x.save(); x.shadowColor = 'rgba(0,0,0,.12)'; x.shadowBlur = 10; x.shadowOffsetY = 4;

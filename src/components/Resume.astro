@@ -1,6 +1,6 @@
 ---
 // A one-page paper résumé beside the fit-check book: header, a clipped photo and the experience timeline.
-// Small on purpose: the button below it downloads the full PDF (through the email pop-up).
+// Small on purpose: clicking the paper opens it full screen, and the button below downloads the PDF (through the email pop-up).
 import { NAME, ROLE, LINKEDIN_URL, experience } from '../data/profile';
 const year = (when: string) => {
   const [from, to] = when.replace(/[A-Za-z]{3} /g, '').split(' – ');
@@ -18,7 +18,7 @@ const year = (when: string) => {
       <p class="resume__role">{ROLE}</p>
       <p class="resume__meta">Remote · {LINKEDIN_URL.replace('https://www.', '')}</p>
     </header>
-    <p class="resume__summary">7+ years, startups to agencies. From retail healthcare to blockchain, fintech and AI: every role added a new market, channel or system to the toolkit.</p>
+    <p class="resume__summary">10+ years, startups to agencies. From retail healthcare to blockchain, fintech and AI: every role added a new market, channel or system to the toolkit.</p>
     <h4 class="resume__label">Experience</h4>
     <ol class="resume__list">
       {experience.map((e) => (
@@ -31,6 +31,9 @@ const year = (when: string) => {
         </li>
       ))}
     </ol>
+    <button type="button" class="resume__zoom" data-resume-open aria-haspopup="dialog" aria-label="View the résumé full size">
+      <span class="resume__zoom-tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg> View full size</span>
+    </button>
   </article>
   <div class="resume__actions">
     <button type="button" class="btn btn--dark" data-freebie="/Mikka_Layese_CV.pdf" data-freebie-download="Mikka_Layese_CV.pdf"
@@ -39,3 +42,70 @@ const year = (when: string) => {
       data-freebie-submit="Download CV">Download my CV <span aria-hidden="true">↓</span></button>
   </div>
 </div>
+
+<!-- Full-screen view of the résumé: the paper above is copied in when it first opens -->
+<div class="rview" data-resume-view role="dialog" aria-modal="true" aria-label="Résumé" hidden>
+  <div class="rview__backdrop" data-resume-close></div>
+  <div class="rview__body">
+    <div class="rview__paper" data-resume-slot></div>
+    <div class="rview__actions">
+      <button type="button" class="btn btn--light" data-resume-download data-freebie="/Mikka_Layese_CV.pdf" data-freebie-download="Mikka_Layese_CV.pdf"
+        data-freebie-list="cv" data-freebie-title="my CV" data-freebie-eyebrow="Download CV"
+        data-freebie-text="Enter your email and the PDF downloads straight away."
+        data-freebie-submit="Download CV">Download my CV <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+  <button type="button" class="rview__close" data-resume-close aria-label="Close the résumé">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<script>
+  const view = document.querySelector<HTMLElement>('[data-resume-view]');
+  const trigger = document.querySelector<HTMLButtonElement>('[data-resume-open]');
+  const paper = document.querySelector<HTMLElement>('.resume__paper');
+  const slot = view?.querySelector<HTMLElement>('[data-resume-slot]');
+  let lastFocus: HTMLElement | null = null;
+
+  const fill = () => {
+    if (!paper || !slot || slot.firstChild) return;
+    const copy = paper.cloneNode(true) as HTMLElement;
+    copy.querySelector('[data-resume-open]')?.remove();
+    copy.removeAttribute('aria-labelledby');
+    copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    copy.querySelectorAll('img').forEach((img) => img.setAttribute('loading', 'eager'));
+    slot.appendChild(copy);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Tab' && view) { // keep focus inside the dialog
+      const f = [...view.querySelectorAll<HTMLElement>('button, a[href]')].filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+  function open() {
+    if (!view) return;
+    fill();
+    lastFocus = document.activeElement as HTMLElement;
+    view.hidden = false;
+    document.documentElement.classList.add('is-locked');
+    requestAnimationFrame(() => view.classList.add('is-open'));
+    view.querySelector<HTMLElement>('.rview__close')?.focus();
+    document.addEventListener('keydown', onKey);
+  }
+  function close(restore = true) {
+    if (!view || view.hidden) return;
+    view.classList.remove('is-open');
+    document.removeEventListener('keydown', onKey);
+    document.documentElement.classList.remove('is-locked');
+    setTimeout(() => { view.hidden = true; }, 250);
+    if (restore) lastFocus?.focus();
+  }
+  trigger?.addEventListener('click', open);
+  view?.querySelectorAll('[data-resume-close]').forEach((el) => el.addEventListener('click', () => close()));
+  // The download button opens the email pop-up (main.js); step out of the way for it.
+  view?.querySelector('[data-resume-download]')?.addEventListener('click', () => close(false));
+</script>

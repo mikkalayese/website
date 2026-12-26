@@ -42,12 +42,7 @@ const { c, next } = Astro.props as { c: CaseStudy; next: CaseStudy };
 
   <article class="container cs-body">
     <section class="cs-section">
-      <h2 class="cs-h">Overview</h2>
-      <div class="prose">{c.overview.map((p) => <p set:html={fmt(p)} />)}</div>
-    </section>
-
-    <section class="cs-section">
-      <h2 class="cs-h">The challenge</h2>
+      <h2 class="cs-h"><span class="cs-h__n">01</span> The challenge</h2>
       <div class="prose">{c.challenge.map((p) => <p set:html={fmt(p)} />)}</div>
       {c.challengePoints && (
         <div class="cards-2 cs-challenges">
@@ -57,17 +52,23 @@ const { c, next } = Astro.props as { c: CaseStudy; next: CaseStudy };
     </section>
 
     <section class="cs-section">
-      <h2 class="cs-h">What I did</h2>
+      <h2 class="cs-h"><span class="cs-h__n">02</span> My role</h2>
+      <ul class="cs-owned" aria-label="What I owned">{c.owned.map((o) => <li>{o}</li>)}</ul>
+      <div class="prose">{c.myRole.map((p) => <p set:html={fmt(p)} />)}</div>
+      <h3 class="cs-sub">Skills used</h3>
+      <ul class="pillars">{c.skills.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <section class="cs-section">
+      <h2 class="cs-h"><span class="cs-h__n">03</span> The approach</h2>
       <ol class="cs-steps">
         {c.approach.map((a, i) => (
           <li>
             <span class="cs-steps__n">0{i + 1}</span>
             <div>
               <h3 class="h3">{a.t}</h3>
-              {a.metric && <p class="cs-metric">{a.metric}</p>}
               <div class="prose">
                 <p set:html={fmt(a.intro)} />
-                <ul>{a.points.map((p) => <li set:html={fmt(p)} />)}</ul>
                 {a.outro && <p set:html={fmt(a.outro)} />}
               </div>
             </div>
@@ -77,34 +78,49 @@ const { c, next } = Astro.props as { c: CaseStudy; next: CaseStudy };
     </section>
 
     <section class="cs-section">
-      <h2 class="cs-h">The results</h2>
+      <h2 class="cs-h"><span class="cs-h__n">04</span> Execution</h2>
+      <ol class="cs-steps">
+        {c.approach.map((a, i) => (
+          <li>
+            <span class="cs-steps__n">0{i + 1}</span>
+            <div>
+              <h3 class="h3">{a.t}</h3>
+              {a.metric && <p class="cs-metric">{a.metric}</p>}
+              <div class="prose"><ul>{a.points.map((p) => <li set:html={fmt(p)} />)}</ul></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cs-section">
+      <h2 class="cs-h"><span class="cs-h__n">05</span> The results</h2>
       <div class="cs-results">
         {c.results.map((r) => (
           <div class="cs-result"><span class="cs-result__n" set:html={fmt(r.n)} /><strong set:html={fmt(r.l)} /><p set:html={fmt(r.d)} /></div>
         ))}
       </div>
       {c.moreResults && <div class="prose"><ul>{c.moreResults.map((r) => <li set:html={fmt(r)} />)}</ul></div>}
+      {c.evidence && c.evidence.length > 0 && (
+        <>
+          <h3 class="cs-sub">Evidence</h3>
+          <div class="cs-evidence">
+            {c.evidence.map((e) => (
+              <figure class="cs-shot">
+                <a href={e.src} target="_blank" rel="noopener" class="cs-shot__img">
+                  <img src={e.src} alt={e.alt} width="1600" height="1000" loading="lazy" decoding="async">
+                </a>
+                <figcaption>{e.caption}{e.illustrative && <span class="cs-shot__tag">Illustrative</span>}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )}
     </section>
 
-    {c.evidence && (
-      <section class="cs-section">
-        <h2 class="cs-h">Evidence</h2>
-        <div class="cs-evidence">
-          {c.evidence.map((e) => (
-            <figure class="cs-shot">
-              <a href={e.src} target="_blank" rel="noopener" class="cs-shot__img">
-                <img src={e.src} alt={e.alt} width="1600" height="1000" loading="lazy" decoding="async">
-              </a>
-              <figcaption>{e.caption}{e.illustrative && <span class="cs-shot__tag">Illustrative</span>}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )}
-
     <section class="cs-section">
-      <h2 class="cs-h">Skills used</h2>
-      <ul class="pillars">{c.skills.map((s) => <li>{s}</li>)}</ul>
+      <h2 class="cs-h"><span class="cs-h__n">06</span> What I learned</h2>
+      <ul class="cs-learned">{c.learned.map((l) => <li set:html={fmt(l)} />)}</ul>
     </section>
 
     <div class="cs-foot">

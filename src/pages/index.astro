@@ -21,18 +21,17 @@ const posts = (await getPosts()).slice(0, 3);
     <section class="hero bh" id="top">
       <div class="container bh__grid">
         <div class="bh__copy">
-          <h1 class="hero__title" aria-label="I turn early-stage products into market-ready growth engines.">
-            <span class="line"><span class="line__inner">I turn early-stage products</span></span>
-            <span class="line"><span class="line__inner">into market-ready growth engines.</span></span>
+          <h1 class="hero__title" aria-label="Good products don't grow themselves. I build the system that gets them there.">
+            <span class="line"><span class="line__inner">Good products don't grow themselves.</span></span>
+            <span class="line"><span class="line__inner">I build the system that gets them there.</span></span>
           </h1>
 
           <div class="reveal-up" style="--d: .5s">
             <p class="lead">
-              I'm {NAME}, I've helped startups and agencies in AI, SaaS, fintech and Web3
-              turn ad-hoc marketing into <strong>repeatable growth</strong>: positioning, channels, CRM and pipeline. Strategy, and the hands-on work to make it happen.
+              I turn unclear positioning, scattered marketing activities and disconnected growth channels into a system that attracts customers and supports business growth.
             </p>
             <div class="btn-row">
-              <a href={CALL_URL} class="btn btn--dark" target="_blank" rel="noopener">Book a 30-min call <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <button type="button" class="btn btn--dark" data-intro-tour aria-haspopup="dialog">Watch my intro <span class="btn__arrow btn__arrow--play" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span></button>
               <a href="#work" class="btn btn--ghost">See my work</a>
             </div>
             {!BOOKING_URL && <p class="micro"><span class="ph">[Add your booking link (Calendly / Cal.com) in src/data/profile.ts. Until then the button opens LinkedIn.]</span></p>}
@@ -44,21 +43,6 @@ const posts = (await getPosts()).slice(0, 3);
             <DeskTour />
           </div>
           <p class="round-sticker bh__sticker" aria-label="10+ years remote">10+ yrs<br>remote</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FIT CHECK + WHAT I BRING: the book, with my résumé beside it ============ -->
-    <section class="section section--tint book-section" id="fit" aria-labelledby="fit-title">
-      <span id="skills" class="anchor" aria-hidden="true"></span>
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Quick fit check</p>
-          <h2 class="h2" id="fit-title">Am I the right fit? <em>Open the book and see in 30 seconds.</em></h2>
-        </div>
-        <div class="fit-layout">
-          <FitBook />
-          <Resume />
         </div>
       </div>
     </section>
@@ -89,6 +73,21 @@ const posts = (await getPosts()).slice(0, 3);
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIT CHECK + WHAT I BRING: the book, with my résumé beside it ============ -->
+    <section class="section book-section" id="fit" aria-labelledby="fit-title">
+      <span id="skills" class="anchor" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Quick fit check</p>
+          <h2 class="h2" id="fit-title">Am I the right fit? <em>Open the book and see in 30 seconds.</em></h2>
+        </div>
+        <div class="fit-layout">
+          <FitBook />
+          <Resume />
         </div>
       </div>
     </section>
@@ -170,7 +169,7 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section section--blue" id="about">
+    <section class="section section--tint" id="about">
       <div class="container about pf-about">
         <div class="about__media reveal">
           <figure class="polaroid">
@@ -182,14 +181,12 @@ const posts = (await getPosts()).slice(0, 3);
         <div class="about__copy reveal" style="--d:.1s">
           <p class="eyebrow">About</p>
           <h2 class="h2">Hi, I'm Mikka.</h2>
-          <p class="lead">
-            I'm a GTM and growth lead who likes building things from scratch. Most of what I know, I learned by needing it and figuring it out,
-            and then turning it into a system a team can run.
-          </p>
-          <p>
-            I work the 80/20 way: find the few things that move the numbers, do them properly, and skip the rest.
-            Outside client work I run a comedy channel with 6M+ views, which taught me more about content that travels than any course.
-          </p>
+          <p class="lead">I'm a creative marketer who likes building things from scratch. Most of what I know, I learned by needing it and figuring it out.</p>
+          <p>I work the 80/20 way: find the few things that move the numbers, do them properly, and skip the rest.</p>
+          <p>I don't need a playbook for everything. I need to understand the problem.</p>
+          <p>From building acquisition systems and managing marketing operations to working with founders on product positioning and GTM. I enjoy the messy middle: when the product isn't fully figured out, the strategy isn't obvious, and someone needs to turn ideas into something that actually works.</p>
+          <p><strong>That's the kind of work I do best.</strong></p>
+          <p>Outside client work I run a comedy channel with my husband that has over 6M views now, and I enjoy creating and building with AI. You can check out my personal projects below.</p>
           <ul class="crew" role="list">
             {aboutCrew.map((c) => (
               <li>
@@ -211,7 +208,7 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ RESOURCES & WRITING ============ -->
-    <section class="section section--tint" id="resources">
+    <section class="section" id="resources">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">Free tools & writing</p>

@@ -1,4 +1,5 @@
 // Case studies. Each one gets a card on the homepage and its own page at /work/<slug>.
+// Page structure: 01 The challenge · 02 My role · 03 The approach · 04 Execution · 05 The results · 06 What I learned.
 // Formatting: **bold**, and [square brackets] for placeholders Mikka still needs to fill in.
 // Evidence images live in public/assets/work/. To swap in a real screenshot, drop the file there,
 // point `src` at it and remove `illustrative`.
@@ -25,12 +26,18 @@ export interface CaseStudy {
   photo: { src: string; alt: string };
   /** True while most of the content is still placeholders. */
   draft?: boolean;
-  overview: string[];
+  /** 01. The challenge: what was happening before, what was broken or missing. */
   challenge: string[];
   challengePoints?: { t: string; d: string }[];
+  /** 02. My role: what I personally owned. `owned` shows as tags (Strategy, Execution, Management, Research). */
+  myRole: string[];
+  owned: string[];
+  /** 03. The approach (intro and outro: the decision and why) and 04. Execution (points: what was built). */
   approach: { t: string; metric?: string; intro: string; points: string[]; outro?: string }[];
   results: { n: string; l: string; d: string }[];
   moreResults?: string[];
+  /** 06. What I learned: what I'd repeat, change or do differently. Drafted from the case study for Mikka to edit. */
+  learned: string[];
   skills: string[];
   evidence?: Evidence[];
 }
@@ -46,12 +53,13 @@ export const caseStudies: CaseStudy[] = [
     summary: 'Led the digital growth strategy for a new brand vertical in the Philippines, using SEO, social organic and paid acquisition together.',
     headline: { n: '60 days', l: "outperformed previous year's total performance" },
     photo: { src: '/assets/work/photos/fintech.webp', alt: 'A small green plant growing out of a pile of coins' },
-    overview: [
-      'Jeff.app was launching a new brand vertical in the Philippines and needed it to grow fast.',
+    myRole: [
       'I led the digital growth strategy and was the main point of contact between marketing research, content, performance marketing and the local team.',
-      "Within **60 days**, the new multi-channel plan had beaten the vertical's total performance for the whole previous year.",
+      'I set the channel plan and the weekly priorities, and kept every team working from one plan with one shared view of the numbers.',
     ],
+    owned: ['Strategy', 'Management', 'Research'],
     challenge: [
+      'Jeff.app was launching a new brand vertical in the Philippines and needed it to grow fast.',
       'The vertical was new to the market. Awareness was low, there was no proven channel mix, and past activity had been run channel by channel with no shared plan.',
       'The work also had to land in a market with its own habits and language, with a lean team spread across research, content, performance marketing and local operations, on a short timeline.',
     ],
@@ -91,6 +99,11 @@ export const caseStudies: CaseStudy[] = [
       'A content calendar and creative testing process the team could run each week.',
       'One shared plan and reporting view instead of channels working in silos.',
     ],
+    learned: [
+      'Run the channels as one plan from day one. Search, social and paid each made the others work harder.',
+      'A short weekly rhythm (priorities, briefs and one shared view of the numbers) kept a spread-out team moving fast.',
+      'Next time I’d bring the local team in even earlier: local habits and language shaped what worked more than any channel choice.',
+    ],
     skills: ['Growth strategy', 'SEO', 'Social organic', 'Paid acquisition', 'Market research', 'Localisation', 'Cross-functional project management'],
     evidence: [
       { src: '/assets/work/fintech-60-days.svg', alt: 'Bar chart: the first 60 days of the new plan beat the whole previous year', caption: '60 days of the new plan against the whole previous year', illustrative: true },
@@ -108,12 +121,13 @@ export const caseStudies: CaseStudy[] = [
     summary: 'I built two growth engines from scratch: one to bring in clients, and another to deliver the talent needed to serve them.',
     headline: { n: '30+', l: 'high-caliber software engineers hired' },
     photo: { src: '/assets/work/photos/blockchain-development.webp', alt: 'Software engineers coding on laptops around a shared table' },
-    overview: [
-      'Bitorix, a blockchain software development agency, needed a more structured way to grow its business and deliver projects for its clients.',
+    myRole: [
       'I led a dual growth strategy and built two functions from the ground up: a **B2B client acquisition engine** to bring in new business, and a **talent acquisition pipeline** to source specialist engineers.',
       'My role combined growth strategy, marketing, brand development, lead generation, recruitment and hands-on implementation, turning scattered processes into systems the business could scale.',
     ],
+    owned: ['Strategy', 'Execution', 'Management', 'Research'],
     challenge: [
+      'Bitorix, a blockchain software development agency, needed a more structured way to grow its business and deliver projects for its clients.',
       'When I joined, client acquisition was mostly reactive. There was no clearly defined market position, no structured marketing strategy and no predictable sales pipeline.',
       'At the same time, delivering projects in the competitive blockchain market needed access to highly specialised engineering talent. Neither function had any systems in place, so both had to be built from scratch.',
     ],
@@ -169,6 +183,11 @@ export const caseStudies: CaseStudy[] = [
       'Brand and design projects delivered for Bitorix and its clients.',
       'A structured way to source and secure specialist technical talent.',
     ],
+    learned: [
+      'Building client acquisition and talent acquisition side by side meant new clients could actually be delivered.',
+      'Positioning comes first. Once the message was clear, outreach, the pitch deck and the website all got easier.',
+      'Next time I’d set up the CRM before the first outreach goes out, so every early conversation is tracked from the start.',
+    ],
     skills: ['Growth strategy', 'B2B lead generation', 'Market research', 'ICP & positioning', 'CRM & pipeline', 'Outbound & email', 'Talent acquisition', 'Brand strategy', 'Figma & pitch decks', 'Project management'],
     evidence: [
       { src: '/assets/work/blockchain-crm-pipeline.svg', alt: 'CRM sales pipeline board with stages from new lead to won', caption: 'The B2B CRM pipeline, from first touch to signed deal', illustrative: true },
@@ -187,10 +206,11 @@ export const caseStudies: CaseStudy[] = [
     summary: 'Ran cross-channel strategies for agency clients, combining paid media, SEO and CRM operations.',
     headline: { n: '7:1 → 20:1', l: 'client ROI, with 100%+ revenue growth' },
     photo: { src: '/assets/work/photos/marketing-operations.webp', alt: 'A laptop showing a marketing analytics dashboard with charts' },
-    overview: [
-      'Universal Creative Solutions is a marketing agency. As Marketing Manager, I ran cross-channel digital strategies for its clients, managing paid media, SEO and CRM operations.',
-      'I raised client ROI from **7:1 to over 20:1** and delivered **100%+ revenue growth**, without adding people or budget.',
+    myRole: [
+      'As Marketing Manager, I ran cross-channel digital strategies for the agency’s clients, managing paid media, SEO and CRM operations.',
+      'I owned both the plan and the day-to-day running of the channels: account structure and creative tests, SEO content, CRM follow-up and reporting.',
     ],
+    owned: ['Strategy', 'Execution', 'Management'],
     challenge: [
       'The agency served small and mid-sized businesses that needed every marketing dollar to pay back. Their paid media, SEO and follow-up were run as separate jobs, so good leads went cold and budget kept flowing to campaigns that had stopped working.',
       'Reporting was manual and slow, which made it hard to see what was really driving revenue. Hiring more people or asking clients for bigger budgets was not an option, so results had to come from running the existing resources better.',
@@ -232,6 +252,11 @@ export const caseStudies: CaseStudy[] = [
       'Automated lead follow-up, so good leads stopped going cold.',
       'Simple, regular reporting that showed clients exactly what their budget was doing.',
     ],
+    learned: [
+      'Better results often come from removing waste before adding anything new.',
+      'The CRM is where paid and SEO spend pays back: fast follow-up mattered as much as the ads.',
+      'Automate reporting early. It turns weekly reviews into decisions instead of spreadsheet work.',
+    ],
     skills: ['Paid media', 'SEO', 'CRM operations', 'Marketing automation', 'Cross-channel strategy', 'Client management', 'Reporting'],
     evidence: [
       { src: '/assets/work/marketing-ops-roi.svg', alt: 'Bar chart of client ROI rising from 7:1 to 20:1', caption: 'Client ROI before and after, with the same team and budget', illustrative: true },
@@ -249,11 +274,13 @@ export const caseStudies: CaseStudy[] = [
     summary: 'Working with the founders on fundraising, product-market fit and go-to-market across the core SaaS products.',
     headline: { n: '3 SaaS products', l: 'Worked with founders on product discovery, gtm and launch' },
     photo: { src: '/assets/work/photos/ai-consulting.webp', alt: 'A founder presenting to his team in a bright startup office' },
-    overview: [
-      'AI Navi is an AI company building a family of SaaS products that help businesses put AI to work on real, everyday jobs.',
+    myRole: [
       'As GTM Lead, I partner closely with the founders on fundraising, product-market fit and go-to-market strategy across the **3 core SaaS products**, shaping growth priorities and speeding up commercial traction.',
+      'That covers customer and founder interviews, positioning, pricing input, launch plans and the investor story.',
     ],
+    owned: ['Strategy', 'Research'],
     challenge: [
+      'AI Navi is an AI company building a family of SaaS products that help businesses put AI to work on real, everyday jobs.',
       'The products were built and promising, but the company was still early: each product needed a sharp ideal customer, a clear reason to buy now and a repeatable way to reach the right people.',
       'At the same time the founders were preparing to raise, which meant the story for customers and the story for investors had to line up, and both needed proof.',
     ],
@@ -292,6 +319,11 @@ export const caseStudies: CaseStudy[] = [
       'Clearer ideal customer and positioning for each product.',
       'Growth priorities the founders and team agree on.',
       'Customer and investor messaging that tell the same story.',
+    ],
+    learned: [
+      'Treating GTM as a sequence (discover, validate, launch, then scale) keeps a small team focused on what’s proven.',
+      'Building the customer story and the investor story together means each one strengthens the other.',
+      'Proof beats polish: early customer conversations shape the plan more than any deck.',
     ],
     skills: ['GTM strategy', 'Product-market fit', 'ICP & positioning', 'Pricing & packaging', 'Fundraising support', 'Pitch narrative', 'Founder partnership'],
     evidence: [

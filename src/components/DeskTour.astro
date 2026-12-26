@@ -46,7 +46,7 @@ const last = tourStops.length - 1;
     <button type="button" class="tour__arrow" data-tour-prev aria-label="Previous stop">↑</button>
     <ol class="tour__dots">
       {tourStops.map((s, i) => (
-        <li><button type="button" data-tour-dot={i} aria-label={`Go to: ${s.eyebrow}`}></button></li>
+        <li><button type="button" data-tour-dot={i} aria-label={`Go to: ${s.title}`}></button></li>
       ))}
     </ol>
     <button type="button" class="tour__arrow" data-tour-next aria-label="Next stop">↓</button>
@@ -74,10 +74,29 @@ const last = tourStops.length - 1;
     stage.innerHTML = '<img src="/assets/brand/desk.webp" width="1500" height="1000" alt="A white 3D desk with a plant, a laptop showing a growth chart, a yellow mug and a polaroid of Mikka">';
     desk?.classList.add('is-photo');
   };
-  const start = () => import('../scripts/desk-tour.js')
+  let loading: Promise<unknown> | null = null;
+  const start = () => loading ??= import('../scripts/desk-tour.js')
     .then((m) => m.init(desk))
     .then((ok) => { if (!ok) showPhoto(); })
     .catch(showPhoto);
+  // "Watch my intro" in the hero: open the tour from the start. If the scene is still loading,
+  // open it as soon as it's ready; if 3D isn't available, play the intro video instead.
+  const playVideo = () => import('../scripts/video-modal.js').then((m) => m.openVideo()).catch(() => {});
+  document.querySelectorAll<HTMLButtonElement>('[data-intro-tour]').forEach((btn) => btn.addEventListener('click', () => {
+    const open = desk?.querySelector<HTMLButtonElement>('[data-desk-open]');
+    if (open && !open.hidden) { open.click(); return; }
+    if (!desk || !open || desk.classList.contains('is-photo')) { playVideo(); return; }
+    btn.setAttribute('aria-busy', 'true');
+    const done = () => { mo.disconnect(); clearTimeout(timer); btn.removeAttribute('aria-busy'); };
+    const mo = new MutationObserver(() => {
+      if (!open.hidden) { done(); open.click(); }
+      else if (desk.classList.contains('is-photo')) { done(); playVideo(); }
+    });
+    mo.observe(open, { attributes: true, attributeFilter: ['hidden'] });
+    mo.observe(desk, { attributes: true, attributeFilter: ['class'] });
+    const timer = setTimeout(() => { done(); playVideo(); }, 8000);
+    start();
+  }));
   if (desk) {
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });

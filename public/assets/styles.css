@@ -1277,7 +1277,7 @@ html.video-open, html.video-open body { overflow: hidden; }
 .bh__grid { margin-top: 0; }
 
 /* Selected work: four polaroids pegged on a line */
-.line-up { background: #fff; padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 112px); overflow-x: clip; }
+.line-up { background: var(--bg-tint); padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 112px); overflow-x: clip; }
 .line-up__head { margin-bottom: clamp(18px, 2.5vw, 30px); }
 .line-up__title { margin-top: 12px !important; }
 .line-up__head .eyebrow { margin: 0; }
@@ -1549,6 +1549,9 @@ html.video-open, html.video-open body { overflow: hidden; }
     translate: calc((var(--fpw) + var(--fg) + var(--ov)) / -2) 0; transition: translate .95s cubic-bezier(.645, .045, .355, 1);
   }
   .fit-layout:has(.book.is-open) .resume { translate: 0 0; }
+  /* only the visible book catches clicks, so the résumé tucked under its empty box stays clickable */
+  .fit-layout .book:not(.is-single), .fit-layout .book:not(.is-single) .book__stage, .fit-layout .book:not(.is-single) .book__body, .fit-layout .book:not(.is-single) .book__nav { pointer-events: none; }
+  .fit-layout .book:not(.is-single) .leaf, .fit-layout .book:not(.is-single) .book__base, .fit-layout .book:not(.is-single) .book__nav > * { pointer-events: auto; }
 }
 @media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .fit-layout .resume, .fit-layout .book__nav { transition: none; } }
 .resume { width: min(100%, 300px); display: flex; flex-direction: column; align-items: center; gap: 22px; }
@@ -1616,3 +1619,37 @@ html.video-open, html.video-open body { overflow: hidden; }
 
 /* Resources: posts and one button */
 .resources__cta { margin-top: 36px; }
+
+/* Case studies: six numbered sections */
+.cs-h__n { font-variant-numeric: tabular-nums; color: var(--muted); }
+.cs-sub { margin: 36px 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cs-owned { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-owned li { padding: 7px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; }
+.cs-learned { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 760px; }
+.cs-learned li { position: relative; padding: 18px 20px 18px 52px; border-radius: var(--radius); background: var(--bg-tint); font-size: 18px; line-height: 1.5; }
+.cs-learned li::before { content: ""; position: absolute; left: 20px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); box-shadow: inset 0 0 0 3px var(--ink); }
+
+/* Résumé: click the paper for a full-screen view */
+.resume__zoom { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; background: transparent; cursor: zoom-in; border-radius: inherit; }
+.resume__zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.resume__zoom-tag {
+  position: absolute; right: 4%; bottom: 3%; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; opacity: 0; translate: 0 4px; transition: opacity .25s ease, translate .25s ease;
+}
+.resume__zoom:hover .resume__zoom-tag, .resume__zoom:focus-visible .resume__zoom-tag { opacity: 1; translate: 0 0; }
+@media (hover: none) { .resume__zoom-tag { opacity: 1; translate: 0 0; } }
+html.is-locked { overflow: hidden; }
+.rview { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; }
+.rview[hidden] { display: none; }
+.rview__backdrop { position: absolute; inset: 0; background: rgba(21,17,14,.72); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s ease; }
+.rview__body { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; max-height: 100%; overflow-y: auto; padding: 8px; opacity: 0; transform: scale(.96); transition: opacity .25s ease, transform .25s ease; }
+.rview.is-open .rview__backdrop, .rview.is-open .rview__body { opacity: 1; transform: none; }
+.rview__paper { width: min(92vw, 720px, calc((100svh - 130px) / 1.414)); min-width: min(92vw, 360px); }
+.rview .resume__paper { rotate: 0deg; width: 100%; translate: none; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+.rview__close {
+  position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: #fff; color: var(--ink); cursor: pointer;
+}
+.rview__close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .rview__backdrop, .rview__body { transition: none; } }
+@media (max-width: 600px) { .rview { padding-top: 70px; } .rview__paper { width: min(92vw, calc((100svh - 190px) / 1.414)); } }
