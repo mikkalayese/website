@@ -142,6 +142,74 @@ const builders = {
   },
 };
 
+// ---- About-section crew ----
+const inkMat = () => new THREE.MeshPhysicalMaterial({ color: '#1A1715', roughness: 0.35, clearcoat: 0.6 });
+Object.assign(builders, {
+  // a microphone: glossy round head with a face, a collar and a short handle
+  mic(color, accent) {
+    const g = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.44, 48, 32), glossy(color));
+    head.position.y = 0.2; g.add(head);
+    // grille over the top of the head
+    const gc = document.createElement('canvas'); gc.width = 512; gc.height = 256;
+    const gx = gc.getContext('2d'); gx.strokeStyle = 'rgba(90,8,12,.55)'; gx.lineWidth = 5;
+    for (let i = 0; i <= 512; i += 22) { gx.beginPath(); gx.moveTo(i, 0); gx.lineTo(i, 256); gx.stroke(); }
+    for (let j = 0; j <= 256; j += 22) { gx.beginPath(); gx.moveTo(0, j); gx.lineTo(512, j); gx.stroke(); }
+    const gt = new THREE.CanvasTexture(gc); gt.colorSpace = THREE.SRGBColorSpace;
+    const grille = new THREE.Mesh(new THREE.SphereGeometry(0.446, 48, 24, 0, Math.PI * 2, 0, 1.0),
+      new THREE.MeshPhysicalMaterial({ map: gt, transparent: true, roughness: 0.4, clearcoat: 0.6, depthWrite: false }));
+    grille.position.y = 0.2; g.add(grille);
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.06, 16, 40), glossy(accent));
+    collar.rotation.x = Math.PI / 2; collar.position.y = -0.2; g.add(collar);
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.11, 0.52, 32), inkMat());
+    handle.position.y = -0.46; g.add(handle);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 16), inkMat());
+    cap.position.y = -0.72; cap.scale.y = 0.5; g.add(cap);
+    addFace(g, head, { y: 0.2, s: 0.9 });
+    return g;
+  },
+  // a toolbox: soft box body, a lid seam and a red handle on top
+  toolbox(color, accent) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new RoundedBoxGeometry(1.14, 0.74, 0.62, 8, 0.2), color === COLOURS.ink ? matte(color) : glossy(color));
+    body.position.y = -0.12; g.add(body);
+    const seam = new THREE.Mesh(new RoundedBoxGeometry(1.17, 0.05, 0.65, 4, 0.02), glossy(accent));
+    seam.position.y = 0.1; g.add(seam);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.05, 16, 40, Math.PI), glossy(accent));
+    handle.position.y = 0.26; g.add(handle);
+    for (const x of [-0.24, 0.24]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.06, 20), inkMat());
+      post.position.set(x, 0.26, 0); g.add(post);
+    }
+    const latch = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.1, 0.06, 3, 0.025), glossy(accent));
+    latch.position.set(0, 0.06, 0.32); g.add(latch);
+    addFace(g, body, { y: -0.22, s: 1 });
+    return g;
+  },
+  // a suitcase: tall soft case with a handle, little wheels and travel stickers
+  suitcase(color, accent) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new RoundedBoxGeometry(0.86, 1.0, 0.46, 8, 0.18), glossy(color));
+    body.position.y = -0.05; g.add(body);
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.045, 16, 40, Math.PI), inkMat());
+    handle.position.y = 0.45; g.add(handle);
+    for (const x of [-0.28, 0.28]) {
+      const w = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 14), inkMat());
+      w.position.set(x, -0.58, 0.1); g.add(w);
+    }
+    const sticker = (col, x, y, r, rot = 0) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.012, 32), glossy(col, { roughness: 0.45 }));
+      const holder = new THREE.Group(); m.rotation.x = Math.PI / 2; m.rotation.y = rot; holder.add(m);
+      stick(g, body, holder, x, y, 0.006);
+    };
+    sticker(accent, -0.25, 0.26, 0.09);
+    sticker(COLOURS.blue, 0.27, 0.3, 0.07);
+    sticker(COLOURS.yellow, 0.22, -0.38, 0.06);
+    addFace(g, body, { y: -0.08, s: 0.95 });
+    return g;
+  },
+});
+
 export function buildCharacter(kind, color, accent = COLOURS.red) {
   const g = builders[kind](color, accent);
   const pivot = new THREE.Group(); pivot.add(g);
@@ -188,7 +256,7 @@ export function mountCharacters(els) {
     items.push(it);
     const card = el.closest('[data-character-host]') || el;
     card.addEventListener('pointerenter', () => { it.sv -= 0.06; });
-    el.addEventListener('click', () => { if (it.hop === 0 && it.hv === 0) { it.hv = 0.075; it.spin = 1; } });
+    card.addEventListener('click', () => { if (it.hop === 0 && it.hv === 0) { it.hv = 0.075; it.spin = 1; } });
     new IntersectionObserver(([e]) => { it.visible = e.isIntersecting; kick(); }).observe(el);
   }
   if (!items.length) return;

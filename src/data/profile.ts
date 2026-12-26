@@ -150,3 +150,13 @@ export const testimonialHighlight = {
   n: '100%',
   l: 'Satisfaction rate',
 };
+
+// About: three little characters with speech bubbles, each a link
+export const aboutCrew = [
+  { text: '6M views. Check out my comedy channel!', href: 'https://www.instagram.com/mikkadeniss_', external: true,
+    character: 'mic', colour: 'red', accent: 'white', yaw: -0.3, poster: '/assets/characters/a-mic.webp' },
+  { text: 'Steal my free tools & resources', href: '/marketing-tools', external: false,
+    character: 'toolbox', colour: 'ink', accent: 'red', yaw: 0.05, poster: '/assets/characters/a-toolbox.webp' },
+  { text: 'My 5+ yrs nomad life stories are out.', href: 'https://www.youtube.com/watch?v=qEAYJEM71w8&t=282s', external: true,
+    character: 'suitcase', colour: 'white', accent: 'red', yaw: 0.3, poster: '/assets/characters/a-suitcase.webp' },
+];

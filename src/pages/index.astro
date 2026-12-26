@@ -10,7 +10,7 @@ import { caseStudies } from '../data/case-studies';
 import {
   BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
   engagements, process, fmt,
-  testimonials, testimonialHighlight,
+  testimonials, testimonialHighlight, aboutCrew,
 } from '../data/profile';
 
 const posts = (await getPosts()).slice(0, 3);
@@ -170,7 +170,7 @@ const posts = (await getPosts()).slice(0, 3);
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section section--yellow" id="about">
+    <section class="section section--blue" id="about">
       <div class="container about pf-about">
         <div class="about__media reveal">
           <figure class="polaroid">
@@ -188,13 +188,21 @@ const posts = (await getPosts()).slice(0, 3);
           </p>
           <p>
             I work the 80/20 way: find the few things that move the numbers, do them properly, and skip the rest.
-            Outside client work I run a comedy channel with 4M+ views, which taught me more about content that travels than any course.
+            Outside client work I run a comedy channel with 6M+ views, which taught me more about content that travels than any course.
           </p>
-          <div class="pf-about__stats">
-          <div class="mini-stat"><span class="mini-stat__n">4M+</span><span class="mini-stat__l">views on my comedy channel</span></div>
-          <div class="mini-stat"><span class="mini-stat__n">5</span><span class="mini-stat__l">industries: AI, SaaS, fintech, blockchain, agency</span></div>
-          <div class="mini-stat"><span class="mini-stat__n">2</span><span class="mini-stat__l">growth functions built from zero</span></div>
-          </div>
+          <ul class="crew" role="list">
+            {aboutCrew.map((c) => (
+              <li>
+                <a class="crew__item" href={c.href} data-character-host {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <span class="crew__bubble">{c.text} <span class="crew__go" aria-hidden="true">{c.external ? '↗' : '→'}</span></span>
+                  <span class="crew__char" data-character={c.character} data-colour={c.colour} data-accent={c.accent} data-yaw={c.yaw} aria-hidden="true">
+                    <img src={c.poster} alt="" width="480" height="480" loading="lazy" decoding="async">
+                    <canvas></canvas>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
           <div class="pf-about__cta">
             <a href={LINKEDIN_URL} class="btn btn--dark" target="_blank" rel="noopener">View my LinkedIn <span class="btn__arrow" aria-hidden="true">→</span></a>
           </div>
@@ -205,15 +213,9 @@ const posts = (await getPosts()).slice(0, 3);
     <!-- ============ RESOURCES & WRITING ============ -->
     <section class="section section--tint" id="resources">
       <div class="container">
-        <div class="section__head section__head--row reveal">
-          <div>
-            <p class="eyebrow">Free tools & writing</p>
-            <h2 class="h2">I share what works, <em>for free.</em></h2>
-          </div>
-          <div class="section__aside">
-            <p>Prompts, playbooks and a quote-post generator, plus a weekly experiment on marketing, AI and systems.</p>
-            <a href="/marketing-tools" class="link-arrow">Free tools &amp; resources <span aria-hidden="true">→</span></a>
-          </div>
+        <div class="section__head reveal">
+          <p class="eyebrow">Free tools & writing</p>
+          <h2 class="h2">I share what works, <em>for free.</em></h2>
         </div>
 
         {posts.length > 0 && (
@@ -222,18 +224,8 @@ const posts = (await getPosts()).slice(0, 3);
           </div>
         )}
 
-        <div class="inline-signup reveal">
-          <img class="inline-signup__sticker" src="/assets/brand/heart.webp" width="700" height="700" loading="lazy" alt="Puffy blue sticker of heart-shaped sunglasses">
-          <div class="inline-signup__body">
-            <p class="inline-signup__title">Get one experiment in your inbox every week.</p>
-            <form class="signup" data-signup novalidate>
-              <label class="sr-only" for="home-email">Your email</label>
-              <input id="home-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-              <button type="submit" class="btn btn--dark">Subscribe</button>
-              <p class="signup__msg" role="status" aria-live="polite"></p>
-            </form>
-            <a href="/blog" class="link-arrow">Read all posts <span aria-hidden="true">→</span></a>
-          </div>
+        <div class="resources__cta reveal">
+          <a href="/blog" class="btn btn--dark">Read all posts <span class="btn__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
