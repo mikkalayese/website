@@ -25,7 +25,7 @@ export const proof = [
 /** "At a glance": the facts a hiring manager scans for. */
 export const glance = [
   { k: 'Role', v: 'GTM / Growth Lead · Marketing Lead' },
-  { k: 'Experience', v: '7+ years in marketing, growth and GTM' },
+  { k: 'Experience', v: '10+ years in marketing, growth and GTM' },
   { k: 'Industries', v: 'AI & SaaS · Fintech · Blockchain · Agency' },
   { k: 'Markets', v: 'UK · Europe / Global markets ·Philippines' },
   { k: 'Based in', v: 'Granada, Spain· remote-first' },
@@ -34,13 +34,13 @@ export const glance = [
   { k: 'Languages', v: 'English · Basic Spanish · Filipino' },
 ];
 
-/** "You need me if…" */
+/** "Is this you?" */
 export const fit = [
-  'You have a product and need a **go-to-market plan**: positioning, ideal customer, channels and launch.',
-  'Marketing is **ad-hoc today** and you need someone to build the system: funnel, CRM, pipeline and reporting.',
-  'You want **more growth without more headcount** or a bigger budget.',
-  'You sell in **AI, SaaS, fintech or Web3**, B2B or B2C.',
-  'You need one person who can **set the strategy and still do the work**.',
+  'You have a product, but you don’t know how to **take it to market**.',
+  'You’re struggling to **acquire customers**.',
+  'Your marketing is **scattered and inconsistent**.',
+  'You need someone to **take ownership of growth**.',
+  'You need someone who can **set the strategy but still do the work**.',
 ];
 
 export const capabilities = [
@@ -57,7 +57,7 @@ export const capabilities = [
     sticker: { src: '/assets/characters/b-growth.webp', alt: 'A smiling yellow bar-chart character' },
     d: 'Multi-channel plans that find the channels that work, then scale them.',
     items: ['SEO, SEM & GEO', 'Paid acquisition', 'Social organic', 'B2B outbound & lead gen'],
-    tools: ['googleads', 'meta', 'semrush'],
+    tools: ['googleads', 'meta', 'ahrefs'],
     photo: { src: '/assets/skills/growth.webp', alt: 'A hand-drawn rising line chart on paper beside a ruler and pens' },
   },
   {
@@ -73,7 +73,7 @@ export const capabilities = [
     sticker: { src: '/assets/characters/b-ops.webp', alt: 'A smiling black cube robot with a red antenna' },
     d: 'The systems behind growth, so results keep coming after launch.',
     items: ['CRM & pipeline set-up', 'Marketing operations', 'Project management', 'Cross-functional leadership'],
-    tools: ['claude', 'hubspot', 'notion'],
+    tools: ['claude', 'github', 'linear'],
     photo: { src: '/assets/skills/ops.webp', alt: 'A hand pinning a process map with connected steps on a whiteboard' },
   },
 ];
@@ -83,24 +83,24 @@ export const tools = ['Figma', 'Framer', 'Webflow', 'DaVinci Resolve', 'Claude',
 /** Ways to work together. */
 export const engagements = [
   {
-    t: 'Fractional GTM lead',
+    t: 'Fractional GTM Lead',
     look: { tone: 'white', character: 'plane', colour: 'blue', poster: '/assets/characters/s-plane.webp' },
     tag: 'Ongoing',
-    d: 'I lead your go-to-market and growth part-time: strategy, priorities and hands-on execution with your team.',
+    d: 'Ongoing strategic ownership and execution.',
     items: ['1–3 days a week', 'Founder-level partner on GTM & PMF', 'Owns the plan, the channels and the numbers'],
   },
   {
-    t: 'GTM sprint',
+    t: 'GTM Sprint',
     look: { tone: 'ink', character: 'cube', colour: 'white', poster: '/assets/characters/s-cube.webp' },
     tag: 'Project',
-    d: 'A focused project with a clear outcome, such as a launch plan, a new market or a lead-gen system.',
+    d: 'A defined outcome, such as positioning, launch or acquisition setup.',
     items: ['2–6 weeks', 'Positioning, ICP & channel plan', 'CRM / funnel built and handed over'],
   },
   {
-    t: 'Outsourced Marketing',
+    t: 'Marketing Execution',
     look: { tone: 'yellow', character: 'play', colour: 'red', poster: '/assets/characters/s-play.webp' },
     tag: 'Marketing services',
-    d: 'Hand over the day-to-day marketing: I plan, create and run your social media and content.',
+    d: 'Content, social media and day-to-day marketing delivery.',
     items: ['Social media marketing / Content marketing', 'Strategy, content and publishing', 'Depending on your needs'],
   },
 ];

@@ -1,6 +1,6 @@
 ---
 // The fit check as a book: an ink cover you open, then
-// spread 1: "You're a strong fit if…" and "At a glance",
+// spread 1: "Is this you?" and "At a glance",
 // spreads 2–5: one skill per spread (text and stickers on the left, a photo on the right).
 // Without JavaScript the pages simply show one after another.
 import { fit, glance, capabilities, fmt, NAME } from '../data/profile';
@@ -42,9 +42,9 @@ const tilts = ['-6deg', '5deg', '-3deg'];
           <span class="cover__cta" aria-hidden="true"><span class="cover__ping"></span>Click to open</span>
           <span class="cover__bottom"><span>Vol. 01</span><span>{NAME}</span></span>
         </button>
-        <section class="face face--back page" data-face="1" aria-label="You're a strong fit if">
+        <section class="face face--back page" data-face="1" aria-label="Is this you?">
           <header class="page__run"><span>Quick fit check</span><span>{year}</span></header>
-          <h3 class="page__title">You're a strong fit if…</h3>
+          <h3 class="page__title">Is this you?</h3>
           <ul class="page__checks">
             {fit.map((f) => <li><span class="page__tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span><span set:html={fmt(f)} /></li>)}
           </ul>
@@ -88,7 +88,7 @@ const tilts = ['-6deg', '5deg', '-3deg'];
               <ul class="tool-stickers">
                 {s.tools.map((k, j) => { const l = toolLogos[k]; return l && (
                   <li class="tool-sticker" style={`--r:${tilts[j % tilts.length]}`} title={l.title}>
-                    <svg viewBox="0 0 24 24" role="img" aria-label={l.title}><path d={l.path} fill={l.hex} /></svg>
+                    <svg viewBox="0 0 24 24" role="img" aria-label={l.title}>{l.path ? <path d={l.path} fill={l.hex} /> : <text x="12" y="18.5" text-anchor="middle" fill={l.hex} font-size="21" font-weight="800" font-family="Funnel Display, sans-serif">{l.text}</text>}</svg>
                   </li>
                 ); })}
               </ul>
