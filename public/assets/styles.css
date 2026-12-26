@@ -1277,7 +1277,7 @@ html.video-open, html.video-open body { overflow: hidden; }
 .bh__grid { margin-top: 0; }
 
 /* Selected work: four polaroids pegged on a line */
-.line-up { background: var(--bg-tint); padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 112px); overflow-x: clip; }
+.line-up { background: #fff; padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 112px); overflow-x: clip; }
 .line-up__head { margin-bottom: clamp(18px, 2.5vw, 30px); }
 .line-up__title { margin-top: 12px !important; }
 .line-up__head .eyebrow { margin: 0; }
@@ -1530,3 +1530,42 @@ html.video-open, html.video-open body { overflow: hidden; }
   .svc__char { width: 144px; top: -92px; }
 }
 @media (prefers-reduced-motion: reduce) { .svc__char, .svc:hover .svc__char { transition: none; translate: none; } }
+
+/* Fit check: the book on the left, a paper résumé on the right */
+.fit-layout { display: grid; gap: 28px; justify-items: center; }
+@media (min-width: 1100px) {
+  .fit-layout { grid-template-columns: 1fr minmax(230px, 272px); align-items: center; gap: clamp(28px, 3vw, 56px); justify-items: stretch; }
+  .fit-layout .book { --pw: min(calc((min(100vw, var(--maxw)) - 2 * var(--gutter) - 272px - clamp(28px, 3vw, 56px)) / 2), 520px, max(280px, calc((100svh - 380px) * .8))); }
+}
+.resume { width: min(100%, 300px); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.resume__paper {
+  container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1 / 1.414; overflow: hidden;
+  background: #fff; border-radius: 3px; padding: 11% 9% 8%; rotate: 2deg;
+  box-shadow: 0 1px 2px rgba(21,17,14,.08), 0 22px 40px -26px rgba(21,17,14,.5);
+  transition: rotate .4s var(--ease), translate .4s var(--ease);
+}
+.resume:hover .resume__paper { rotate: 0deg; translate: 0 -4px; }
+.resume__photo {
+  position: absolute; top: 7%; right: 8%; width: 25%; aspect-ratio: 1; background: #fff; padding: 2.2cqw 2.2cqw 6cqw;
+  rotate: -5deg; box-shadow: 0 6px 14px -8px rgba(21,17,14,.45);
+}
+.resume__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.resume__clip { position: absolute; top: -7cqw; left: 22%; width: 5cqw; color: #9A948C; z-index: 1; }
+.resume__head { max-width: 64%; margin-bottom: 4.5cqw; }
+.resume__name { font: 800 8.4cqw/1 var(--display); letter-spacing: -.03em; margin: 0 0 2cqw; color: var(--ink); }
+.resume__name span { color: var(--accent); }
+.resume__role { margin: 0 0 1.4cqw; font-size: 3.6cqw; font-weight: 600; color: var(--ink); }
+.resume__meta { margin: 0; font-size: 2.9cqw; color: var(--muted); }
+.resume__summary { margin: 0 0 5cqw; padding-top: 4cqw; border-top: 1.5px solid var(--ink); font-size: 3.1cqw; line-height: 1.45; color: var(--ink-2); }
+.resume__label { margin: 0 0 2cqw; font-size: 2.7cqw; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.resume__list { list-style: none; margin: 0; padding: 0; }
+.resume__list li { display: grid; grid-template-columns: 17cqw 1fr; gap: 2cqw; padding: 2.4cqw 0; border-top: 1px solid var(--line); }
+.resume__when { font-size: 2.6cqw; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: .4cqw; }
+.resume__job { margin: 0 0 .8cqw; font-size: 3.1cqw; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.resume__job span { font-weight: 500; color: var(--muted); }
+.resume__d { margin: 0; font-size: 2.6cqw; line-height: 1.4; color: var(--ink-2); }
+.resume__actions { display: flex; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .resume__paper { transition: none; } }
+
+/* About: LinkedIn moved here from the old Experience section */
+.pf-about__cta { margin-top: 28px; }

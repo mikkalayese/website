@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import DeskTour from '../components/DeskTour.astro';
 import FitBook from '../components/FitBook.astro';
+import Resume from '../components/Resume.astro';
 import FreebieModal from '../components/FreebieModal.astro';
 import { getPosts } from '../lib/posts';
 import { caseStudies } from '../data/case-studies';
 import {
   BOOKING_URL, CALL_URL, LINKEDIN_URL, NAME, ROLE,
-  engagements, process, experience, fmt,
+  engagements, process, fmt,
   testimonials, testimonialHighlight,
 } from '../data/profile';
 
@@ -47,6 +48,21 @@ const posts = (await getPosts()).slice(0, 3);
       </div>
     </section>
 
+    <!-- ============ FIT CHECK + WHAT I BRING: the book, with my résumé beside it ============ -->
+    <section class="section section--tint book-section" id="fit" aria-labelledby="fit-title">
+      <span id="skills" class="anchor" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Quick fit check</p>
+          <h2 class="h2" id="fit-title">Am I the right fit? <em>Open the book and see in 30 seconds.</em></h2>
+        </div>
+        <div class="fit-layout">
+          <FitBook />
+          <Resume />
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SELECTED WORK: polaroids on a line ============ -->
     <section class="line-up" id="work" aria-labelledby="work-title">
       <div class="container">
@@ -74,18 +90,6 @@ const posts = (await getPosts()).slice(0, 3);
             ))}
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ FIT CHECK + WHAT I BRING: the book ============ -->
-    <section class="section book-section" id="fit" aria-labelledby="fit-title">
-      <span id="skills" class="anchor" aria-hidden="true"></span>
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Quick fit check</p>
-          <h2 class="h2" id="fit-title">Am I the right fit? <em>Open the book and see in 30 seconds.</em></h2>
-        </div>
-        <FitBook />
       </div>
     </section>
 
@@ -133,38 +137,8 @@ const posts = (await getPosts()).slice(0, 3);
       </script>
     </section>
 
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section" id="experience">
-      <div class="container exp-wrap">
-        <div class="reveal">
-          <p class="eyebrow">Experience</p>
-          <h2 class="h2">7+ years, <em>startups to agencies.</em></h2>
-          <p class="note exp-wrap__note">From retail healthcare to blockchain, fintech and AI: every role added a new market, channel or system to the toolkit.</p>
-          <a href={LINKEDIN_URL} class="link-arrow" target="_blank" rel="noopener">Full profile on LinkedIn <span aria-hidden="true">→</span></a>
-          <div class="exp-wrap__cta">
-            <button type="button" class="btn btn--dark" data-freebie="/Mikka_Layese_CV.pdf" data-freebie-download="Mikka_Layese_CV.pdf"
-              data-freebie-list="cv" data-freebie-title="my CV" data-freebie-eyebrow="Download CV"
-              data-freebie-text="Enter your email and the PDF downloads straight away."
-              data-freebie-submit="Download CV">Download my CV <span aria-hidden="true">↓</span></button>
-          </div>
-        </div>
-        <ol class="timeline">
-          {experience.map((e, i) => (
-            <li class="reveal" style={`--d:${i * 0.05}s`}>
-              <p class="timeline__when">{e.when}</p>
-              <div>
-                <h3 class="timeline__role">{e.role} <span>· {e.co}</span></h3>
-                <p>{e.d}</p>
-                {e.href && <a href={e.href} class="timeline__link">Case study →</a>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
     <!-- ============ TESTIMONIALS ============ -->
-    <section class="section section--tint" id="testimonials">
+    <section class="section" id="testimonials">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow">What people say</p>
@@ -220,6 +194,9 @@ const posts = (await getPosts()).slice(0, 3);
           <div class="mini-stat"><span class="mini-stat__n">4M+</span><span class="mini-stat__l">views on my comedy channel</span></div>
           <div class="mini-stat"><span class="mini-stat__n">5</span><span class="mini-stat__l">industries: AI, SaaS, fintech, blockchain, agency</span></div>
           <div class="mini-stat"><span class="mini-stat__n">2</span><span class="mini-stat__l">growth functions built from zero</span></div>
+          </div>
+          <div class="pf-about__cta">
+            <a href={LINKEDIN_URL} class="btn btn--dark" target="_blank" rel="noopener">View my LinkedIn <span class="btn__arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>

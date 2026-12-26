@@ -1,0 +1,41 @@
+---
+// A one-page paper résumé beside the fit-check book: header, a clipped photo and the experience timeline.
+// Small on purpose: the button below it downloads the full PDF (through the email pop-up).
+import { NAME, ROLE, LINKEDIN_URL, experience } from '../data/profile';
+const year = (when: string) => {
+  const [from, to] = when.replace(/[A-Za-z]{3} /g, '').split(' – ');
+  return from === to ? from : `${from}–${to}`;
+};
+---
+<div class="resume" id="resume">
+  <article class="resume__paper" aria-labelledby="resume-name">
+    <div class="resume__photo" aria-hidden="true">
+      <svg class="resume__clip" viewBox="0 0 24 60" focusable="false"><path d="M7 46V11a5 5 0 0 1 10 0v38a8 8 0 0 1-16 0V15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <img src="/assets/brand/photo.jpg" width="640" height="640" loading="lazy" decoding="async" alt="">
+    </div>
+    <header class="resume__head">
+      <h3 class="resume__name" id="resume-name">{NAME}<span>.</span></h3>
+      <p class="resume__role">{ROLE}</p>
+      <p class="resume__meta">Remote · {LINKEDIN_URL.replace('https://www.', '')}</p>
+    </header>
+    <p class="resume__summary">7+ years, startups to agencies. From retail healthcare to blockchain, fintech and AI: every role added a new market, channel or system to the toolkit.</p>
+    <h4 class="resume__label">Experience</h4>
+    <ol class="resume__list">
+      {experience.map((e) => (
+        <li>
+          <span class="resume__when">{year(e.when)}</span>
+          <div>
+            <p class="resume__job">{e.role} <span>· {e.co}</span></p>
+            <p class="resume__d">{e.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </article>
+  <div class="resume__actions">
+    <button type="button" class="btn btn--dark" data-freebie="/Mikka_Layese_CV.pdf" data-freebie-download="Mikka_Layese_CV.pdf"
+      data-freebie-list="cv" data-freebie-title="my CV" data-freebie-eyebrow="Download CV"
+      data-freebie-text="Enter your email and the PDF downloads straight away."
+      data-freebie-submit="Download CV">Download my CV <span aria-hidden="true">↓</span></button>
+  </div>
+</div>
