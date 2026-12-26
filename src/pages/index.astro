@@ -99,7 +99,11 @@ const posts = (await getPosts()).slice(0, 3);
 
         <div class="services">
           {engagements.map((e, i) => (
-            <article class="card reveal" style={`--d:${i * 0.08}s`}>
+            <article class={`card svc svc--${e.look.tone} reveal`} style={`--d:${i * 0.08}s`} data-character-host>
+              <div class="svc__char" data-character={e.look.character} data-colour={e.look.colour} data-yaw={[-0.45, -0.3, -0.4][i]} aria-hidden="true">
+                <img src={e.look.poster} alt="" width="640" height="640" loading="lazy" decoding="async">
+                <canvas></canvas>
+              </div>
               <span class="engage__tag">{e.tag}</span>
               <h3 class="h3">{e.t}</h3>
               <p>{e.d}</p>
@@ -116,6 +120,17 @@ const posts = (await getPosts()).slice(0, 3);
           <a href={CALL_URL} class="btn btn--dark" target="_blank" rel="noopener">Book an intro call <span class="btn__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
+      <script>
+        const chars = document.querySelectorAll('[data-character]');
+        if (chars.length && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            io.disconnect();
+            import('../scripts/characters.js').then((m) => m.mountCharacters(chars)).catch(() => {});
+          }, { rootMargin: '400px 0px' });
+          chars.forEach((c) => io.observe(c));
+        }
+      </script>
     </section>
 
     <!-- ============ EXPERIENCE ============ -->
