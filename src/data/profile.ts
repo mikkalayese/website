@@ -46,7 +46,7 @@ export const fit = [
 export const capabilities = [
   {
     t: 'GTM strategy & PMF',
-    sticker: { src: '/assets/brand/plane.webp', alt: 'Puffy blue paper plane sticker' },
+    sticker: { src: '/assets/characters/b-gtm.webp', alt: 'A smiling blue paper-plane character' },
     d: 'Working with founders on what to sell, to whom, and how to launch it.',
     items: ['Positioning & messaging', 'ICP & market research', 'Launch & GTM planning', 'Fundraising & pitch support'],
     tools: ['claude', 'figma'],
@@ -54,7 +54,7 @@ export const capabilities = [
   },
   {
     t: 'Growth & acquisition',
-    sticker: { src: '/assets/brand/bars.webp', alt: 'Puffy black bar chart sticker' },
+    sticker: { src: '/assets/characters/b-growth.webp', alt: 'A smiling yellow bar-chart character' },
     d: 'Multi-channel plans that find the channels that work, then scale them.',
     items: ['SEO, SEM & GEO', 'Paid acquisition', 'Social organic', 'B2B outbound & lead gen'],
     tools: ['googleads', 'meta', 'semrush'],
@@ -62,7 +62,7 @@ export const capabilities = [
   },
   {
     t: 'Content & brand',
-    sticker: { src: '/assets/brand/play.webp', alt: 'Puffy yellow play button sticker' },
+    sticker: { src: '/assets/characters/b-content.webp', alt: 'A smiling red play-button character' },
     d: 'Content and brand that make people stop, understand and act.',
     items: ['Content marketing', 'Brand strategy', 'Pitch decks & web design', 'Short-form video'],
     tools: ['figma', 'davinci', 'elevenlabs'],
@@ -70,7 +70,7 @@ export const capabilities = [
   },
   {
     t: 'Marketing ops & systems',
-    sticker: { src: '/assets/brand/loop.webp', alt: 'Puffy red sticker of two circling arrows' },
+    sticker: { src: '/assets/characters/b-ops.webp', alt: 'A smiling black cube robot with a red antenna' },
     d: 'The systems behind growth, so results keep coming after launch.',
     items: ['CRM & pipeline set-up', 'Marketing operations', 'Project management', 'Cross-functional leadership'],
     tools: ['claude', 'hubspot', 'notion'],
@@ -84,18 +84,21 @@ export const tools = ['Figma', 'Framer', 'Webflow', 'DaVinci Resolve', 'Claude',
 export const engagements = [
   {
     t: 'Fractional GTM lead',
+    look: { tone: 'white', character: 'plane', colour: 'blue', poster: '/assets/characters/s-plane.webp' },
     tag: 'Ongoing',
     d: 'I lead your go-to-market and growth part-time: strategy, priorities and hands-on execution with your team.',
     items: ['1–3 days a week', 'Founder-level partner on GTM & PMF', 'Owns the plan, the channels and the numbers'],
   },
   {
     t: 'GTM sprint',
+    look: { tone: 'ink', character: 'cube', colour: 'white', poster: '/assets/characters/s-cube.webp' },
     tag: 'Project',
     d: 'A focused project with a clear outcome, such as a launch plan, a new market or a lead-gen system.',
     items: ['2–6 weeks', 'Positioning, ICP & channel plan', 'CRM / funnel built and handed over'],
   },
   {
     t: 'Outsourced Marketing',
+    look: { tone: 'yellow', character: 'play', colour: 'red', poster: '/assets/characters/s-play.webp' },
     tag: 'Marketing services',
     d: 'Hand over the day-to-day marketing: I plan, create and run your social media and content.',
     items: ['Social media marketing / Content marketing', 'Strategy, content and publishing', 'Depending on your needs'],
