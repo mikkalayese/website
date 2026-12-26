@@ -16,7 +16,7 @@ export const ROLE = 'Fractional GTM & Growth Lead';
 
 /** Headline results, shown under the hero. */
 export const proof = [
-  { n: '10+ years', l: 'remote digital marketing experience', by: 'Contractor', href: '#experience' },
+  { n: '10+ years', l: 'remote digital marketing experience', by: 'Contractor', href: '#resume' },
   { n: '60 days', l: "outperformed the previous year's total performance", by: 'Fintech Company', href: '/work/fintech' },
   { n: '7:1 → 20:1', l: 'client ROI, with the same team and budget', by: 'Marketing Operations Agency', href: '/work/marketing-operations' },
   { n: '30+', l: 'high-caliber software engineers hired', by: 'Blockchain Development Company', href: '/work/blockchain-development' },
