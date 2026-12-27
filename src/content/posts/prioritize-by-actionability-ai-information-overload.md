@@ -1,5 +1,5 @@
 ---
-title: I Wanted to Stop Drowning in AI Research. So I Started Every Week With Three Priorities
+title: How to Stay Productive with AI
 summary: AI handed me endless research and I executed less. Here is the three-priorities weekly rhythm I use to turn information into action.
 publishedDate: 2026-10-04
 pillar: leverage
