@@ -1,16 +1,12 @@
 ---
-title: >-
-  I Wanted to Stop Drowning in AI Research. So I Started Every Week With Three
-  Priorities
-summary: >-
-  AI handed me endless research and I executed less. Here is the
-  three-priorities weekly rhythm I use to turn information into action.
+title: I Wanted to Stop Drowning in AI Research. So I Started Every Week With Three Priorities
+summary: AI handed me endless research and I executed less. Here is the three-priorities weekly rhythm I use to turn information into action.
 publishedDate: 2026-10-04
 pillar: leverage
-coverImage: >-
-  /images/posts/prioritize-by-actionability-ai-information-overload/coverImage.webp
+coverImage: /images/posts/prioritize-by-actionability-ai-information-overload/Blogcover-WorkHacking-ezgif.com-png-to-webp-converter.webp
 draft: false
 ---
+
 ## How to Prioritize by Actionability When AI Gives You Too Much Information
 
 If you're the only marketer on a small team, you know this one.
