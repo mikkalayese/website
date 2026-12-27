@@ -36,7 +36,7 @@ Repository access: **Only select repositories → mikkalayese/website**. Permiss
 3. Put the **Access Key ID** in `R2_ACCESS_KEY_ID` in `src/cms/config.ts` (it's safe to share; the editor needs it).
 4. In the editor, open **Settings** (your avatar, top right) → **Media storage** → Cloudflare R2 and paste the **Secret Access Key**. It stays in your browser; never commit it.
 
-Until step 3 is done, images are saved in the repo under `public/images/posts`.
+Step 3 is done: uploads go to R2. Images from before the switch stay in `public/images/posts`.
 
 **Editing on your computer** (optional): `npm install`, `npm run dev`, then open http://localhost:4321/admin and choose **Work with Local Repository** (Chrome or Edge), and pick this folder. Drafts show on your computer with a "Draft" badge. Commit and push when you're done.
 
