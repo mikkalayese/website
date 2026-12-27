@@ -31,12 +31,12 @@ export const TOOLS: Tool[] = [
     icon: 'prompts',
   },
   {
-    id: 'marketing-playbook',
-    title: 'My marketing playbook',
-    description: 'The step-by-step system I use to plan, launch and measure marketing without a big team.',
-    action: 'Get the playbook',
+    id: 'content-engine-workbook',
+    title: 'Content engine workbook',
+    description: 'Plan your 2027 content like you’re opening a shop: 10 parts, 31 exercises and a trading calendar for founders who do their own marketing.',
+    action: 'Get the workbook',
     kind: 'freebie',
-    href: 'https://docs.google.com/document/d/1woojWm7l2vYdFBjO3pec3bHXVZODhYmnGRhSHgzKsnQ/edit?usp=sharing',
+    href: '/Content-Engine-Workbook-2027.pdf',
     icon: 'playbook',
   },
 ];

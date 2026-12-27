@@ -210,6 +210,49 @@ Object.assign(builders, {
   },
 });
 
+// ---------- the "mikka" logo as a glossy 3D word ----------
+// Outline of the logo (same path as the #logo symbol in BrandSymbols.astro; the i has no dot,
+// the red dot is added as a ball). Absolute M/L/H/V/Q/Z commands only.
+const LOGO_PATH = 'M110 0V-420H20V-600H204V-500H246Q280 -553 331.5 -582Q383 -611 460 -611Q533 -611 584.5 -586.5Q636 -562 668 -515H672Q743 -611 876 -611Q995 -611 1064.5 -542Q1134 -473 1134 -357V0H950V-321Q950 -447 832 -447Q714 -447 714 -321V0H530V-321Q530 -447 410 -447Q352 -447 323 -416Q294 -385 294 -321V0ZM1245 0V-600H1429V0ZM1544 0V-840H1728V-403H1732L1950 -600H2168L1920 -376L2186 0H1972L1790 -264L1728 -214V0ZM2246 0V-840H2430V-403H2434L2652 -600H2870L2622 -376L2888 0H2674L2492 -264L2430 -214V0ZM3149 11Q3041 11 2980.5 -40.5Q2920 -92 2920 -178Q2920 -267 2983.5 -315.5Q3047 -364 3165 -364H3326V-386Q3326 -468 3222 -468Q3130 -468 3110 -406H2928Q2949 -508 3023 -560Q3097 -612 3221 -612Q3358 -612 3430 -551.5Q3502 -491 3502 -375V-180H3588V0H3404V-100H3362Q3331 -46 3280 -17.5Q3229 11 3149 11ZM3177 -127Q3221 -127 3254.5 -142Q3288 -157 3307 -183Q3326 -209 3326 -241V-244H3173Q3096 -244 3096 -187Q3096 -158 3117.5 -142.5Q3139 -127 3177 -127Z';
+const LOGO_DOT = { x: 1337, y: -742, r: 118 };
+function logoShapes() {
+  const sp = new THREE.ShapePath();
+  const t = LOGO_PATH.match(/[MLHVQZ]|-?\d*\.?\d+/g);
+  let i = 0, x = 0, y = 0, cmd = '';
+  const n = () => +t[i++];
+  while (i < t.length) {
+    if (/[A-Z]/.test(t[i])) cmd = t[i++];
+    if (cmd === 'M') { x = n(); y = n(); sp.moveTo(x, -y); cmd = 'L'; }
+    else if (cmd === 'L') { x = n(); y = n(); sp.lineTo(x, -y); }
+    else if (cmd === 'H') { x = n(); sp.lineTo(x, -y); }
+    else if (cmd === 'V') { y = n(); sp.lineTo(x, -y); }
+    else if (cmd === 'Q') { const cx = n(), cy = n(); x = n(); y = n(); sp.quadraticCurveTo(cx, -cy, x, -y); }
+    else if (cmd === 'Z') { cmd = ''; }
+    else i++;
+  }
+  // the path is drawn in SVG direction; with y flipped, outer outlines run counter-clockwise
+  return sp.toShapes(false);
+}
+builders.word = (color, accent) => {
+  const g = new THREE.Group();
+  const s = 4.5 / 3560;
+  const depth = 200;
+  const geo = new THREE.ExtrudeGeometry(logoShapes(), {
+    depth, curveSegments: 10, bevelEnabled: true, bevelThickness: 28, bevelSize: 12, bevelSegments: 5,
+  });
+  const cy = (840 - 11) / 2; // vertical middle of the word (flipped SVG units)
+  geo.translate(-3560 / 2, -cy, -depth / 2);
+  geo.scale(s, s, s);
+  const word = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: '#14110F', roughness: 0.4, clearcoat: 0.45, clearcoatRoughness: 0.3, specularIntensity: 0.45 }));
+  g.add(word);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(LOGO_DOT.r * s * 1.05, 40, 28), glossy(accent));
+  dot.position.set((LOGO_DOT.x - 3560 / 2) * s, (-LOGO_DOT.y - cy) * s, 0);
+  g.add(dot);
+  g.rotation.x = -0.12;
+  g.position.y = 0.28;
+  return g;
+};
+
 export function buildCharacter(kind, color, accent = COLOURS.red) {
   const g = builders[kind](color, accent);
   const pivot = new THREE.Group(); pivot.add(g);
@@ -251,8 +294,9 @@ export function mountCharacters(els) {
     const kind = el.dataset.character;
     const ch = buildCharacter(kind, COLOURS[el.dataset.colour] || COLOURS.ink, COLOURS[el.dataset.accent] || COLOURS.red);
     const baseYaw = +el.dataset.yaw || 0;
+    const turn = el.dataset.turn ? +el.dataset.turn : 1; // how far it turns to follow the mouse
     ch.rotation.y = baseYaw; scene.add(ch);
-    const it = { el, canvas, renderer, scene, camera, ch, baseYaw, look: { x: 0, y: 0 }, sl: { x: 0, y: 0 }, squish: 0, sv: 0, hop: 0, hv: 0, spin: 0, visible: false, size: 0 };
+    const it = { el, canvas, renderer, scene, camera, ch, baseYaw, turn, look: { x: 0, y: 0 }, sl: { x: 0, y: 0 }, squish: 0, sv: 0, hop: 0, hv: 0, spin: 0, visible: false, size: 0 };
     items.push(it);
     const card = el.closest('[data-character-host]') || el;
     card.addEventListener('pointerenter', () => { it.sv -= 0.06; });
@@ -294,8 +338,8 @@ export function mountCharacters(els) {
       const bob = reduce ? 0 : Math.sin(t * 2 + it.baseYaw * 3) * 0.035;
       it.ch.position.y = bob + it.hop;
       const k = 1 - it.spin, turn = it.spin > 0 ? k * k * (3 - 2 * k) * Math.PI * 2 : 0;
-      it.ch.rotation.y = it.baseYaw + it.sl.x * 0.6 + turn;
-      it.ch.rotation.x = it.sl.y * 0.3;
+      it.ch.rotation.y = it.baseYaw + it.sl.x * 0.6 * it.turn + turn;
+      it.ch.rotation.x = it.sl.y * 0.3 * it.turn;
       it.ch.scale.set(1 - it.squish * 0.6, 1 + it.squish, 1 - it.squish * 0.6);
       it.renderer.render(it.scene, it.camera);
       if (!it.shown) { it.shown = true; it.el.classList.add('is-live'); }
