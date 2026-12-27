@@ -157,6 +157,6 @@ export const aboutCrew = [
     character: 'mic', colour: 'red', accent: 'white', yaw: -0.3, poster: '/assets/characters/a-mic.webp' },
   { text: 'Steal my free tools & resources', href: '/marketing-tools', external: false,
     character: 'toolbox', colour: 'ink', accent: 'red', yaw: 0.05, poster: '/assets/characters/a-toolbox.webp' },
-  { text: 'My 5+ yrs nomad life stories are out.', href: 'https://www.youtube.com/watch?v=qEAYJEM71w8&t=282s', external: true,
+  { text: 'My 5+ yrs nomad life stories are out.', href: 'https://travels.mikkadeniss.workers.dev/#work', external: true,
     character: 'suitcase', colour: 'white', accent: 'red', yaw: 0.3, poster: '/assets/characters/a-suitcase.webp' },
 ];

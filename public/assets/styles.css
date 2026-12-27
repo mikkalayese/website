@@ -1653,3 +1653,32 @@ html.is-locked { overflow: hidden; }
 .rview__close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .rview__backdrop, .rview__body { transition: none; } }
 @media (max-width: 600px) { .rview { padding-top: 70px; } .rview__paper { width: min(92vw, calc((100svh - 190px) / 1.414)); } }
+
+/* Services on white (it now sits between the white fit check and the grey About) */
+.section--split { border-top: 1px solid var(--line); }
+.section--split .svc--white { background: var(--bg-tint); border-color: transparent; }
+.svc--yellow { background: var(--yellow); }
+
+/* Selected work: PDF summary button under the polaroids */
+.line-up__cta { display: flex; justify-content: center; margin-top: clamp(28px, 4vh, 48px); }
+
+/* About: "Maria here, but you can also call me:" + the 3D mikka word */
+.about .aka__title { margin-bottom: 4px; }
+.aka__sub { display: block; font-size: .5em; letter-spacing: -.01em; margin-top: 6px; font-weight: 600; }
+.aka { margin: -4% 0 6px -3%; width: min(100%, 520px); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.aka__word { position: relative; display: block; aspect-ratio: 1200 / 460; }
+.aka__word img, .aka__word canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aka__word canvas { opacity: 0; transition: opacity .4s ease; }
+.aka__word.is-live canvas { opacity: 1; }
+.aka__word.is-live img { opacity: 0; transition: opacity .4s ease .1s; }
+
+/* About: LinkedIn badge on the polaroid */
+.polaroid__in {
+  position: absolute; right: -14px; bottom: 46px; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  background: #0A66C2; color: #fff; rotate: 8deg; box-shadow: 0 12px 24px -10px rgba(21,17,14,.55);
+  transition: rotate .3s cubic-bezier(.2,.8,.2,1), scale .3s cubic-bezier(.2,.8,.2,1);
+}
+.polaroid__in svg { width: 26px; height: 26px; }
+.polaroid__in:hover, .polaroid__in:focus-visible { rotate: 0deg; scale: 1.08; }
+.polaroid__in:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .polaroid__in { transition: none; } }

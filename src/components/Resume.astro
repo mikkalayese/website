@@ -1,7 +1,7 @@
 ---
 // A one-page paper résumé beside the fit-check book: header, a clipped photo and the experience timeline.
 // Small on purpose: clicking the paper opens it full screen, and the button below downloads the PDF (through the email pop-up).
-import { NAME, ROLE, LINKEDIN_URL, experience } from '../data/profile';
+import { ROLE, LINKEDIN_URL, experience } from '../data/profile';
 const year = (when: string) => {
   const [from, to] = when.replace(/[A-Za-z]{3} /g, '').split(' – ');
   return from === to ? from : `${from}–${to}`;
@@ -14,7 +14,7 @@ const year = (when: string) => {
       <img src="/assets/brand/headshot.webp" width="480" height="480" loading="lazy" decoding="async" alt="">
     </div>
     <header class="resume__head">
-      <h3 class="resume__name" id="resume-name">{NAME}<span>.</span></h3>
+      <h3 class="resume__name" id="resume-name">Maria Layese<span>.</span></h3>
       <p class="resume__role">{ROLE}</p>
       <p class="resume__meta">Remote · {LINKEDIN_URL.replace('https://www.', '')}</p>
     </header>
