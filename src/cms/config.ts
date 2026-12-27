@@ -5,7 +5,7 @@
 // share. The Secret Access Key is typed into the editor once (Settings) and stays in your browser.
 import type { CmsConfig } from '@sveltia/cms';
 
-const R2_ACCESS_KEY_ID = '';
+const R2_ACCESS_KEY_ID = '9a4dbfd12946a4e09d82439aec59c59d';
 const r2 = {
   default: true,
   label: 'Cloudflare R2',
