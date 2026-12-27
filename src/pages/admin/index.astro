@@ -1,0 +1,20 @@
+---
+// The blog editor (Sveltia CMS). Not linked from the site and hidden from search engines.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Blog editor · Mikka</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <script>
+      import CMS from '@sveltia/cms';
+      import { cmsConfig } from '../../cms/config';
+      CMS.init({ config: cmsConfig });
+    </script>
+  </body>
+</html>
