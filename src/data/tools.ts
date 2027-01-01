@@ -8,7 +8,7 @@ export interface Tool {
   action: string;
   kind: 'page' | 'freebie';
   href: string;
-  icon: 'quote' | 'prompts' | 'playbook';
+  icon: 'quote' | 'planner' | 'playbook';
 }
 
 export const TOOLS: Tool[] = [
@@ -22,13 +22,13 @@ export const TOOLS: Tool[] = [
     icon: 'quote',
   },
   {
-    id: 'master-prompts',
-    title: 'Master prompts for social media',
-    description: 'The AI prompts I use to plan, write and repurpose social posts. Copy, paste, adapt to your brand.',
-    action: 'Get the prompts',
+    id: 'weekly-marketing-planner',
+    title: 'Weekly marketing planner',
+    description: 'One page to run your marketing week: pick three priorities on Monday, take one step a day, report on Friday. Type into it or print it.',
+    action: 'Get the planner',
     kind: 'freebie',
-    href: 'https://docs.google.com/document/d/14czy5WlPrXS9aawVMqJ5e3oEgmVX0YbzIDhtWdIO2f4/edit?usp=sharing',
-    icon: 'prompts',
+    href: '/weekly-marketing-planner.pdf',
+    icon: 'planner',
   },
   {
     id: 'content-engine-workbook',
