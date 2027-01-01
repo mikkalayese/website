@@ -5,7 +5,7 @@ An [Astro](https://astro.build) site with a blog written in [Sveltia CMS](https:
 ```
 src/pages/            index, work-with-me, blog (list + one page per post)
 src/layouts/Base.astro   nav + footer shared by every page
-src/components/       PostCard, PostSignup
+src/components/       PostCard and the other page parts
 src/content/posts/    your blog posts (Markdown, one file each; the file name is the URL)
 src/content.config.ts the fields a post can have (title, summary, date, pillar, cover, draft)
 src/cms/config.ts     the blog editor's setup (GitHub repo, R2 bucket, fields)

@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostSignup from '../../components/PostSignup.astro';
 import { render } from 'astro:content';
 import { getPosts, getPost } from '../../lib/posts';
 
@@ -44,10 +43,4 @@ const { Content } = await render(post.entry);
       <div class="prose"><Content /></div>
     </div>
   </article>
-
-  <section class="section section--tint post-after">
-    <div class="container post-narrow">
-      <PostSignup id="post-email" />
-    </div>
-  </section>
 </Base>
